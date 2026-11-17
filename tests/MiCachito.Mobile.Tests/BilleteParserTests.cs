@@ -228,4 +228,31 @@ public class BilleteParserTests
     {
         Assert.Null(BilleteParser.ParsearCadena(codigo));
     }
+
+    [Theory]
+    [InlineData("08981")]
+    [InlineData("00007")]
+    [InlineData("12345")]
+    public void Ln35_ConservaLosCerosInicialesDelNumeroDeBillete(string numero)
+    {
+        string codigo = "01234567890123" + numero + "07" + "140" + "050" + "24092026";
+
+        var p = BilleteParser.ParsearCadena(codigo);
+
+        Assert.NotNull(p);
+        Assert.Equal(numero, p!.NumeroBillete);   // 08981 no debe volverse 8981
+        Assert.Equal("07", p.Serie);
+        Assert.Equal(5, p.Fraccion);
+    }
+
+    [Fact]
+    public void Zodiaco34_ConservaLosCerosInicialesDelNumeroDeBillete()
+    {
+        // prefijo(14) + billete(4) + signo(2) + subcodigo(3) + fraccion/DV(3) + fecha(8)
+        var p = BilleteParser.ParsearCadena("01234567890123" + "0123" + "02" + "446" + "050" + "24092026");
+
+        Assert.NotNull(p);
+        Assert.Equal("0123", p!.NumeroBillete);
+        Assert.Equal("02", p.SignoCodigo);
+    }
 }

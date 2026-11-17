@@ -159,7 +159,9 @@ public static class BilleteParser
 
         if (cadena.Length == 35)
         {
-            string numeroBillete = SinCerosIzquierda(bloqueEmisor[14..19]);
+            // El cero inicial del billete LN es significativo (08981): se conserva tal cual se escanea. Las comparaciones con datos historicos
+            // sin cero las resuelve el backend (NumeroBilleteLn::variantes / TRIM LEADING).
+            string numeroBillete = bloqueEmisor[14..19];
             string serie = bloqueEmisor[19..21];
             string subCodigo = bloqueEmisor[21..24];
 
@@ -188,7 +190,7 @@ public static class BilleteParser
             };
         }
 
-        string billeteZodiaco = SinCerosIzquierda(bloqueEmisor[14..18]);
+        string billeteZodiaco = bloqueEmisor[14..18];   // Zodiaco: 4 digitos, se conservan los ceros iniciales
         string signoCodigo = bloqueEmisor[18..20];
         if (!SerieASigno.ContainsKey(signoCodigo))
         {
@@ -225,12 +227,6 @@ public static class BilleteParser
             FechaRaw = fechaRaw,
             LongitudTotal = cadena.Length,
         };
-    }
-
-    private static string SinCerosIzquierda(string s)
-    {
-        string t = s.TrimStart('0');
-        return t.Length > 0 ? t : "0";
     }
 
     /// <summary>Port de es_codigo_sorteo_tec.</summary>
