@@ -29,4 +29,7 @@ public class RegistroFacturacion
 
     /// <summary>Ganancia del sorteo.</summary>
     public decimal Ganancia { get; set; }
+
+    /// <summary>% de comisión efectivo del registro (null si el backend no lo envía).</summary>
+    public decimal? ComisionPct { get; set; }
 }

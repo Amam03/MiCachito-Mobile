@@ -56,7 +56,14 @@ public sealed class RegistroFacturacionApi
     [JsonPropertyName("venta")]
     public decimal Venta { get; set; }
 
-    /// <summary>Ganancia del sorteo (venta × comisión).</summary>
+    /// <summary>Ganancia del sorteo (comisión guardada de los movimientos; sin guardar, la configuración vigente del producto).</summary>
     [JsonPropertyName("ganancia")]
     public decimal Ganancia { get; set; }
+
+    /// <summary>
+    /// % de comisión EFECTIVO de este registro (ganancia / venta); distinto por producto. Opcional: un backend anterior
+    /// no lo envía (null).
+    /// </summary>
+    [JsonPropertyName("comision_pct")]
+    public decimal? ComisionPct { get; set; }
 }

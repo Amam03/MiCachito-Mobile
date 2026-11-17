@@ -101,7 +101,7 @@ public class FacturacionPdfService
         // ── Datos del vendedor (FASE 3: reales del endpoint) ──────────
         DibujarTexto(canvas, fuenteNegrita, $"Vendedor: {Vacio(reporte.Vendedor)}", 34f, y);
         y += Linea;
-        DibujarTexto(canvas, fuenteNormal, $"Comisión: {reporte.ComisionPct:0.##}%", 34f, y);
+        DibujarTexto(canvas, fuenteNormal, $"Comisión: {reporte.ComisionTexto}", 34f, y);
         y += Linea + 12f;
 
         // ── Sección por categoría (dinámica; pagina con datos reales) ─

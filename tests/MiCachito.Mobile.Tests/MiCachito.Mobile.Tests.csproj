@@ -14,6 +14,10 @@
     <!-- Compilar SOLO los fuentes de logica pura del parser (no la app MAUI). -->
     <Compile Include="../../Services/Scanning/BilleteParser.cs" Link="Scanning/BilleteParser.cs" />
     <Compile Include="../../Services/Scanning/SorteoIdentificador.cs" Link="Scanning/SorteoIdentificador.cs" />
+    <!-- POCOs del reporte de Facturacion (texto del % de comision por producto). -->
+    <Compile Include="../../Models/Entities/Facturacion.cs" Link="Models/Facturacion.cs" />
+    <Compile Include="../../Models/Entities/RegistroFacturacion.cs" Link="Models/RegistroFacturacion.cs" />
+    <Compile Include="../../Models/Entities/CategoriaFacturacion.cs" Link="Models/CategoriaFacturacion.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
   </ItemGroup>
 

@@ -29,6 +29,29 @@ public class Facturacion
     /// <summary>Agrupación por categoría con montos y porcentajes calculados.</summary>
     public ObservableCollection<CategoriaFacturacion> Categorias { get; } = new();
 
+    /// <summary>
+    /// Texto del % de comisión para encabezados (PDF): el comisionado cambia por producto, así que si los registros con venta
+    /// tienen porcentajes distintos se indica «según producto» en vez de mostrar uno solo; si todos coinciden (o el backend no
+    /// envía el porcentaje por registro) se usa ese valor / el global del periodo.
+    /// </summary>
+    public string ComisionTexto
+    {
+        get
+        {
+            List<decimal> pcts = Registros
+                .Where(r => r.Venta != 0 && r.ComisionPct.HasValue)
+                .Select(r => r.ComisionPct!.Value)
+                .Distinct()
+                .ToList();
+            if (pcts.Count > 1)
+            {
+                return "según producto";
+            }
+            decimal pct = pcts.Count == 1 ? pcts[0] : ComisionPct;
+            return $"{pct:0.##}%";
+        }
+    }
+
     /// <summary>Total facturado del periodo (columna Venta).</summary>
     public decimal TotalFacturado => Registros.Sum(r => r.Venta);
 

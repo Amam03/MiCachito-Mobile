@@ -84,6 +84,7 @@ public class FacturacionService
                 Devolucion = r.Devolucion,
                 Venta = r.Venta,
                 Ganancia = r.Ganancia,
+                ComisionPct = r.ComisionPct,
             });
         }
 
