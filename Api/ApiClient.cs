@@ -30,13 +30,26 @@ public class ApiClient : IApiClient
     public async Task<T?> PostAsync<T>(string path, object? body = null, CancellationToken cancellationToken = default)
         => await SendAsync<T>(HttpMethod.Post, path, body, cancellationToken).ConfigureAwait(false);
 
+    public async Task<T?> PostAsync<T>(string path, object? body, IReadOnlyDictionary<string, string>? headers, CancellationToken cancellationToken = default)
+        => await SendAsync<T>(HttpMethod.Post, path, body, cancellationToken, headers).ConfigureAwait(false);
+
     public async Task<T?> PutAsync<T>(string path, object? body = null, CancellationToken cancellationToken = default)
         => await SendAsync<T>(HttpMethod.Put, path, body, cancellationToken).ConfigureAwait(false);
 
-    private async Task<T?> SendAsync<T>(HttpMethod method, string path, object? body, CancellationToken cancellationToken)
+    private async Task<T?> SendAsync<T>(
+        HttpMethod method, string path, object? body, CancellationToken cancellationToken,
+        IReadOnlyDictionary<string, string>? headers = null)
     {
         using var request = new HttpRequestMessage(method, path);
         request.Headers.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue(Constants.JsonContentType));
+
+        if (headers is not null)
+        {
+            foreach (var h in headers)
+            {
+                request.Headers.TryAddWithoutValidation(h.Key, h.Value);
+            }
+        }
 
         var token = await _tokenProvider.GetTokenAsync(cancellationToken).ConfigureAwait(false);
         if (!string.IsNullOrEmpty(token))

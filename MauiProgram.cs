@@ -38,6 +38,10 @@ namespace MiCachito.Mobile
             // dotaciones y series LIVE del billetero de la sesión.
             builder.Services.AddTransient<MobileVentasService>();
 
+            // Ticket 2-23: idempotencia de ventas/devoluciones. SINGLETON: las claves de las
+            // operaciones con resultado desconocido deben sobrevivir entre pantallas/servicios.
+            builder.Services.AddSingleton<Services.Idempotencia.EjecutorIdempotente>();
+
             builder.Services.AddSingleton<SessionService>();
 
     // Carrito TEC: Singleton como SessionService, porque las pantallas 12,

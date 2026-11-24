@@ -6,6 +6,7 @@ using MiCachito.Mobile.Data;
 using MiCachito.Mobile.Models.Entities;
 using MiCachito.Mobile.Models.Responses;
 using MiCachito.Mobile.Services;
+using MiCachito.Mobile.Services.Idempotencia;
 
 namespace MiCachito.Mobile.ViewModels;
 
@@ -47,6 +48,15 @@ public partial class CarritoComprasViewModel : BaseViewModel
     /// <summary>True mientras se envía la venta (overlay "Procesando").</summary>
     [ObservableProperty]
     private bool cargando;
+
+    /// <summary>
+    /// Texto del overlay mientras se guarda ("Procesando...."); durante la recuperación del resultado tras un
+    /// timeout (ticket 2-23) cambia a "Confirmando el resultado de la operación…".
+    /// </summary>
+    [ObservableProperty]
+    private string textoProcesando = TextoProcesandoInicial;
+
+    private const string TextoProcesandoInicial = "Procesando....";
 
     /// <summary>Mensaje de error de la venta (aviso rojo, reintentable).</summary>
     [ObservableProperty]
@@ -235,12 +245,16 @@ public partial class CarritoComprasViewModel : BaseViewModel
 
         IsBusy = true;
         Cargando = true;
+        TextoProcesando = TextoProcesandoInicial;
         MensajeError = string.Empty;
         OnPropertyChanged(nameof(HayError));
 
         try
         {
-            VentaCreadaApi venta = await _servicio.CrearVentaAsync(idsBilletes).ConfigureAwait(true);
+            // Ticket 2-23: la venta viaja con Idempotency-Key; si la respuesta se pierde se consulta el resultado
+            // con la MISMA clave (no se crea otra venta) y el overlay avisa que se está confirmando.
+            var progreso = new Progress<string>(mensaje => TextoProcesando = mensaje);
+            VentaCreadaApi venta = await _servicio.CrearVentaAsync(idsBilletes, progreso).ConfigureAwait(true);
 
             // Éxito CONFIRMADO por el backend: marca los id_billete
             // vendidos en la sesión (no se reutilizan en una segunda
@@ -278,6 +292,12 @@ public partial class CarritoComprasViewModel : BaseViewModel
                     $"&boletos={Uri.EscapeDataString(boletos)}");
             }
         }
+        catch (ResultadoDesconocidoException ex)
+        {
+            // No se pudo confirmar si la venta se guardó. NO se duplica: la clave se conserva y el carrito también.
+            MensajeError = ex.Message;
+            OnPropertyChanged(nameof(HayError));
+        }
         catch (TaskCanceledException)
         {
             MensajeError = "Sin conexión al servidor. Verifica la conexión e intenta de nuevo";
@@ -302,6 +322,7 @@ public partial class CarritoComprasViewModel : BaseViewModel
         {
             Cargando = false;
             IsBusy = false;
+            TextoProcesando = TextoProcesandoInicial;
         }
     }
 

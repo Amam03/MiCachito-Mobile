@@ -19,6 +19,12 @@ public interface IApiClient
     Task<T?> PostAsync<T>(string path, object? body = null, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// POST con cabeceras adicionales por petición (p. ej. <c>Idempotency-Key</c>, ticket 2-23).
+    /// Mismo contrato que <see cref="PostAsync{T}(string, object?, CancellationToken)"/>.
+    /// </summary>
+    Task<T?> PostAsync<T>(string path, object? body, IReadOnlyDictionary<string, string>? headers, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Ejecuta una petición PUT con cuerpo JSON y deserializa el campo "data".
     /// Mismo contrato que GET/POST (envelope + ApiException).
     /// </summary>

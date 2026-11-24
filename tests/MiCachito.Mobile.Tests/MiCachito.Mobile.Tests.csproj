@@ -18,6 +18,20 @@
     <Compile Include="../../Models/Entities/Facturacion.cs" Link="Models/Facturacion.cs" />
     <Compile Include="../../Models/Entities/RegistroFacturacion.cs" Link="Models/RegistroFacturacion.cs" />
     <Compile Include="../../Models/Entities/CategoriaFacturacion.cs" Link="Models/CategoriaFacturacion.cs" />
+    <!-- Ticket 2-23: idempotencia de ventas/devoluciones (logica pura + capa HTTP, sin MAUI). -->
+    <Compile Include="../../Services/Idempotencia/EjecutorIdempotente.cs" Link="Idempotencia/EjecutorIdempotente.cs" />
+    <Compile Include="../../Api/IApiClient.cs" Link="Api/IApiClient.cs" />
+    <Compile Include="../../Api/ApiClient.cs" Link="Api/ApiClient.cs" />
+    <Compile Include="../../Api/IAuthTokenProvider.cs" Link="Api/IAuthTokenProvider.cs" />
+    <Compile Include="../../Api/ApiException.cs" Link="Api/ApiException.cs" />
+    <Compile Include="../../Api/ApiJsonOptions.cs" Link="Api/ApiJsonOptions.cs" />
+    <Compile Include="../../Api/ApiErrorConverter.cs" Link="Api/ApiErrorConverter.cs" />
+    <Compile Include="../../Api/ApiEndpoints.cs" Link="Api/ApiEndpoints.cs" />
+    <Compile Include="../../Helpers/Constants.cs" Link="Helpers/Constants.cs" />
+    <Compile Include="../../Models/Common/ApiError.cs" Link="Models/ApiError.cs" />
+    <Compile Include="../../Models/Common/ApiResponse.cs" Link="Models/ApiResponse.cs" />
+    <Compile Include="../../Models/Responses/OperacionIdempotenteApi.cs" Link="Models/OperacionIdempotenteApi.cs" />
+    <Compile Include="../../Models/Responses/MobileVentasApi.cs" Link="Models/MobileVentasApi.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
   </ItemGroup>
 

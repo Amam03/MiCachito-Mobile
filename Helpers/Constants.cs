@@ -15,4 +15,10 @@ public static class Constants
     /// Esquema de autenticación Bearer.
     /// </summary>
     public const string BearerScheme = "Bearer";
+
+    /// <summary>
+    /// Cabecera de idempotencia (ticket 2-23): un UUID por intención de guardado de una
+    /// venta/devolución. Un reintento con la MISMA clave no repite la operación.
+    /// </summary>
+    public const string IdempotencyKeyHeader = "Idempotency-Key";
 }

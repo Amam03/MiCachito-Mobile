@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using MiCachito.Mobile.Api;
 using MiCachito.Mobile.Models.Entities;
 using MiCachito.Mobile.Services;
+using MiCachito.Mobile.Services.Idempotencia;
 
 namespace MiCachito.Mobile.ViewModels;
 
@@ -56,6 +57,15 @@ public partial class NuevaDevolucionViewModel : BaseViewModel
     /// <summary>True mientras se envía la devolución al backend (F4).</summary>
     [ObservableProperty]
     private bool guardando;
+
+    /// <summary>
+    /// Texto del overlay mientras se guarda ("Procesando...."); durante la recuperación del resultado tras un
+    /// timeout (ticket 2-23) cambia a "Confirmando el resultado de la operación…".
+    /// </summary>
+    [ObservableProperty]
+    private string textoProcesando = TextoProcesandoInicial;
+
+    private const string TextoProcesandoInicial = "Procesando....";
 
     /// <summary>Mensaje de error del envío (aviso rojo, la devolución se conserva).</summary>
     [ObservableProperty]
@@ -191,11 +201,14 @@ public partial class NuevaDevolucionViewModel : BaseViewModel
         }
 
         Guardando = true;
+        TextoProcesando = TextoProcesandoInicial;
         MensajeError = string.Empty;
         OnPropertyChanged(nameof(HayError));
         try
         {
-            var registro = await _devoluciones.GuardarAsync().ConfigureAwait(true);
+            // Ticket 2-23: Idempotency-Key + recuperación del resultado con la MISMA clave si se pierde la respuesta.
+            var progreso = new Progress<string>(mensaje => TextoProcesando = mensaje);
+            var registro = await _devoluciones.GuardarAsync(progreso).ConfigureAwait(true);
 
             // F6: comprobante de la devolución recién creada (folio MA-
             // real, sorteo y filas) — se arma UNA vez; reintentos de
@@ -205,6 +218,12 @@ public partial class NuevaDevolucionViewModel : BaseViewModel
             // F6: diálogo de éxito con opción Imprimir (la devolución YA
             // está registrada en backend; la impresión es best-effort).
             DialogoDevolucionExitosa = true;
+        }
+        catch (ResultadoDesconocidoException ex)
+        {
+            // No se pudo confirmar si la devolución se guardó: la captura y la clave se CONSERVAN (no se duplica).
+            MensajeError = ex.Message;
+            OnPropertyChanged(nameof(HayError));
         }
         catch (TaskCanceledException)
         {
@@ -229,6 +248,7 @@ public partial class NuevaDevolucionViewModel : BaseViewModel
         finally
         {
             Guardando = false;
+            TextoProcesando = TextoProcesandoInicial;
         }
     }
 

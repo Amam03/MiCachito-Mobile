@@ -366,7 +366,7 @@ public class DevolucionService
     /// fracción, signo y la dotación del contexto) y registra la
     /// devolución local con el FOLIO REAL del movimiento.
     /// </summary>
-    public async Task<Devolucion> GuardarAsync()
+    public async Task<Devolucion> GuardarAsync(IProgress<string>? progreso = null)
     {
         DotacionDisponible? sorteo = SorteoEnCurso;
         if (sorteo is null || _enCurso.Count == 0)
@@ -390,7 +390,7 @@ public class DevolucionService
         DevolucionCreadaApi dev;
         try
         {
-            dev = await _ventas.DevolverAsync(items).ConfigureAwait(true);
+            dev = await _ventas.DevolverAsync(items, progreso).ConfigureAwait(true);
         }
         catch
         {

@@ -5,6 +5,7 @@ using MiCachito.Mobile.Helpers;
 using MiCachito.Mobile.Models.Entities;
 using MiCachito.Mobile.Models.Requests;
 using MiCachito.Mobile.Models.Responses;
+using MiCachito.Mobile.Services.Idempotencia;
 
 namespace MiCachito.Mobile.Services;
 
@@ -31,10 +32,12 @@ public class MobileVentasService
     private const string RutaBilletes = "api/mobile/ventas/billetes";
 
     private readonly IApiClient _api;
+    private readonly EjecutorIdempotente _ejecutor;
 
-    public MobileVentasService(IApiClient api)
+    public MobileVentasService(IApiClient api, EjecutorIdempotente ejecutor)
     {
         _api = api;
+        _ejecutor = ejecutor;
     }
 
     /// <summary>
@@ -191,9 +194,16 @@ public class MobileVentasService
     /// fija id_tienda NULL; la respuesta trae folio/total reales.
     /// Errores HTTP (409 vendido, 403 ajeno, 422 validación, 401 sin
     /// sesión) llegan como ApiException con el mensaje del backend.
+    ///
+    /// Ticket 2-23: el POST viaja con Idempotency-Key. Si la respuesta se
+    /// pierde (timeout/red) se consulta el resultado con la MISMA clave en lugar
+    /// de crear otra venta; si no se logra confirmar, lanza
+    /// ResultadoDesconocidoException y la clave se conserva para el reintento.
     /// </summary>
     public async Task<VentaCreadaApi> CrearVentaAsync(
-        IReadOnlyList<int> idsBilletes, CancellationToken cancellationToken = default)
+        IReadOnlyList<int> idsBilletes,
+        IProgress<string>? progreso = null,
+        CancellationToken cancellationToken = default)
     {
         if (idsBilletes.Count == 0)
         {
@@ -205,15 +215,13 @@ public class MobileVentasService
             items = idsBilletes.Select(id => new { id_billete = id }).ToArray(),
         };
 
-        VentaCreadaApi? venta = await _api.PostAsync<VentaCreadaApi>(
-            RutaCrearVenta, payload, cancellationToken).ConfigureAwait(false);
-
-        return venta ?? throw new ApiException(
-            System.Net.HttpStatusCode.InternalServerError,
-            "El servidor no devolvió la venta creada.");
+        return await _ejecutor.EjecutarAsync<VentaCreadaApi>(
+            OperacionCrearVenta, RutaCrearVenta, payload, progreso, cancellationToken).ConfigureAwait(false);
     }
 
     private const string RutaCrearVenta = "api/mobile/ventas/crear";
+    private const string OperacionCrearVenta = "ventas.crear";
+    private const string OperacionDevolver = "ventas.devolver";
 
     /// <summary>
     /// Devuelve billetes LOTENAL asignados al billetero de la sesión (F4):
@@ -226,7 +234,9 @@ public class MobileVentasService
     /// liquidación administrativa queda en el flujo Desktop existente.
     /// </summary>
     public async Task<DevolucionCreadaApi> DevolverAsync(
-        IReadOnlyList<ItemDevolucionApi> items, CancellationToken cancellationToken = default)
+        IReadOnlyList<ItemDevolucionApi> items,
+        IProgress<string>? progreso = null,
+        CancellationToken cancellationToken = default)
     {
         if (items.Count == 0)
         {
@@ -235,12 +245,9 @@ public class MobileVentasService
 
         var payload = new { items };
 
-        DevolucionCreadaApi? dev = await _api.PostAsync<DevolucionCreadaApi>(
-            RutaDevolver, payload, cancellationToken).ConfigureAwait(false);
-
-        return dev ?? throw new ApiException(
-            System.Net.HttpStatusCode.InternalServerError,
-            "El servidor no devolvió la devolución creada.");
+        // Ticket 2-23: Idempotency-Key + recuperación del resultado (ver CrearVentaAsync).
+        return await _ejecutor.EjecutarAsync<DevolucionCreadaApi>(
+            OperacionDevolver, RutaDevolver, payload, progreso, cancellationToken).ConfigureAwait(false);
     }
 
     private const string RutaDevolver = "api/mobile/ventas/devolver";
@@ -370,6 +377,7 @@ public class MobileVentasService
     public async Task<VentaCreadaApi> CrearVentaTecAsync(
         IReadOnlyList<int> idsBilletes,
         ClienteVenta? cliente = null,
+        IProgress<string>? progreso = null,
         CancellationToken cancellationToken = default)
     {
         if (idsBilletes.Count == 0)
@@ -401,12 +409,9 @@ public class MobileVentasService
             cliente = payloadCliente,
         };
 
-        VentaCreadaApi? venta = await _api.PostAsync<VentaCreadaApi>(
-            RutaCrearVenta, payload, cancellationToken).ConfigureAwait(false);
-
-        return venta ?? throw new ApiException(
-            System.Net.HttpStatusCode.InternalServerError,
-            "El servidor no devolvió la venta creada.");
+        // Ticket 2-23: Idempotency-Key + recuperación del resultado (ver CrearVentaAsync).
+        return await _ejecutor.EjecutarAsync<VentaCreadaApi>(
+            OperacionCrearVenta, RutaCrearVenta, payload, progreso, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>

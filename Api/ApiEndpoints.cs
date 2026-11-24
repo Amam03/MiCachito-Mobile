@@ -49,6 +49,16 @@ public static class ApiEndpoints
     }
 
     /// <summary>
+    /// Operaciones idempotentes MOBILE (ticket 2-23): resultado de una venta/devolución
+    /// por su <c>Idempotency-Key</c>. Scope siempre al billetero de la sesión.
+    /// </summary>
+    public static class MobileOperaciones
+    {
+        /// <summary>GET: estado y resultado de una operación. {0} = clave (UUID).</summary>
+        public const string Operacion = "api/mobile/ventas/operacion/{0}";
+    }
+
+    /// <summary>
     /// Premios y Reintegros MOBILE (Gestión, mockups 3.x): histórico y
     /// detalle de los boletos ACEPTADOS por escaneo (D1: sin "NO TIENE
     /// PREMIO"), folio servidor PYR-YYYYMMDD-NNNN (D3), detalle agrupado

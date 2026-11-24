@@ -6,6 +6,7 @@ using MiCachito.Mobile.Data;
 using MiCachito.Mobile.Models.Requests;
 using MiCachito.Mobile.Models.Responses;
 using MiCachito.Mobile.Services;
+using MiCachito.Mobile.Services.Idempotencia;
 
 namespace MiCachito.Mobile.ViewModels;
 
@@ -70,6 +71,13 @@ public partial class DatosClienteTecViewModel : BaseViewModel
     private string? _error;
 
     /// <summary>
+    /// Aviso informativo mientras se guarda ("Procesando la venta…") o se confirma el resultado tras un
+    /// timeout ("Confirmando el resultado de la operación…", ticket 2-23). No es un error.
+    /// </summary>
+    [ObservableProperty]
+    private string? _aviso;
+
+    /// <summary>
     /// Datos del cliente tal como los escribio el billetero, listos para la
     /// peticion de venta.
     ///
@@ -131,6 +139,7 @@ public partial class DatosClienteTecViewModel : BaseViewModel
 
         IsBusy = true;
         Error = null;
+        Aviso = "Procesando la venta…";
 
         try
         {
@@ -147,7 +156,15 @@ public partial class DatosClienteTecViewModel : BaseViewModel
 
             try
             {
-                venta = await _ventas.CrearVentaTecAsync(ids, cliente);
+                // Ticket 2-23: Idempotency-Key + recuperación del resultado con la MISMA clave.
+                var progreso = new Progress<string>(mensaje => Aviso = mensaje);
+                venta = await _ventas.CrearVentaTecAsync(ids, cliente, progreso);
+            }
+            catch (ResultadoDesconocidoException ex)
+            {
+                // No se pudo confirmar si la venta se guardó: NO se duplica; la clave y el carrito se conservan.
+                Error = ex.Message;
+                return;
             }
             catch (ApiException ex)
             {
@@ -200,6 +217,7 @@ public partial class DatosClienteTecViewModel : BaseViewModel
         finally
         {
             IsBusy = false;
+            Aviso = null;
         }
     }
 
