@@ -303,12 +303,11 @@ public class DevolucionService
             return (false, "Ese boleto ya fue capturado en esta devolución.");
         }
 
-        // Subcódigo: el boleto debe ser del sorteo elegido. Sin subcódigo
-        // configurado en el sorteo no se valida (mismo criterio permisivo que
-        // Desktop). Es la identificación confiable del sorteo del boleto.
-        if (!string.IsNullOrEmpty(SorteoEnCurso.SubcodigoSorteo)
-            && !string.IsNullOrEmpty(p.SubCodigo)
-            && p.SubCodigo != SorteoEnCurso.SubcodigoSorteo)
+        // Subcódigo: el boleto debe ser del sorteo elegido. Se acepta el
+        // canónico y sus variantes del producto (p. ej. Superior 261 y 270),
+        // mismo criterio permisivo que Desktop; sin subcódigo configurado no
+        // se valida. Es la identificación confiable del sorteo del boleto.
+        if (!SorteoEnCurso.AceptaSubcodigo(p.SubCodigo))
         {
             return (false, "El boleto no corresponde al sorteo seleccionado");
         }

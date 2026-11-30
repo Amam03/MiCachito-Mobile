@@ -18,4 +18,8 @@ public sealed class DepositoCreadoApi
     /// <summary>Siempre 'pendiente' al registrar.</summary>
     [JsonPropertyName("estatus")]
     public string Estatus { get; set; } = "pendiente";
+
+    /// <summary>Ticket 8-23: tipo con el que quedó registrado (efectivo | transferencia).</summary>
+    [JsonPropertyName("tipo_deposito")]
+    public string TipoDeposito { get; set; } = TipoDepositoMobile.Predeterminado;
 }

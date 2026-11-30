@@ -32,6 +32,13 @@
     <Compile Include="../../Models/Common/ApiResponse.cs" Link="Models/ApiResponse.cs" />
     <Compile Include="../../Models/Responses/OperacionIdempotenteApi.cs" Link="Models/OperacionIdempotenteApi.cs" />
     <Compile Include="../../Models/Responses/MobileVentasApi.cs" Link="Models/MobileVentasApi.cs" />
+    <!-- Ticket 8-23: tipo de deposito (servicio y modelos puros de Gestion > Depositos). -->
+    <Compile Include="../../Models/Entities/TipoDepositoMobile.cs" Link="Models/TipoDepositoMobile.cs" />
+    <Compile Include="../../Models/Entities/DepositoApi.cs" Link="Models/DepositoApi.cs" />
+    <Compile Include="../../Models/Entities/DepositoCreadoApi.cs" Link="Models/DepositoCreadoApi.cs" />
+    <Compile Include="../../Models/Entities/CuentaBancariaApi.cs" Link="Models/CuentaBancariaApi.cs" />
+    <Compile Include="../../Helpers/FormatosFecha.cs" Link="Helpers/FormatosFecha.cs" />
+    <Compile Include="../../Services/DepositoService.cs" Link="Services/DepositoService.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
   </ItemGroup>
 

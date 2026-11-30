@@ -5,8 +5,9 @@ namespace MiCachito.Mobile.Services;
 
 /// <summary>
 /// Depósitos del billetero contra la API real (/api/mobile/depositos/*):
-/// historial (GET), registro (POST con folio servidor DEP-YYYYMMDD-NNNN y
-/// estatus 'pendiente' hasta que Caja lo valide desde Escritorio) y
+/// historial (GET), registro (POST con folio servidor DEP-YYYYMMDD-NNNN,
+/// tipo Depósito/Transferencia y estatus 'pendiente' hasta que Contabilidad
+/// lo valide desde Escritorio — ticket 8-23) y
 /// catálogo de cuentas bancarias activas para el selector (mismo catálogo
 /// que api/cuentas-bancarias de Desktop).
 ///
@@ -44,6 +45,8 @@ public class DepositoService
     /// <param name="monto">Monto mayor a 0.</param>
     /// <param name="referencia">Folio/Movimiento del formulario.</param>
     /// <param name="observaciones">Nombre del sorteo asociado.</param>
+    /// <param name="tipoDeposito">Ticket 8-23: <see cref="TipoDepositoMobile.Deposito"/> (efectivo) o
+    /// <see cref="TipoDepositoMobile.Transferencia"/>; cualquier otro valor se envía como transferencia.</param>
     public async Task<DepositoCreadoApi> RegistrarDepositoAsync(
         int idCuentaBancaria,
         string fechaDeposito,
@@ -51,6 +54,7 @@ public class DepositoService
         decimal monto,
         string? referencia,
         string? observaciones,
+        string tipoDeposito = TipoDepositoMobile.Predeterminado,
         CancellationToken cancellationToken = default)
     {
         var body = new
@@ -61,6 +65,7 @@ public class DepositoService
             monto = monto,
             referencia = referencia,
             observaciones = observaciones,
+            tipo_deposito = TipoDepositoMobile.Normalizar(tipoDeposito),
         };
 
         DepositoCreadoApi? creado = await _api.PostAsync<DepositoCreadoApi>(RutaDepositos, body, cancellationToken)

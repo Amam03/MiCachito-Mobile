@@ -269,4 +269,16 @@
   </MauiXaml>
 	</ItemGroup>
 
+	<!-- URL del backend para pruebas en DISPOSITIVO FÍSICO, sin fijar IPs en el código (Helpers/AppSettings.cs):
+	     si se define la propiedad MSBuild ApiBaseUrl (p. ej. en MiCachito.Mobile.csproj.user, que es local y no se versiona,
+	     o con -p:ApiBaseUrl=...), se inyecta como variable de entorno API_BASE_URL del proceso Android. Sin la propiedad
+	     no se genera nada y la app usa el default http://10.0.2.2:8080/ (emulador). -->
+	<Target Name="MiCachitoApiBaseUrlEnv" BeforeTargets="BeforeBuild" Condition="'$(ApiBaseUrl)' != '' And $(TargetFramework.Contains('-android'))">
+		<WriteLinesToFile File="$(IntermediateOutputPath)api_base_url.env" Lines="API_BASE_URL=$(ApiBaseUrl)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<AndroidEnvironment Include="$(IntermediateOutputPath)api_base_url.env" />
+		</ItemGroup>
+		<Message Importance="high" Text="MiCachito: API_BASE_URL=$(ApiBaseUrl) (definida por la propiedad ApiBaseUrl)" />
+	</Target>
+
 </Project>

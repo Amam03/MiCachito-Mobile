@@ -171,6 +171,11 @@ public class MobileVentasService
             FechaCelebracion = fecha,
             FechaEsDeDotacion = s.FechaDeDotacion,
             SubcodigoSorteo = string.IsNullOrWhiteSpace(s.SubcodigoSorteo) ? null : s.SubcodigoSorteo.Trim(),
+            SubcodigosValidos = (s.Subcodigos ?? new List<string>())
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Select(x => x.Trim())
+                .Distinct()
+                .ToList(),
             Linea1 = tipo?.Linea1 ?? "SORTEO",
             Linea2 = tipo?.Linea2 ?? nombre,
             ColorHex = tipo?.ColorHex ?? "#4125F4",

@@ -79,6 +79,75 @@
                         TextColor="#EE534F" />
                 </Border>
 
+                <!-- Ticket 8-23: tipo de operación (Depósito = efectivo / Transferencia) -->
+                <Label
+                    Text="Tipo de operación"
+                    FontSize="13"
+                    TextColor="{StaticResource McPlaceholder}"
+                    Padding="0,10,0,6" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,4">
+                    <Border
+                        Grid.Column="0"
+                        AutomationId="TipoDeposito"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource McLotenalHeader}"
+                        BackgroundColor="{StaticResource White}"
+                        Padding="0,10">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding EsDeposito}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource McLotenalHeader}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SeleccionarTipoCommand}" CommandParameter="efectivo" />
+                        </Border.GestureRecognizers>
+                        <Label
+                            Text="Depósito"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansSemibold"
+                            TextColor="{StaticResource McTextDark}"
+                            HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsDeposito}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        AutomationId="TipoTransferencia"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource McLotenalHeader}"
+                        BackgroundColor="{StaticResource White}"
+                        Padding="0,10">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding EsTransferencia}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource McLotenalHeader}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SeleccionarTipoCommand}" CommandParameter="transferencia" />
+                        </Border.GestureRecognizers>
+                        <Label
+                            Text="Transferencia"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            FontFamily="OpenSansSemibold"
+                            TextColor="{StaticResource McTextDark}"
+                            HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsTransferencia}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </Grid>
+
                 <!-- Campo: Seleccionar Banco -->
                 <Grid
                     RowDefinitions="Auto,1"

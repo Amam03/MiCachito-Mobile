@@ -57,6 +57,28 @@ public class DotacionDisponible
     /// </summary>
     public string? SubcodigoSorteo { get; init; }
 
+    /// <summary>
+    /// Subcódigos aceptados para el barcode: canónico + variantes del producto
+    /// (mismo criterio que Desktop). Vacía = sin subcódigo configurado (no se valida).
+    /// </summary>
+    public IReadOnlyList<string> SubcodigosValidos { get; init; } = Array.Empty<string>();
+
+    /// <summary>True si el subcódigo del boleto pertenece al sorteo (o si no hay subcódigos configurados).</summary>
+    public bool AceptaSubcodigo(string? subcodigo)
+    {
+        if (string.IsNullOrEmpty(subcodigo))
+        {
+            return true;
+        }
+
+        if (SubcodigosValidos.Count > 0)
+        {
+            return SubcodigosValidos.Contains(subcodigo);
+        }
+
+        return string.IsNullOrEmpty(SubcodigoSorteo) || SubcodigoSorteo == subcodigo;
+    }
+
     // ── Presentación (pantalla 7.x: mismo diseño del mock) ──
 
     /// <summary>Primera línea del nombre (tipografía pequeña).</summary>

@@ -110,6 +110,14 @@
                                             FontAttributes="Bold"
                                             FontFamily="OpenSansSemibold"
                                             TextColor="{StaticResource McTextDark}" />
+                                        <!-- Ticket 8-23: tipo registrado (Depósito / Transferencia) -->
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding TipoTexto}"
+                                            FontSize="13"
+                                            TextColor="{StaticResource McPlaceholder}"
+                                            Margin="8,1,0,0"
+                                            VerticalOptions="Start" />
                                         <!-- Indicador de sincronización (nube, pendiente) -->
                                         <Image
                                             Grid.Column="2"

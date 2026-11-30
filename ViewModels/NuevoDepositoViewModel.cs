@@ -54,6 +54,23 @@ public partial class NuevoDepositoViewModel : BaseViewModel
     [ObservableProperty]
     private string nombreComprobante = string.Empty;
 
+    /// <summary>Ticket 8-23: tipo elegido en el selector (efectivo = Depósito | transferencia).
+    /// Predeterminado: Transferencia (mismo valor que registraban las versiones anteriores).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EsDeposito))]
+    [NotifyPropertyChangedFor(nameof(EsTransferencia))]
+    private string tipoDeposito = TipoDepositoMobile.Predeterminado;
+
+    public bool EsDeposito => TipoDeposito == TipoDepositoMobile.Deposito;
+    public bool EsTransferencia => TipoDeposito == TipoDepositoMobile.Transferencia;
+
+    /// <summary>Selector Depósito / Transferencia (parámetro: "efectivo" o "transferencia").</summary>
+    [RelayCommand]
+    private void SeleccionarTipo(string? tipo)
+    {
+        TipoDeposito = TipoDepositoMobile.Normalizar(tipo);
+    }
+
     /// <summary>Fecha elegida (null hasta seleccionar).</summary>
     public DateTime? FechaDeposito { get; private set; }
 
@@ -421,7 +438,8 @@ public partial class NuevoDepositoViewModel : BaseViewModel
                 $"{HoraDeposito!.Value:hh\\:mm}",
                 MontoValor,
                 FolioMovimiento.Trim(),
-                Observaciones.Trim());
+                Observaciones.Trim(),
+                TipoDeposito);
 
             _ = creado; // folio/estatus los muestra el listado al recargar
 

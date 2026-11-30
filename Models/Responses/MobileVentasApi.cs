@@ -49,6 +49,14 @@ public sealed class DotacionApi
     [JsonPropertyName("subcodigo_sorteo")]
     public string? SubcodigoSorteo { get; set; }
 
+    /// <summary>
+    /// Todos los subcódigos válidos del sorteo: el canónico más las variantes
+    /// del producto (productos_subcodigos), p. ej. Sorteo Superior 261 y 270.
+    /// Backends anteriores no lo envían (null).
+    /// </summary>
+    [JsonPropertyName("subcodigos")]
+    public List<string>? Subcodigos { get; set; }
+
     /// <summary>Fracciones libres totales de la dotación.</summary>
     [JsonPropertyName("fracciones_disponibles")]
     public int FraccionesDisponibles { get; set; }

@@ -45,6 +45,13 @@ public sealed class DepositoApi
     [JsonPropertyName("estatus")]
     public string Estatus { get; set; } = "pendiente";
 
+    /// <summary>Ticket 8-23: efectivo (Depósito) | transferencia; registros anteriores sin tipo = transferencia.</summary>
+    [JsonPropertyName("tipo_deposito")]
+    public string TipoDeposito { get; set; } = TipoDepositoMobile.Predeterminado;
+
+    /// <summary>Texto del tipo para el historial: «Depósito» / «Transferencia».</summary>
+    public string TipoTexto => TipoDepositoMobile.Etiqueta(TipoDeposito);
+
     /// <summary>"yyyy-MM-dd HH:mm:ss" de la captura.</summary>
     [JsonPropertyName("fecha_creacion")]
     public string? FechaCreacion { get; set; }
@@ -59,7 +66,7 @@ public sealed class DepositoApi
             ? $"Captura: {Helpers.FormatosFecha.FechaLarga(FechaCapturaValor.Value)}"
             : "Captura: -";
 
-    /// <summary>Nube ámbar del mockup 7.3: el depósito aún no lo valida Caja.</summary>
+    /// <summary>Nube ámbar del mockup 7.3: el depósito aún no lo valida Contabilidad (ticket 8-23).</summary>
     public bool Pendiente => Estatus == "pendiente";
 
     /// <summary>Fecha del depósito parseada; null si el backend no la trae.</summary>
