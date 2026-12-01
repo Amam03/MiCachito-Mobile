@@ -328,17 +328,31 @@ public class DevolucionService
             return (false, "La fecha del cachito no corresponde con la fecha del sorteo seleccionado");
         }
 
+        // Ticket 14-23: la presentación elegida define cuántos cachitos se devuelven (1, 5 o 20), con la misma regla que
+        // Desktop y el backend; no se aceptan presentaciones encimadas del mismo billete.
+        int cantidad = modo switch
+        {
+            ModoCapturaDevolucion.Cachitos => EquivCachito,
+            ModoCapturaDevolucion.Tiras => EquivTira,
+            _ => EquivSerie,
+        };
+        var (inicio, fin, errorPresentacion) = PresentacionDevolucion.Rango(p.Vigesimo, cantidad);
+        if (errorPresentacion is not null)
+        {
+            return (false, errorPresentacion);
+        }
+
+        if (inicio > 0 && _enCurso.Any(f => MismoBoleto(f, p) && SeEncimaCon(f, inicio, fin)))
+        {
+            return (false, "Esos cachitos ya están incluidos en otra tira, serie o cachito de esta devolución.");
+        }
+
         _enCurso.Add(new FilaDesglose
         {
             Modo = modo,
             CodigoCompleto = p.CodigoCompleto,
             Billete = p.NumeroBillete ?? "-",
-            Cantidad = modo switch
-            {
-                ModoCapturaDevolucion.Cachitos => EquivCachito,
-                ModoCapturaDevolucion.Tiras => EquivTira,
-                _ => EquivSerie,
-            },
+            Cantidad = cantidad,
             Vigesimo = p.Vigesimo is int v ? $"{v:00}" : "-",
             Serie = p.EsZodiaco ? (p.SignoNombre ?? "-") : (p.Serie ?? "-"),
             FechaSorteoCodigo = p.FechaSorteo,
@@ -357,6 +371,17 @@ public class DevolucionService
         _ = EnviarLatidoAsync();
 
         return (true, string.Empty);
+    }
+
+    private static bool MismoBoleto(FilaDesglose f, BilleteParseado p) =>
+        string.Equals((f.Billete ?? "").TrimStart('0'), (p.NumeroBillete ?? "").TrimStart('0'), StringComparison.Ordinal)
+        && string.Equals(f.SerieFisica ?? "", p.Serie ?? "", StringComparison.Ordinal)
+        && string.Equals(f.SignoCodigo ?? "", p.SignoCodigo ?? "", StringComparison.Ordinal);
+
+    private static bool SeEncimaCon(FilaDesglose f, int inicio, int fin)
+    {
+        var (i, j, error) = PresentacionDevolucion.Rango(f.FraccionNum, f.Cantidad);
+        return error is null && i > 0 && PresentacionDevolucion.SeEnciman(i, j, inicio, fin);
     }
 
     /// <summary>
@@ -380,6 +405,7 @@ public class DevolucionService
             Fraccion = f.FraccionNum,
             SignoCodigo = f.SignoCodigo,
             NumeroSorteo = f.NumeroSorteo,
+            Cantidad = f.Cantidad,
         }).ToList();
 
         // Ticket 2-22: durante el guardado se pausa el latido (un latido tardío

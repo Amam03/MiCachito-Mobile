@@ -180,6 +180,13 @@ public sealed class ItemDevolucionApi
     /// <summary>Dotación (billetes_loteria.numero_sorteo, "4025").</summary>
     [JsonPropertyName("numero_sorteo")]
     public string? NumeroSorteo { get; set; }
+
+    /// <summary>
+    /// Ticket 14-23: presentación devuelta en cachitos (1 cachito, 5 tira, 20 serie). El backend la expande a sus
+    /// vigésimos con la misma regla que Desktop (PresentacionDevolucion).
+    /// </summary>
+    [JsonPropertyName("cantidad")]
+    public int Cantidad { get; set; } = 1;
 }
 
 /// <summary>
