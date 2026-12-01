@@ -16,50 +16,70 @@
              renglón por total (Vencido/Consigna/Pagos/Total) abajo. -->
         <DataTemplate x:Key="PlantillaSorteoEc" x:DataType="entities:SorteoEstadoCuenta">
             <Border
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="{StaticResource McPageBg}"
+                StrokeThickness="0"
+                Padding="14,12"
+                Margin="0,4,0,6">
+                <VerticalStackLayout Spacing="8">
+                    <!-- Encabezado: sorteo (con su dotación) y fecha; debajo, la cantidad. -->
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                        <Label
+                            Grid.Row="0" Grid.Column="0"
+                            Text="{Binding Sorteo}"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            LineBreakMode="WordWrap"
+                            TextColor="{StaticResource McTextDark}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Row="0" Grid.Column="1"
+                            Text="{Binding FechaLarga}"
+                            FontSize="12"
+                            TextColor="{StaticResource McGrayHint}"
+                            VerticalOptions="Center" />
+                        <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+                            <Label Text="Cantidad:" FontSize="12" TextColor="{StaticResource McGrayHint}" VerticalOptions="Center" />
+                            <Label Text="{Binding CantidadTexto}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#E0E0E0" />
+                    <!-- Un renglón por total (orden de la tabla EC: Vencido, Consigna, Pagos, Total). -->
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Vencido:" FontSize="13" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Vencido, StringFormat='$ {0:N2}'}" FontSize="13" HorizontalTextAlignment="End" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Consigna:" FontSize="13" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Consigna, StringFormat='$ {0:N2}'}" FontSize="13" HorizontalTextAlignment="End" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="Pagos:" FontSize="13" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Pagos, StringFormat='$ {0:N2}'}" FontSize="13" HorizontalTextAlignment="End" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="3" Grid.Column="0" Text="Sin clasificar:" FontSize="13" TextColor="{StaticResource McTextDark}" IsVisible="{Binding TieneSinClasificar}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding SinClasificar, StringFormat='$ {0:N2}'}" FontSize="13" HorizontalTextAlignment="End" TextColor="{StaticResource McTextDark}" IsVisible="{Binding TieneSinClasificar}" />
+                        <Label Grid.Row="4" Grid.Column="0" Text="Total:" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding Total, StringFormat='$ {0:N2}'}" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="End" TextColor="{StaticResource McTextDark}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+
+        <!-- Nota de crédito (sección independiente, como en Escritorio): importe TOTAL original y disponible. -->
+        <DataTemplate x:Key="PlantillaNotaEc" x:DataType="entities:NotaCreditoEstadoCuenta">
+            <Border
                 StrokeShape="RoundRectangle 8"
                 BackgroundColor="{StaticResource McPageBg}"
                 StrokeThickness="0"
                 Padding="12,10"
                 Margin="0,2,0,4">
                 <VerticalStackLayout Spacing="4">
-                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
-                        <Label
-                            Grid.Row="0" Grid.Column="0"
-                            Text="Cantidad"
-                            FontSize="12"
-                            TextColor="{StaticResource McGrayHint}"
-                            VerticalOptions="Center" />
-                        <Label
-                            Grid.Row="0" Grid.Column="1"
-                            Text="{Binding Sorteo}"
-                            FontSize="14"
-                            FontAttributes="Bold"
-                            TextColor="{StaticResource McTextDark}"
-                            VerticalOptions="Center" />
-                        <Label
-                            Grid.Row="0" Grid.Column="2"
-                            Text="{Binding FechaLarga}"
-                            FontSize="12"
-                            TextColor="{StaticResource McGrayHint}"
-                            VerticalOptions="Center" />
-                        <Label
-                            Grid.Row="1" Grid.Column="0"
-                            Text="{Binding Cantidad, StringFormat='{0}'}"
-                            FontSize="13"
-                            FontAttributes="Bold"
-                            TextColor="{StaticResource McTextDark}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="{Binding Folio}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Column="1" Text="{Binding FechaLarga}" FontSize="12" TextColor="{StaticResource McGrayHint}" />
                     </Grid>
-                    <!-- Un renglón por total (orden de la tabla EC:
-                         Vencido, Consigna, Pagos, Total). -->
-                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6" Margin="0,4,0,0">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Vencido:" FontSize="12" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Vencido, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="1" Grid.Column="0" Text="Consigna:" FontSize="12" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Consigna, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="2" Grid.Column="0" Text="Pagos:" FontSize="12" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Pagos, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="3" Grid.Column="0" Text="Total:" FontSize="12" TextColor="{StaticResource McTextDark}" />
-                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Total, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                    <Label Text="{Binding Devolucion, StringFormat='Devolución: {0}'}" FontSize="12" TextColor="{StaticResource McGrayHint}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6" Margin="0,4,0,0">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Importe:" FontSize="12" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Importe, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Disponible:" FontSize="12" TextColor="{StaticResource McTextDark}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Disponible, StringFormat='$ {0:N2}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
@@ -196,6 +216,21 @@
                         </VerticalStackLayout>
                     </Border>
 
+                    <!-- Reporte generado: notas de crédito (sección independiente; solo si el billetero tiene) -->
+                    <Border
+                        IsVisible="{Binding HayNotasEc}"
+                        StrokeShape="RoundRectangle 10"
+                        BackgroundColor="White"
+                        StrokeThickness="0"
+                        Padding="14,12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Notas de crédito" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                            <VerticalStackLayout
+                                BindableLayout.ItemsSource="{Binding NotasEc}"
+                                BindableLayout.ItemTemplate="{StaticResource PlantillaNotaEc}" />
+                        </VerticalStackLayout>
+                    </Border>
+
                     <!-- Reporte generado: totales -->
                     <Border
                         IsVisible="{Binding HayReporte}"
@@ -203,15 +238,17 @@
                         BackgroundColor="White"
                         StrokeThickness="0"
                         Padding="14,12">
-                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
                             <Label Grid.Row="0" Grid.Column="0" Text="Vencido Total:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                             <Label Grid.Row="0" Grid.Column="1" Text="{Binding VencidoTotal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                             <Label Grid.Row="1" Grid.Column="0" Text="Consigna Total:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                             <Label Grid.Row="1" Grid.Column="1" Text="{Binding ConsignaTotal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                             <Label Grid.Row="2" Grid.Column="0" Text="Pagos Total:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                             <Label Grid.Row="2" Grid.Column="1" Text="{Binding PagosTotal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                            <Label Grid.Row="3" Grid.Column="0" Text="Total Final:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding TotalFinal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                            <Label Grid.Row="3" Grid.Column="0" Text="Sin clasificar Total:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" IsVisible="{Binding TieneSinClasificarTotal}" />
+                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding SinClasificarTotal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" IsVisible="{Binding TieneSinClasificarTotal}" />
+                            <Label Grid.Row="4" Grid.Column="0" Text="Total Final:" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                            <Label Grid.Row="4" Grid.Column="1" Text="{Binding TotalFinal, StringFormat='$ {0:N2}'}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
                         </Grid>
                     </Border>
 

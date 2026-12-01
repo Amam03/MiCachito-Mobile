@@ -54,6 +54,7 @@ public class EstadoCuentaService
             CapacidadDeCredito = api.Conceptos?.CapacidadDeCredito ?? 0m,
             VencidoTotal = api.Totales?.Vencido ?? 0m,
             ConsignaTotal = api.Totales?.Consigna ?? 0m,
+            SinClasificarTotal = api.Totales?.SinClasificar ?? 0m,
             PagosTotal = api.Totales?.Pagos ?? 0m,
             TotalFinal = api.Totales?.Total ?? 0m,
         };
@@ -66,17 +67,19 @@ public class EstadoCuentaService
 
         foreach (SorteoEstadoCuentaApi s in api.Sorteos ?? new List<SorteoEstadoCuentaApi>())
         {
-            // Fecha cruda del backend → DateOnly es-MX seguro (patrón FA/FAC).
-            if (!FormatosFecha.TryParseFechaBackend(s.Fecha, out DateOnly fecha))
-            {
-                continue; // sin fecha no hay fila confiable — no inventar
-            }
+            // Fecha cruda del backend → DateOnly es-MX seguro (patrón FA/FAC). Un sorteo SIN fecha (p. ej. sin clasificar) se
+            // muestra igual, con "—": es el mismo reporte de Escritorio, no se descartan filas ni se inventa la fecha.
+            DateTime? fechaFila = FormatosFecha.TryParseFechaBackend(s.Fecha, out DateOnly fecha)
+                ? fecha.ToDateTime(TimeOnly.MinValue)
+                : null;
 
             estado.Sorteos.Add(new SorteoEstadoCuenta
             {
                 Sorteo = s.Sorteo,
-                Fecha = fecha.ToDateTime(TimeOnly.MinValue),
+                Fecha = fechaFila,
                 Cantidad = s.Cantidad,
+                CantidadTexto = FormatearCantidad(s),
+                SinClasificar = s.SinClasificar,
                 Vencido = s.Vencido,
                 Consigna = s.Consigna,
                 Pagos = s.Pagos,
@@ -84,6 +87,35 @@ public class EstadoCuentaService
             });
         }
 
+        foreach (NotaCreditoEstadoCuentaApi n in api.NotasCredito ?? new List<NotaCreditoEstadoCuentaApi>())
+        {
+            estado.Notas.Add(new NotaCreditoEstadoCuenta
+            {
+                Folio = n.FolioNota,
+                Devolucion = n.FolioDevolucion ?? string.Empty,
+                Fecha = FormatosFecha.TryParseFechaBackend(n.Fecha, out DateOnly fn) ? fn.ToDateTime(TimeOnly.MinValue) : null,
+                Importe = n.Importe,
+                Aplicado = n.Aplicado,
+                Disponible = n.Disponible,
+            });
+        }
+
         return estado;
+    }
+
+    /// <summary>
+    /// Cantidad como en Escritorio: Lotería Nacional en series con 2 decimales (0.20, 3.00); el resto en enteros. Con un
+    /// backend anterior (sin cantidad_valor) se muestra el entero que mande.
+    /// </summary>
+    public static string FormatearCantidad(SorteoEstadoCuentaApi s)
+    {
+        if (s.CantidadValor is not decimal valor)
+        {
+            return s.Cantidad.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        return string.Equals(s.Unidad, "series", StringComparison.OrdinalIgnoreCase)
+            ? valor.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
+            : decimal.Round(valor, 0, MidpointRounding.AwayFromZero).ToString("0", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

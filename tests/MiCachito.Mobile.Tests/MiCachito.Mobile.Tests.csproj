@@ -40,6 +40,9 @@
     <Compile Include="../../Models/Entities/CuentaBancariaApi.cs" Link="Models/CuentaBancariaApi.cs" />
     <Compile Include="../../Helpers/FormatosFecha.cs" Link="Helpers/FormatosFecha.cs" />
     <Compile Include="../../Services/DepositoService.cs" Link="Services/DepositoService.cs" />
+    <Compile Include="../../Models/Entities/EstadoCuentaApi.cs" Link="Models/EstadoCuentaApi.cs" />
+    <Compile Include="../../Models/Entities/EstadoCuenta.cs" Link="Models/EstadoCuenta.cs" />
+    <Compile Include="../../Services/EstadoCuentaService.cs" Link="Services/EstadoCuentaService.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
   </ItemGroup>
 

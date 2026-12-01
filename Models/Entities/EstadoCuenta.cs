@@ -62,8 +62,28 @@ public class EstadoCuenta
     /// <summary>Total de la columna Pagos (del bloque totales del endpoint).</summary>
     public decimal PagosTotal { get; set; }
 
-    /// <summary>Total final = Consigna − Pagos (del endpoint; puede ser negativo).</summary>
+    /// <summary>Total de lo dado sin clasificar por fecha (0 en lo normal).</summary>
+    public decimal SinClasificarTotal { get; set; }
+
+    /// <summary>Total final = Vencido + Consigna + Sin clasificar − Pagos (del endpoint, igual que Escritorio).</summary>
     public decimal TotalFinal { get; set; }
+
+    /// <summary>Notas de crédito: importe total original y saldo disponible (sección independiente, como en Escritorio).</summary>
+    public ObservableCollection<NotaCreditoEstadoCuenta> Notas { get; } = new();
+}
+
+/// <summary>Nota de crédito del Estado de Cuenta (importe TOTAL original y disponible).</summary>
+public class NotaCreditoEstadoCuenta
+{
+    public string Folio { get; set; } = string.Empty;
+    public string Devolucion { get; set; } = string.Empty;
+    public DateTime? Fecha { get; set; }
+    public decimal Importe { get; set; }
+    public decimal Aplicado { get; set; }
+    public decimal Disponible { get; set; }
+
+    /// <summary>Fecha en formato de pantalla ("—" si no hay).</summary>
+    public string FechaLarga => Fecha is null ? "—" : Helpers.FormatosFecha.FechaLarga(Fecha.Value);
 }
 
 /// <summary>
@@ -77,14 +97,25 @@ public class SorteoEstadoCuenta
     public string Sorteo { get; set; } = string.Empty;
 
     /// <summary>Fecha del primer documento de consignación del grupo.</summary>
-    public DateTime Fecha { get; set; }
+    public DateTime? Fecha { get; set; }
 
-    /// <summary>Fecha en formato de pantalla "26-octubre-2025" (es-MX fijo).</summary>
-    public string FechaLarga => Helpers.FormatosFecha.FechaLarga(Fecha);
+    /// <summary>Fecha en formato de pantalla "26-octubre-2025" (es-MX fijo); "—" si el sorteo no tiene fecha.</summary>
+    public string FechaLarga => Fecha is null ? "—" : Helpers.FormatosFecha.FechaLarga(Fecha.Value);
 
-    /// <summary>Piezas históricamente consignadas del sorteo.</summary>
+    /// <summary>Fecha corta del PDF (dd-MM-yyyy); "—" si no hay.</summary>
+    public string FechaCorta => Fecha is null ? "—" : Fecha.Value.ToString("dd-MM-yyyy", System.Globalization.CultureInfo.CurrentCulture);
+
+    /// <summary>Piezas (entero; compatibilidad).</summary>
     public int Cantidad { get; set; }
 
+    /// <summary>Cantidad como la muestra Escritorio: series con 2 decimales en Lotería Nacional; enteros en el resto.</summary>
+    public string CantidadTexto { get; set; } = "0";
+
+    /// <summary>Total dado sin clasificar (0 en lo normal).</summary>
+    public decimal SinClasificar { get; set; }
+
+    /// <summary>Muestra el renglón «Sin clasificar» solo cuando aplica.</summary>
+    public bool TieneSinClasificar => SinClasificar != 0m;
     /// <summary>Importe vencido por fecha (sin descontar pagos).</summary>
     public decimal Vencido { get; set; }
 

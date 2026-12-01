@@ -254,6 +254,13 @@ public partial class ReportesViewModel : BaseViewModel
     public decimal ConsignaTotal => EstadoCuenta?.ConsignaTotal ?? 0m;
     public decimal PagosTotal => EstadoCuenta?.PagosTotal ?? 0m;
     public decimal TotalFinal => EstadoCuenta?.TotalFinal ?? 0m;
+    public decimal SinClasificarTotal => EstadoCuenta?.SinClasificarTotal ?? 0m;
+    public bool TieneSinClasificarTotal => SinClasificarTotal != 0m;
+
+    /// <summary>Notas de crédito del billetero (importe total y disponible), sección independiente como en Escritorio.</summary>
+    public IReadOnlyList<NotaCreditoEstadoCuenta> NotasEc =>
+        (IReadOnlyList<NotaCreditoEstadoCuenta>?)EstadoCuenta?.Notas ?? new List<NotaCreditoEstadoCuenta>();
+    public bool HayNotasEc => EstadoCuenta?.Notas.Count > 0;
 
     // ── Fondo de Ahorro: derivadas ──
 
@@ -419,6 +426,7 @@ public partial class ReportesViewModel : BaseViewModel
             nameof(FondoDeAhorro), nameof(Fideicomiso), nameof(Pagares),
             nameof(BolsaElectronica), nameof(GarantiaTotal), nameof(CapacidadDeCredito),
             nameof(VencidoTotal), nameof(ConsignaTotal), nameof(PagosTotal), nameof(TotalFinal),
+            nameof(SinClasificarTotal), nameof(TieneSinClasificarTotal), nameof(NotasEc), nameof(HayNotasEc),
         })
         {
             OnPropertyChanged(n);
@@ -492,6 +500,10 @@ public partial class ReportesViewModel : BaseViewModel
             OnPropertyChanged(nameof(SinReporte));
             OnPropertyChanged(nameof(SinSorteos));
             OnPropertyChanged(nameof(SorteosEc));
+            OnPropertyChanged(nameof(NotasEc));
+            OnPropertyChanged(nameof(HayNotasEc));
+            OnPropertyChanged(nameof(SinClasificarTotal));
+            OnPropertyChanged(nameof(TieneSinClasificarTotal));
         }
         catch (TaskCanceledException)
         {

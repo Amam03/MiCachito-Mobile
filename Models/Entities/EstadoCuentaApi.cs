@@ -35,6 +35,32 @@ public sealed class EstadoCuentaApi
     /// <summary>Totales de la tabla por sorteo.</summary>
     [JsonPropertyName("totales")]
     public TotalesEstadoCuentaApi? Totales { get; set; }
+
+    /// <summary>Notas de crédito del billetero (importe total y disponible), como en el Estado de Cuenta de Escritorio.</summary>
+    [JsonPropertyName("notas_credito")]
+    public List<NotaCreditoEstadoCuentaApi>? NotasCredito { get; set; }
+}
+
+/// <summary>Nota de crédito del Estado de Cuenta: importe TOTAL original (no baja con el uso) y lo que aún tiene disponible.</summary>
+public sealed class NotaCreditoEstadoCuentaApi
+{
+    [JsonPropertyName("folio_nota")]
+    public string FolioNota { get; set; } = string.Empty;
+
+    [JsonPropertyName("folio_devolucion")]
+    public string? FolioDevolucion { get; set; }
+
+    [JsonPropertyName("fecha")]
+    public string? Fecha { get; set; }
+
+    [JsonPropertyName("importe")]
+    public decimal Importe { get; set; }
+
+    [JsonPropertyName("aplicado")]
+    public decimal Aplicado { get; set; }
+
+    [JsonPropertyName("disponible")]
+    public decimal Disponible { get; set; }
 }
 
 /// <summary>Identidad del billetero para el encabezado del PDF.</summary>
@@ -92,9 +118,21 @@ public sealed class SorteoEstadoCuentaApi
     [JsonPropertyName("fecha")]
     public string? Fecha { get; set; }
 
-    /// <summary>Piezas históricamente consignadas del sorteo.</summary>
+    /// <summary>Piezas (entero; compatibilidad con versiones anteriores).</summary>
     [JsonPropertyName("cantidad")]
     public int Cantidad { get; set; }
+
+    /// <summary>Cantidad real, igual que en Escritorio (series con decimales en Lotería Nacional). Null en backends anteriores.</summary>
+    [JsonPropertyName("cantidad_valor")]
+    public decimal? CantidadValor { get; set; }
+
+    /// <summary>Unidad de la cantidad ("series", "billetes", "piezas").</summary>
+    [JsonPropertyName("unidad")]
+    public string? Unidad { get; set; }
+
+    /// <summary>Total dado sin clasificar por fecha (cuando no hay regla de Vencido/Consigna); 0 en lo normal.</summary>
+    [JsonPropertyName("sin_clasificar")]
+    public decimal SinClasificar { get; set; }
 
     /// <summary>Monto vencido por fecha (sin descontar pagos).</summary>
     [JsonPropertyName("vencido")]
@@ -128,7 +166,11 @@ public sealed class TotalesEstadoCuentaApi
     [JsonPropertyName("pagos")]
     public decimal Pagos { get; set; }
 
-    /// <summary>Total final (Consigna − Pagos).</summary>
+    /// <summary>Total de lo dado sin clasificar por fecha.</summary>
+    [JsonPropertyName("sin_clasificar")]
+    public decimal SinClasificar { get; set; }
+
+    /// <summary>Total final (Vencido + Consigna + Sin clasificar − Pagos), igual que Escritorio.</summary>
     [JsonPropertyName("total")]
     public decimal Total { get; set; }
 }

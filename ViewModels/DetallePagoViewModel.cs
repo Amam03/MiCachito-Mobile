@@ -250,6 +250,7 @@ public partial class DetallePagoViewModel : ObservableObject, IQueryAttributable
         "cheque" => "Cheque",
         "deposito" => "Depósito",
         "tarjeta" => "Tarjeta",
+        "nota_credito" => "Nota de crédito",   // saldo a favor aplicado (no es dinero recibido)
         _ => string.IsNullOrEmpty(tipo) ? "Pago" : Capitalizar(tipo),
     };
 
@@ -401,6 +402,7 @@ public partial class DetallePagoViewModel : ObservableObject, IQueryAttributable
                 case "transferencia":
                 case "deposito": depositos = d.Monto; break;
                 case "cheque": cheques = d.Monto; break;
+                case "nota_credito": notas = d.Monto; break;   // nunca como efectivo ni deposito
                 default: efectivo = d.Monto; break;
             }
         }

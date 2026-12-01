@@ -134,8 +134,9 @@ public class EstadoDeCuentaPdfService
         SKPaint fuenteNegrita,
         SKPaint fuenteBlancaNegrita)
     {
-        // Columnas: Sorteo | Fecha | Cantidad | Vencido | Consigna | Pagos | Total
-        float[] xs = { 36f, 250f, 320f, 380f, 440f, 500f, Ancho - 36f };
+        // Columnas: Sorteo | Fecha (izquierda) y Cantidad | Vencido | Consigna | Pagos | Total (alineadas a la DERECHA en xs[2..6]).
+        // Separación suficiente para importes de hasta 6 cifras sin que se monten entre columnas.
+        float[] xs = ColumnasTabla;
 
         bool sinEncabezado = true;
         foreach (SorteoEstadoCuenta s in estado.Sorteos)
@@ -151,14 +152,17 @@ public class EstadoDeCuentaPdfService
                 sinEncabezado = false;
             }
 
-            DibujarTexto(canvas, fuenteNegrita, s.Sorteo, xs[0], y);
-            DibujarTexto(canvas, fuenteNormal, s.Fecha.ToString("dd-MM-yyyy", CultureInfo.CurrentCulture), xs[1], y);
-            DibujarDerecha(canvas, fuenteNormal, s.Cantidad.ToString(CultureInfo.CurrentCulture), xs[2] + 30f, y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Vencido), xs[3] + 40f, y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Consigna), xs[4] + 40f, y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Pagos), xs[5] + 40f, y);
+            DibujarTexto(canvas, fuenteNegrita, Recortar(fuenteNegrita, s.Sorteo, xs[1] - xs[0] - 10f), xs[0], y);
+            DibujarTexto(canvas, fuenteNormal, s.FechaCorta, xs[1], y);
+            DibujarDerecha(canvas, fuenteNormal, s.CantidadTexto, xs[2], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Vencido), xs[3], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Consigna), xs[4], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(s.Pagos), xs[5], y);
             DibujarDerecha(canvas, fuenteNegrita, Moneda(s.Total), xs[6], y);
-            y += Linea;
+            // Separador tenue entre filas para que la tabla no se vea amontonada.
+            using var separador = new SKPaint { Color = new SKColor(0xDD, 0xDD, 0xDD), Style = SKPaintStyle.Stroke, StrokeWidth = 0.5f };
+            canvas.DrawLine(34f, y + 5.5f, Ancho - 34f, y + 5.5f, separador);
+            y += Linea + 5f;
         }
 
         // Sin sorteos: solo el encabezado (respaldo, p. ej. billetero
@@ -172,6 +176,28 @@ public class EstadoDeCuentaPdfService
         return y;
     }
 
+    /// <summary>
+    /// Posiciones de la tabla: Sorteo y Fecha (x de inicio) y bordes DERECHOS de Cantidad, Vencido, Consigna, Pagos y Total.
+    /// Área útil 36–576 pt.
+    /// </summary>
+    private static readonly float[] ColumnasTabla = { 36f, 212f, 316f, 382f, 448f, 514f, 576f };
+
+    /// <summary>Recorta el texto con «…» para que no invada la columna siguiente.</summary>
+    private static string Recortar(SKPaint fuente, string texto, float anchoMax)
+    {
+        if (fuente.MeasureText(texto) <= anchoMax)
+        {
+            return texto;
+        }
+
+        while (texto.Length > 1 && fuente.MeasureText(texto + "…") > anchoMax)
+        {
+            texto = texto[..^1];
+        }
+
+        return texto.TrimEnd() + "…";
+    }
+
     /// <summary>Barra de encabezado roja con los 7 títulos (repetida por página).</summary>
     private static void DibujarEncabezadoTabla(SKCanvas canvas, float[] xs, float y, SKPaint fuenteBlancaNegrita)
     {
@@ -183,7 +209,8 @@ public class EstadoDeCuentaPdfService
         string[] titulos = { "Sorteo", "Fecha", "Cantidad", "Vencido", "Consigna", "Pagos", "Total" };
         for (int i = 0; i < titulos.Length; i++)
         {
-            if (i == titulos.Length - 1)
+            // Sorteo y Fecha a la izquierda; las columnas numéricas alineadas a la derecha, igual que sus importes.
+            if (i >= 2)
             {
                 DibujarDerecha(canvas, fuenteBlancaNegrita, titulos[i], xs[i], y + 11.5f);
             }
