@@ -48,12 +48,18 @@
                     HorizontalOptions="Center"
                     VerticalOptions="Center">
 
-                    <Image
-                        Source="{Binding LogoIcon}"
-                        HeightRequest="32"
-                        WidthRequest="110"
-                        Aspect="AspectFit"
-                        HorizontalOptions="Center" />
+                    <!-- El logo oficial trae su propio fondo: se muestra como placa redondeada 3:2 -->
+                    <Border
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        HeightRequest="48"
+                        WidthRequest="72"
+                        Padding="0"
+                        HorizontalOptions="Center">
+                        <Image
+                            Source="{Binding LogoIcon}"
+                            Aspect="AspectFill" />
+                    </Border>
 
                     <Label
                         Text="{Binding NombreProveedor}"

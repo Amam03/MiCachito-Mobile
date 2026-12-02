@@ -58,12 +58,14 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="entities:ProveedorTiempoAire">
 
+                        <!-- Tarjeta uniforme: logo oficial (3:2, trae su fondo) arriba y, debajo,
+                             el proveedor y el servicio del catalogo. Seleccion = mismo comando de antes. -->
                         <Border
-                            StrokeThickness="0"
+                            Stroke="{StaticResource McDivider}"
+                            StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
-                            BackgroundColor="{Binding ColorTarjeta}"
-                            HeightRequest="96"
-                            Padding="8,10"
+                            BackgroundColor="White"
+                            Padding="0"
                             SemanticProperties.Description="{Binding DisplayText}">
 
                             <Border.GestureRecognizers>
@@ -72,32 +74,43 @@
                                     CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
 
-                            <!-- Logo del operador + nombre (distingue variantes que comparten logo) -->
-                            <VerticalStackLayout
-                                Spacing="6"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center">
+                            <Grid RowDefinitions="Auto,52" RowSpacing="0">
 
                                 <Image
+                                    Grid.Row="0"
                                     Source="{Binding LogoIcon}"
-                                    HeightRequest="40"
-                                    WidthRequest="120"
-                                    Aspect="AspectFit"
-                                    HorizontalOptions="Center" />
+                                    HeightRequest="100"
+                                    Aspect="AspectFill" />
 
-                                <!-- Solo el sub-producto (el logo ya dice el operador): evita texto duplicado/encimado -->
-                                <Label
-                                    Text="{Binding Subproducto}"
-                                    IsVisible="{Binding TieneSubproducto}"
-                                    FontSize="12"
-                                    FontAttributes="Bold"
-                                    FontFamily="OpenSansSemibold"
-                                    TextColor="{Binding TextColor}"
-                                    HorizontalTextAlignment="Center"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="2" />
+                                <VerticalStackLayout
+                                    Grid.Row="1"
+                                    Padding="6,0"
+                                    Spacing="1"
+                                    VerticalOptions="Center">
 
-                            </VerticalStackLayout>
+                                    <Label
+                                        Text="{Binding NombreProveedor}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        FontFamily="OpenSansSemibold"
+                                        TextColor="{StaticResource McTextDark}"
+                                        HorizontalTextAlignment="Center"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1" />
+
+                                    <!-- Servicio del catalogo (solo si lo trae); no se inventa -->
+                                    <Label
+                                        Text="{Binding ServicioTexto}"
+                                        IsVisible="{Binding TieneSubproducto}"
+                                        FontSize="11"
+                                        TextColor="{StaticResource McTaButtonText}"
+                                        HorizontalTextAlignment="Center"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1" />
+
+                                </VerticalStackLayout>
+
+                            </Grid>
 
                         </Border>
 

@@ -72,7 +72,10 @@ public class TicketPdfService
             // En el PDF de referencia: ~117×96 pt centrado arriba
             float escala = 96f / logo.Height;
             float w = logo.Width * escala;
-            canvas.DrawBitmap(logo, (Ancho - w) / 2f, y, new SKPaint { FilterQuality = SKFilterQuality.Medium });
+            // Se dibuja en un rectángulo destino: la sobrecarga (bitmap, x, y) pinta a
+            // tamaño original (378×309 pt) y el logo cubría la mitad de la hoja.
+            using var pincelLogo = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true };
+            canvas.DrawBitmap(logo, SKRect.Create((Ancho - w) / 2f, y, w, 96f), pincelLogo);
             y += 96f + 8f;
         }
 

@@ -36,6 +36,17 @@ public class ProveedorTiempoAire
     public bool TieneSubproducto => !string.IsNullOrWhiteSpace(Subproducto);
 
     /// <summary>
+    /// Servicio a mostrar bajo el logo de la tarjeta: el sub-producto tal como lo entrega el
+    /// catálogo, solo con formato de presentación ("RECARGA" → "Recarga", "X TIEMPO" → "X Tiempo").
+    /// No inventa servicios: vacío cuando el catálogo no trae sub-producto.
+    /// </summary>
+    public string ServicioTexto =>
+        string.IsNullOrWhiteSpace(Subproducto)
+            ? string.Empty
+            : System.Globalization.CultureInfo.GetCultureInfo("es-MX").TextInfo
+                .ToTitleCase(Subproducto.Trim().ToLowerInvariant());
+
+    /// <summary>
     /// Color de fondo de la tarjeta (color de marca del proveedor).
     /// </summary>
     public Color ColorTarjeta { get; set; } = Color.FromArgb("#002F7A");
