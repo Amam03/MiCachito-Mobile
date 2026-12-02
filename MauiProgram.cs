@@ -42,6 +42,12 @@ namespace MiCachito.Mobile
             // operaciones con resultado desconocido deben sobrevivir entre pantallas/servicios.
             builder.Services.AddSingleton<Services.Idempotencia.EjecutorIdempotente>();
 
+            // E6.9: Tiempo Aire contra el backend (catálogo, recargas TAECEL). SINGLETON: las referencias de
+            // idempotencia de las recargas pendientes deben sobrevivir entre pantallas.
+            builder.Services.AddSingleton(sp => new Services.TiempoAireService(
+                sp.GetRequiredService<IApiClient>(),
+                () => sp.GetRequiredService<ISessionService>().CurrentSession?.Billetero?.IdBilletero.ToString()));
+
             builder.Services.AddSingleton<SessionService>();
 
     // Carrito TEC: Singleton como SessionService, porque las pantallas 12,

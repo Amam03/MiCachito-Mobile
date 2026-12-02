@@ -58,8 +58,16 @@ public class ProveedorTiempoAire
     public double LogoHeight { get; set; } = 32;
 
     /// <summary>
+    /// Código del proveedor en el backend (E6.9): es el valor que se envía como
+    /// <c>codigo_proveedor</c> al solicitar una recarga. Null mientras el proveedor
+    /// provenga solo de los datos locales (Data/TiempoAireData, solo apariencia).
+    /// </summary>
+    public string? CodigoProveedor { get; set; }
+
+    /// <summary>
     /// Lista de montos disponibles para este proveedor/subproducto.
-    /// Se llena desde Data/TiempoAireData.cs (estático, UI-only).
+    /// E6.9: los montos válidos vienen del backend (TiempoAireService); la lista local de
+    /// Data/TiempoAireData ya no se usa para vender, solo conserva colores y logos.
     /// </summary>
     public IReadOnlyList<decimal> Montos { get; set; } = Array.Empty<decimal>();
 }

@@ -43,7 +43,16 @@
     <Compile Include="../../Models/Entities/EstadoCuentaApi.cs" Link="Models/EstadoCuentaApi.cs" />
     <Compile Include="../../Models/Entities/EstadoCuenta.cs" Link="Models/EstadoCuenta.cs" />
     <Compile Include="../../Services/EstadoCuentaService.cs" Link="Services/EstadoCuentaService.cs" />
+    <!-- E6.9: Tiempo Aire contra el backend (TAECEL): servicio, estados y modelos puros (sin MAUI). -->
+    <Compile Include="../../Services/TiempoAireService.cs" Link="Services/TiempoAireService.cs" />
+    <Compile Include="../../Services/TiempoAireTelefono.cs" Link="Services/TiempoAireTelefono.cs" />
+    <Compile Include="../../Models/Responses/TiempoAireApi.cs" Link="Models/TiempoAireApi.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- E6.9: sobres JSON generados con el CODIGO REAL del backend (solo lectura) para probar el contrato. -->
+    <None Include="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "data": {
+        "id_transaccion": 7951,
+        "estado": "exitosa",
+        "estado_final": true,
+        "mensaje": "La recarga se realizo correctamente.",
+        "monto": 10,
+        "destino": "******1284",
+        "codigo_proveedor": "RE_MOVISTAR",
+        "fecha": "2026-12-01",
+        "hora": "15:52:06",
+        "folio": "587000",
+        "id_venta": 2462
+    },
+    "message": "La recarga se realizo correctamente."
+}

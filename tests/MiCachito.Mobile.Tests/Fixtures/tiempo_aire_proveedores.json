@@ -1,0 +1,830 @@
+{
+    "success": true,
+    "data": [
+        {
+            "id_proveedor": 1,
+            "id_app": 1,
+            "nombre_proveedor": "Telcel",
+            "subproducto": "RECARGA",
+            "codigo_proveedor": "RE_TELCEL_RECARGA",
+            "montos": [
+                10,
+                20,
+                30,
+                50,
+                80,
+                100,
+                150,
+                200,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                10,
+                20,
+                30,
+                50,
+                80,
+                100,
+                150,
+                200,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 2,
+            "id_app": 2,
+            "nombre_proveedor": "Telcel",
+            "subproducto": "PAQUETE",
+            "codigo_proveedor": "RE_TELCEL_PAQUETE",
+            "montos": [
+                10,
+                20,
+                30,
+                50,
+                80,
+                100,
+                150,
+                200,
+                270,
+                300,
+                400,
+                500,
+                1200,
+                2400
+            ],
+            "montos_vendibles": [
+                10,
+                20,
+                30,
+                50,
+                80,
+                100,
+                150,
+                200,
+                270,
+                300,
+                400,
+                500,
+                1200,
+                2400
+            ]
+        },
+        {
+            "id_proveedor": 3,
+            "id_app": 3,
+            "nombre_proveedor": "Telcel",
+            "subproducto": "INTERNET",
+            "codigo_proveedor": "RE_TELCEL_INTERNET",
+            "montos": [
+                10,
+                20,
+                30,
+                50,
+                80,
+                100,
+                150,
+                200,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                20,
+                30,
+                50,
+                100,
+                150,
+                200,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 4,
+            "id_app": 4,
+            "nombre_proveedor": "Telcel",
+            "subproducto": "X TIEMPO",
+            "codigo_proveedor": "RE_TELCEL_X_TIEMPO",
+            "montos": [
+                10,
+                20,
+                25
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 5,
+            "id_app": 5,
+            "nombre_proveedor": "AT&T",
+            "subproducto": "",
+            "codigo_proveedor": "RE_AT_T",
+            "montos": [
+                10,
+                15,
+                20,
+                30,
+                50,
+                70,
+                100,
+                120,
+                150,
+                200,
+                300,
+                500,
+                1000
+            ],
+            "montos_vendibles": [
+                10,
+                20,
+                30,
+                50,
+                70,
+                100,
+                120,
+                150,
+                200,
+                300
+            ]
+        },
+        {
+            "id_proveedor": 6,
+            "id_app": 6,
+            "nombre_proveedor": "Movistar",
+            "subproducto": "",
+            "codigo_proveedor": "RE_MOVISTAR",
+            "montos": [
+                0,
+                10,
+                20,
+                30,
+                50,
+                60,
+                70,
+                80,
+                100,
+                120,
+                140,
+                150,
+                200,
+                250,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                10,
+                20,
+                30,
+                50,
+                60,
+                80,
+                100,
+                120,
+                150,
+                200,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 7,
+            "id_app": 7,
+            "nombre_proveedor": "Bait",
+            "subproducto": "",
+            "codigo_proveedor": "RE_BAIT",
+            "montos": [
+                30,
+                50,
+                60,
+                100,
+                120,
+                125,
+                200,
+                230,
+                300
+            ],
+            "montos_vendibles": [
+                30,
+                50,
+                60,
+                100,
+                120,
+                125,
+                200,
+                230,
+                300
+            ]
+        },
+        {
+            "id_proveedor": 8,
+            "id_app": 8,
+            "nombre_proveedor": "Bait",
+            "subproducto": "Internet",
+            "codigo_proveedor": "RE_BAIT_INTERNET",
+            "montos": [
+                110,
+                210,
+                410
+            ],
+            "montos_vendibles": [
+                110,
+                210,
+                410
+            ]
+        },
+        {
+            "id_proveedor": 9,
+            "id_app": 9,
+            "nombre_proveedor": "Bait",
+            "subproducto": "Internet en Casa",
+            "codigo_proveedor": "RE_BAIT_INTERNET_EN_CASA",
+            "montos": [
+                99,
+                349
+            ],
+            "montos_vendibles": [
+                99,
+                349
+            ]
+        },
+        {
+            "id_proveedor": 10,
+            "id_app": 10,
+            "nombre_proveedor": "Bait",
+            "subproducto": "Paquetes",
+            "codigo_proveedor": "RE_BAIT_PAQUETES",
+            "montos": [
+                550,
+                800,
+                1050,
+                1500,
+                2000,
+                2900
+            ],
+            "montos_vendibles": [
+                550,
+                800,
+                1500,
+                2000
+            ]
+        },
+        {
+            "id_proveedor": 11,
+            "id_app": 11,
+            "nombre_proveedor": "Internet para el Bienestar",
+            "subproducto": "",
+            "codigo_proveedor": "RE_INTERNET_PARA_EL_BIENESTAR",
+            "montos": [
+                50,
+                70,
+                100,
+                130,
+                150,
+                190,
+                250,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                50,
+                70,
+                100,
+                130,
+                190,
+                250,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 12,
+            "id_app": 12,
+            "nombre_proveedor": "CFE Internet",
+            "subproducto": "",
+            "codigo_proveedor": "RE_CFE_INTERNET",
+            "montos": [
+                35,
+                85,
+                105,
+                155,
+                160,
+                180,
+                220,
+                275,
+                325,
+                425,
+                510,
+                520,
+                755
+            ],
+            "montos_vendibles": [
+                35,
+                85,
+                105,
+                155,
+                160,
+                180,
+                220,
+                275,
+                325,
+                510,
+                520,
+                755
+            ]
+        },
+        {
+            "id_proveedor": 13,
+            "id_app": 13,
+            "nombre_proveedor": "Virquin Mobile",
+            "subproducto": "",
+            "codigo_proveedor": "RE_VIRQUIN_MOBILE",
+            "montos": [
+                20,
+                30,
+                40,
+                50,
+                100,
+                150,
+                200,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                20,
+                30,
+                40,
+                50,
+                100,
+                150,
+                200,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 14,
+            "id_app": 14,
+            "nombre_proveedor": "Soriana Movil",
+            "subproducto": "",
+            "codigo_proveedor": "RE_SORIANA_MOVIL",
+            "montos": [
+                30,
+                50,
+                100,
+                150,
+                200,
+                500
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 15,
+            "id_app": 15,
+            "nombre_proveedor": "Soriana Movil",
+            "subproducto": "Paquetes",
+            "codigo_proveedor": "RE_SORIANA_MOVIL_PAQUETES",
+            "montos": [
+                30,
+                50,
+                100,
+                130,
+                150,
+                250
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 16,
+            "id_app": 16,
+            "nombre_proveedor": "DIRY Móvil",
+            "subproducto": "",
+            "codigo_proveedor": "RE_DIRY_M_VIL",
+            "montos": [
+                80,
+                150,
+                200,
+                300,
+                400,
+                500
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 17,
+            "id_app": 17,
+            "nombre_proveedor": "OUI",
+            "subproducto": "",
+            "codigo_proveedor": "RE_OUI",
+            "montos": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                60,
+                80,
+                100,
+                120,
+                150,
+                200,
+                240,
+                300,
+                350
+            ],
+            "montos_vendibles": [
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                60,
+                80,
+                100,
+                120,
+                150,
+                200,
+                240,
+                300,
+                350
+            ]
+        },
+        {
+            "id_proveedor": 18,
+            "id_app": 18,
+            "nombre_proveedor": "PILLO FON",
+            "subproducto": "",
+            "codigo_proveedor": "RE_PILLO_FON",
+            "montos": [
+                90,
+                200,
+                350,
+                420,
+                600
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 19,
+            "id_app": 19,
+            "nombre_proveedor": "Cierto",
+            "subproducto": "",
+            "codigo_proveedor": "RE_CIERTO",
+            "montos": [
+                20,
+                30,
+                50,
+                100,
+                200,
+                300,
+                500
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 20,
+            "id_app": 20,
+            "nombre_proveedor": "ComparT fon",
+            "subproducto": "",
+            "codigo_proveedor": "RE_COMPART_FON",
+            "montos": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                70,
+                100,
+                150,
+                200
+            ],
+            "montos_vendibles": [
+                30,
+                50,
+                100,
+                150,
+                200
+            ]
+        },
+        {
+            "id_proveedor": 21,
+            "id_app": 21,
+            "nombre_proveedor": "Flash MOBILE",
+            "subproducto": "",
+            "codigo_proveedor": "RE_FLASH_MOBILE",
+            "montos": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                100,
+                120,
+                150,
+                200,
+                250,
+                300,
+                500
+            ],
+            "montos_vendibles": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                100,
+                120,
+                150,
+                200,
+                250,
+                300,
+                500
+            ]
+        },
+        {
+            "id_proveedor": 22,
+            "id_app": 22,
+            "nombre_proveedor": "FreedomPop",
+            "subproducto": "",
+            "codigo_proveedor": "RE_FREEDOMPOP",
+            "montos": [
+                30,
+                50,
+                80,
+                100,
+                150,
+                200
+            ],
+            "montos_vendibles": [
+                30,
+                50,
+                80,
+                100,
+                150,
+                200
+            ]
+        },
+        {
+            "id_proveedor": 23,
+            "id_app": 23,
+            "nombre_proveedor": "Mi Movil",
+            "subproducto": "",
+            "codigo_proveedor": "RE_MI_MOVIL",
+            "montos": [
+                50,
+                65,
+                80,
+                100,
+                150,
+                165,
+                200,
+                280,
+                300,
+                400,
+                750
+            ],
+            "montos_vendibles": [
+                50,
+                100,
+                200
+            ]
+        },
+        {
+            "id_proveedor": 24,
+            "id_app": 24,
+            "nombre_proveedor": "netwey",
+            "subproducto": "",
+            "codigo_proveedor": "RE_NETWEY",
+            "montos": [
+                40,
+                65,
+                125,
+                250
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 25,
+            "id_app": 25,
+            "nombre_proveedor": "Yobi",
+            "subproducto": "",
+            "codigo_proveedor": "RE_YOBI",
+            "montos": [
+                30,
+                50,
+                100,
+                150,
+                200,
+                500
+            ],
+            "montos_vendibles": [
+                30,
+                50,
+                100,
+                150,
+                200
+            ]
+        },
+        {
+            "id_proveedor": 26,
+            "id_app": 26,
+            "nombre_proveedor": "rin cel",
+            "subproducto": "",
+            "codigo_proveedor": "RE_RIN_CEL",
+            "montos": [
+                40,
+                50,
+                80,
+                120,
+                135,
+                150,
+                170,
+                220,
+                250,
+                299,
+                320
+            ],
+            "montos_vendibles": [
+                50,
+                80,
+                120,
+                135,
+                150,
+                250
+            ]
+        },
+        {
+            "id_proveedor": 27,
+            "id_app": 27,
+            "nombre_proveedor": "Ultracel",
+            "subproducto": "",
+            "codigo_proveedor": "RE_ULTRACEL",
+            "montos": [
+                55,
+                80,
+                105,
+                110
+            ],
+            "montos_vendibles": [
+                55,
+                80,
+                105,
+                110
+            ]
+        },
+        {
+            "id_proveedor": 28,
+            "id_app": 28,
+            "nombre_proveedor": "VALOR TELECOM",
+            "subproducto": "",
+            "codigo_proveedor": "RE_VALOR_TELECOM",
+            "montos": [
+                100,
+                150,
+                239,
+                360,
+                450,
+                590
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 29,
+            "id_app": 29,
+            "nombre_proveedor": "VALOR TELECOM",
+            "subproducto": "CASA",
+            "codigo_proveedor": "RE_VALOR_TELECOM_CASA",
+            "montos": [
+                99,
+                110,
+                349,
+                399,
+                439
+            ],
+            "montos_vendibles": [
+                99,
+                349,
+                399,
+                439
+            ]
+        },
+        {
+            "id_proveedor": 30,
+            "id_app": 30,
+            "nombre_proveedor": "VALOR TELECOM",
+            "subproducto": "PAQUETES",
+            "codigo_proveedor": "RE_VALOR_TELECOM_PAQUETES",
+            "montos": [
+                100,
+                239,
+                360,
+                450,
+                590
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 31,
+            "id_app": 31,
+            "nombre_proveedor": "Wimo telecom",
+            "subproducto": "",
+            "codigo_proveedor": "RE_WIMO_TELECOM",
+            "montos": [
+                35,
+                65,
+                125,
+                130,
+                190,
+                250,
+                375,
+                625
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 32,
+            "id_app": 32,
+            "nombre_proveedor": "Weex",
+            "subproducto": "",
+            "codigo_proveedor": "RE_WEEX",
+            "montos": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                100,
+                120,
+                150,
+                200,
+                250,
+                300,
+                400,
+                500
+            ],
+            "montos_vendibles": [
+                20,
+                30,
+                60,
+                100
+            ]
+        },
+        {
+            "id_proveedor": 33,
+            "id_app": 33,
+            "nombre_proveedor": "Chip Macropay",
+            "subproducto": "",
+            "codigo_proveedor": "RE_CHIP_MACROPAY",
+            "montos": [
+                50,
+                70,
+                100,
+                130,
+                200,
+                250,
+                500
+            ],
+            "montos_vendibles": []
+        },
+        {
+            "id_proveedor": 34,
+            "id_app": 34,
+            "nombre_proveedor": "redi Coppel",
+            "subproducto": "",
+            "codigo_proveedor": "RE_REDI_COPPEL",
+            "montos": [
+                60,
+                80,
+                100,
+                130,
+                150,
+                200,
+                280,
+                350
+            ],
+            "montos_vendibles": [
+                80,
+                100,
+                130,
+                150,
+                200
+            ]
+        }
+    ]
+}

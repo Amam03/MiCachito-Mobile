@@ -212,6 +212,31 @@
 
                 </VerticalStackLayout>
 
+                <!-- E6.9: el número coincide pero no es válido -->
+                <Label
+                    IsVisible="{Binding TieneErrorTelefono}"
+                    Text="{Binding ErrorTelefono}"
+                    FontSize="14"
+                    FontFamily="OpenSansRegular"
+                    TextColor="{StaticResource McError}"
+                    HorizontalOptions="Center" />
+
+                <!-- E6.9: no se pudo cargar el proveedor desde el backend -->
+                <VerticalStackLayout IsVisible="{Binding TieneErrorCarga}" Spacing="8">
+                    <Label
+                        Text="{Binding ErrorCarga}"
+                        FontSize="14"
+                        TextColor="{StaticResource McError}"
+                        HorizontalTextAlignment="Center" />
+                    <Button
+                        Text="Reintentar"
+                        Command="{Binding ReintentarCargaCommand}"
+                        BackgroundColor="{StaticResource McTextDark}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="44" />
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
 
         </ScrollView>
@@ -237,6 +262,94 @@
                 HorizontalOptions="Fill" />
 
         </Border>
+
+        <!-- ==================== PANEL DE RESULTADO DE LA RECARGA (E6.9) ==================== -->
+        <!-- Cubre toda la pantalla: bloquea el doble toque y muestra solo lo que informa el backend. -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="4"
+            IsVisible="{Binding MostrarPanel}"
+            BackgroundColor="#99000000">
+
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                BackgroundColor="White"
+                Margin="28,0"
+                Padding="24,24,24,20"
+                VerticalOptions="Center">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <ActivityIndicator
+                        IsRunning="{Binding MostrarIndicador}"
+                        IsVisible="{Binding MostrarIndicador}"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="{Binding TituloPanel}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        FontFamily="OpenSansSemibold"
+                        TextColor="{Binding ColorTituloPanel}"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="{Binding MensajePanel}"
+                        FontSize="15"
+                        FontFamily="OpenSansRegular"
+                        TextColor="{StaticResource McTextBody}"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="{Binding DetallePanel}"
+                        IsVisible="{Binding TieneDetalle}"
+                        FontSize="14"
+                        FontFamily="OpenSansRegular"
+                        TextColor="{StaticResource McTextBody}"
+                        HorizontalTextAlignment="Center" />
+
+                    <Button
+                        Text="Verificar mi recarga"
+                        Command="{Binding RecuperarCommand}"
+                        IsVisible="{Binding PuedeRecuperar}"
+                        BackgroundColor="{StaticResource McTextDark}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="48" />
+
+                    <Button
+                        Text="Consultar de nuevo"
+                        Command="{Binding ConsultarCommand}"
+                        IsVisible="{Binding PuedeConsultar}"
+                        BackgroundColor="{StaticResource McTextDark}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="48" />
+
+                    <Button
+                        Text="Reintentar"
+                        Command="{Binding ReintentarCommand}"
+                        IsVisible="{Binding PuedeReintentar}"
+                        BackgroundColor="{StaticResource McTextDark}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="48" />
+
+                    <Button
+                        Text="Aceptar"
+                        Command="{Binding AceptarCommand}"
+                        IsVisible="{Binding PuedeAceptar}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource McTextDark}"
+                        BorderColor="{StaticResource McTextDark}"
+                        BorderWidth="1"
+                        CornerRadius="12"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
 
     </Grid>
 

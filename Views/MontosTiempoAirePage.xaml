@@ -60,6 +60,27 @@
         </Border>
 
         <!-- ==================== GRID DE MONTOS (2 columnas + scroll) ==================== -->
+        <!-- Error al cargar los montos del backend + reintento -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            IsVisible="{Binding TieneError}"
+            Padding="24,24"
+            Spacing="10"
+            VerticalOptions="Start">
+            <Label
+                Text="{Binding MensajeError}"
+                FontSize="14"
+                TextColor="{StaticResource McError}"
+                HorizontalTextAlignment="Center" />
+            <Button
+                Text="Reintentar"
+                Command="{Binding ReintentarCommand}"
+                BackgroundColor="{StaticResource McTextDark}"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="48" />
+        </VerticalStackLayout>
+
         <CollectionView
             Grid.Row="1"
             ItemsSource="{Binding Montos}"

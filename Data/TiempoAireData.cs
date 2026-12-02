@@ -31,6 +31,29 @@ public static class TiempoAireData
     public static ProveedorTiempoAire? ObtenerPorId(int id) =>
         PorId.TryGetValue(id, out var p) ? p : null;
 
+    /// <summary>
+    /// E6.9: arma el proveedor que se muestra a partir del catálogo del BACKEND (nombre, subproducto,
+    /// código y montos vigentes) conservando la apariencia local (color, logo) por su <c>id_app</c>.
+    /// Un proveedor que el backend tenga y la app no conozca recibe la apariencia por defecto.
+    /// </summary>
+    public static ProveedorTiempoAire DesdeBackend(Models.Responses.ProveedorTiempoAireApi api)
+    {
+        var local = ObtenerPorId(api.IdApp);
+        return new ProveedorTiempoAire
+        {
+            Id = api.IdApp,
+            NombreProveedor = api.NombreProveedor,
+            Subproducto = string.IsNullOrWhiteSpace(api.Subproducto) ? null : api.Subproducto,
+            CodigoProveedor = api.CodigoProveedor,
+            ColorTarjeta = local?.ColorTarjeta ?? Color.FromArgb("#002F7A"),
+            LogoIcon = local?.LogoIcon ?? "logo_telcel",
+            TextColor = local?.TextColor ?? Colors.White,
+            LogoWidth = local?.LogoWidth ?? 80,
+            LogoHeight = local?.LogoHeight ?? 32,
+            Montos = api.Montos.ToList(),
+        };
+    }
+
     // ================================================================
     //  Construcción de la lista de proveedores
     // ================================================================

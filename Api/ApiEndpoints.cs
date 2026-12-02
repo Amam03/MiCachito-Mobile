@@ -59,6 +59,25 @@ public static class ApiEndpoints
     }
 
     /// <summary>
+    /// Tiempo Aire MOBILE (E6.9): catálogo y recargas reales con TAECEL. El billetero sale
+    /// siempre de la sesión; la app nunca envía el id del billetero.
+    /// </summary>
+    public static class MobileTiempoAire
+    {
+        /// <summary>GET: proveedores con sus montos (id_app = id local de las tarjetas).</summary>
+        public const string Proveedores = "api/mobile/tiempo-aire/proveedores";
+
+        /// <summary>POST: solicitar una recarga. GET: historial propio (limite, antes_id, estado).</summary>
+        public const string Recargas = "api/mobile/tiempo-aire/recargas";
+
+        /// <summary>GET: estado de una recarga propia. {0} = id_transaccion.</summary>
+        public const string Recarga = "api/mobile/tiempo-aire/recargas/{0}";
+
+        /// <summary>POST: pedir la recuperación de una recarga incierta. {0} = id_transaccion.</summary>
+        public const string Recuperar = "api/mobile/tiempo-aire/recargas/{0}/recuperar";
+    }
+
+    /// <summary>
     /// Premios y Reintegros MOBILE (Gestión, mockups 3.x): histórico y
     /// detalle de los boletos ACEPTADOS por escaneo (D1: sin "NO TIENE
     /// PREMIO"), folio servidor PYR-YYYYMMDD-NNNN (D3), detalle agrupado

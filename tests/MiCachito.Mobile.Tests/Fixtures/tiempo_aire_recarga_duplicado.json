@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "data": {
+        "id_transaccion": 8271,
+        "estado": "rechazada",
+        "estado_final": true,
+        "mensaje": "Este numero ya recibio una recarga hace menos de 10 minutos. Espera unos minutos para intentarlo de nuevo. No se hizo ningun cargo.",
+        "monto": 10,
+        "destino": "******6751",
+        "codigo_proveedor": "RE_TELCEL_RECARGA",
+        "fecha": "2026-12-02",
+        "hora": "11:51:10",
+        "folio": null,
+        "id_venta": null
+    },
+    "message": "Este numero ya recibio una recarga hace menos de 10 minutos. Espera unos minutos para intentarlo de nuevo. No se hizo ningun cargo."
+}

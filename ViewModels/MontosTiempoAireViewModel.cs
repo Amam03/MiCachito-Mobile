@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MiCachito.Mobile.Api;
 using MiCachito.Mobile.Data;
 using MiCachito.Mobile.Models.Entities;
 using MiCachito.Mobile.Navigation;
+using MiCachito.Mobile.Services;
 
 namespace MiCachito.Mobile.ViewModels;
 
@@ -11,12 +13,15 @@ namespace MiCachito.Mobile.ViewModels;
 /// ViewModel de la pantalla de selección de monto para un proveedor de Tiempo Aire.
 /// Recibe el Id del proveedor vía QueryProperty (navegación Shell).
 /// Al seleccionar un monto, navega a la pantalla de número telefónico.
+/// E6.9: los montos válidos vienen del backend (catálogo de TiempoAireService).
 /// </summary>
 [QueryProperty(nameof(ProveedorIdStr), "proveedorId")]
 public partial class MontosTiempoAireViewModel : BaseViewModel
 {
     private readonly INavigationService _navigation;
+    private readonly TiempoAireService _tiempoAire;
     private ProveedorTiempoAire? _proveedor;
+    private int _idSolicitado;
 
     [ObservableProperty]
     private ObservableCollection<MontoTiempoAire> _montos = new();
@@ -24,15 +29,23 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
     [ObservableProperty]
     private string _nombreProveedor = string.Empty;
 
+    /// <summary>Mensaje cuando no se pudo cargar el proveedor o sus montos.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TieneError))]
+    private string _mensajeError = string.Empty;
+
+    public bool TieneError => !string.IsNullOrEmpty(MensajeError);
+
     [ObservableProperty]
     private Color _colorHeader = Color.FromArgb("#3A21DC");
 
     [ObservableProperty]
     private Color _textColorHeader = Colors.White;
 
-    public MontosTiempoAireViewModel(INavigationService navigation)
+    public MontosTiempoAireViewModel(INavigationService navigation, TiempoAireService tiempoAire)
     {
         _navigation = navigation;
+        _tiempoAire = tiempoAire;
     }
 
     /// <summary>
@@ -41,37 +54,63 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
     /// </summary>
     public string? ProveedorIdStr
     {
-        get => _proveedor?.Id.ToString();
+        get => _idSolicitado > 0 ? _idSolicitado.ToString() : null;
         set
         {
             if (int.TryParse(value, out var id))
             {
-                CargarProveedor(id);
+                _idSolicitado = id;
+                _ = CargarProveedorAsync(id);
             }
         }
     }
 
     /// <summary>
-    /// Carga los datos del proveedor desde TiempoAireData.
+    /// Carga el proveedor y sus montos VIGENTES desde el backend (catálogo en memoria de TiempoAireService);
+    /// la apariencia (color/logo) sale de TiempoAireData por id_app.
     /// </summary>
-    private void CargarProveedor(int id)
+    private async Task CargarProveedorAsync(int id)
     {
-        _proveedor = TiempoAireData.ObtenerPorId(id);
-        if (_proveedor is null)
+        MensajeError = string.Empty;
+        try
         {
-            return;
+            var catalogo = await _tiempoAire.ObtenerProveedoresAsync().ConfigureAwait(true);
+            var api = catalogo.FirstOrDefault(p => p.IdApp == id);
+            if (api is null)
+            {
+                MensajeError = "Este proveedor no está disponible por el momento.";
+                return;
+            }
+
+            _proveedor = TiempoAireData.DesdeBackend(api);
+            NombreProveedor = _proveedor.DisplayText;
+            ColorHeader = _proveedor.ColorTarjeta;
+            TextColorHeader = _proveedor.TextColor;
+            Title = NombreProveedor;
+
+            Montos = new ObservableCollection<MontoTiempoAire>(
+                _proveedor.Montos.Select(m => new MontoTiempoAire { Valor = m }));
         }
+        catch (ApiException ex)
+        {
+            MensajeError = string.IsNullOrWhiteSpace(ex.ServerMessage)
+                ? "No se pudieron cargar los montos."
+                : ex.ServerMessage!;
+        }
+        catch (Exception)
+        {
+            MensajeError = "Sin conexión con el servidor. Revisa tu red e inténtalo de nuevo.";
+        }
+    }
 
-        NombreProveedor = _proveedor.DisplayText;
-        ColorHeader = _proveedor.ColorTarjeta;
-        TextColorHeader = _proveedor.TextColor;
-        Title = NombreProveedor;
-
-        var listaMontos = _proveedor.Montos
-            .Select(m => new MontoTiempoAire { Valor = m })
-            .ToList();
-
-        Montos = new ObservableCollection<MontoTiempoAire>(listaMontos);
+    /// <summary>Reintenta la carga de los montos (tras un error de red).</summary>
+    [RelayCommand]
+    private async Task ReintentarAsync()
+    {
+        if (_idSolicitado > 0)
+        {
+            await CargarProveedorAsync(_idSolicitado);
+        }
     }
 
     /// <summary>

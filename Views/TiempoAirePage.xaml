@@ -20,6 +20,28 @@
                 TextColor="{StaticResource McTextDark}"
                 Margin="0,0,0,8" />
 
+            <!-- Cargando el catálogo desde el backend -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                HorizontalOptions="Center" />
+
+            <!-- Error al cargar el catálogo + reintento -->
+            <VerticalStackLayout IsVisible="{Binding TieneError}" Spacing="10">
+                <Label
+                    Text="{Binding MensajeError}"
+                    FontSize="14"
+                    TextColor="{StaticResource McError}"
+                    HorizontalTextAlignment="Center" />
+                <Button
+                    Text="Reintentar"
+                    Command="{Binding ReintentarCommand}"
+                    BackgroundColor="{StaticResource McTextDark}"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="48" />
+            </VerticalStackLayout>
+
             <!-- Lista de tarjetas de proveedores -->
             <CollectionView
                 ItemsSource="{Binding Proveedores}"
