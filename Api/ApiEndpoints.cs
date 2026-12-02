@@ -46,6 +46,12 @@ public static class ApiEndpoints
 
         /// <summary>GET: detalle de una venta. {0} = id_venta.</summary>
         public const string Detalle = "api/mobile/ventas/{0}";
+
+        /// <summary>
+        /// GET: detalle de una recarga de Tiempo Aire (ventas_electronicas, otra
+        /// secuencia de id que ventas). {0} = ventas_electronicas.id_venta.
+        /// </summary>
+        public const string DetalleElectronica = "api/mobile/ventas/electronicas/{0}";
     }
 
     /// <summary>

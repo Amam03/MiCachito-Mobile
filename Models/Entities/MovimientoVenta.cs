@@ -91,6 +91,9 @@ public class MovimientoVenta
     /// <summary>Monto o paquete de la recarga.</summary>
     public string? MontoPaquete { get; init; }
 
+    /// <summary>Referencia contable de la recarga (TAECEL-PRD-…); solo con detalle cargado.</summary>
+    public string? FolioTransaccion { get; init; }
+
     // ── PDF (mockup 5.2): datos del comprobante ───────────────────────
 
     /// <summary>CEDIS emisor ("CEDIS Puebla") — D1: Plaza se omite (sin ciudad en BD).</summary>
@@ -171,7 +174,10 @@ public class MovimientoVenta
                 : "PÚBLICO EN GENERAL",
             Importe = venta.Total,
             Descripcion = venta.Descripcion,
-            Sorteo = venta.Descripcion,
+            Sorteo = venta.Tipo == "tiempo_aire" ? null : venta.Descripcion,
+            Compania = venta.Compania,
+            Telefono = venta.Telefono,
+            MontoPaquete = venta.Tipo == "tiempo_aire" ? $"${venta.Total:0.00}" : null,
             ClienteNombrePdf = venta.Cliente?.Nombre,
             ClienteTelefonoPdf = venta.Cliente?.Telefono,
             ClienteCorreoPdf = venta.Cliente?.Correo,
@@ -189,6 +195,7 @@ public class MovimientoVenta
         }
 
         List<PartidaVentaApi> partidas = venta.Partidas ?? new List<PartidaVentaApi>();
+        bool esTiempoAire = venta.Tipo == "tiempo_aire";
         string? boletos = partidas.Count > 0
             ? string.Join(", ", partidas.Select(p => p.NumeroBillete ?? "—"))
             : null;
@@ -204,10 +211,16 @@ public class MovimientoVenta
                 ? nombre.ToUpperInvariant()
                 : "PÚBLICO EN GENERAL",
             Importe = venta.Total,
-            Descripcion = partidas.Count > 0
-                ? partidas[0].NombreSorteo ?? venta.Folio
-                : venta.Folio,
+            Descripcion = esTiempoAire
+                ? "Tiempo Aire Electrónico"
+                : partidas.Count > 0
+                    ? partidas[0].NombreSorteo ?? venta.Folio
+                    : venta.Folio,
             Sorteo = partidas.Count > 0 ? partidas[0].NombreSorteo : null,
+            Compania = venta.Compania,
+            Telefono = venta.Telefono,
+            MontoPaquete = esTiempoAire ? $"${venta.Monto ?? venta.Total:0.00}" : null,
+            FolioTransaccion = venta.FolioTransaccion,
             Boleto = boletos,
             Valor = partidas.Count > 0 ? partidas[0].PrecioUnitario : null,
             Partidas = partidas,

@@ -48,6 +48,13 @@ public class TicketPdfService
             IsAntialias = true,
             Typeface = SKTypeface.FromFamilyName(null, SKTypefaceStyle.Bold),
         };
+        using var fuenteMarca = new SKPaint
+        {
+            Color = SKColors.Black,
+            TextSize = 24f,
+            IsAntialias = true,
+            Typeface = SKTypeface.FromFamilyName(null, SKTypefaceStyle.Bold),
+        };
         using var fuenteTitulo = new SKPaint
         {
             Color = SKColors.Black,
@@ -68,6 +75,11 @@ public class TicketPdfService
             canvas.DrawBitmap(logo, (Ancho - w) / 2f, y, new SKPaint { FilterQuality = SKFilterQuality.Medium });
             y += 96f + 8f;
         }
+
+        // ── Encabezado "Mi Cachito" (debajo del logo, sin encimarse) ──
+        y += 18f;
+        DibujarCentrado(canvas, fuenteMarca, "Mi Cachito", y);
+        y += 26f;
 
         // ── Título "Ticket de Venta" ──────────────────────────────────
         DibujarCentrado(canvas, fuenteTitulo, "Ticket de Venta", y);
@@ -92,25 +104,31 @@ public class TicketPdfService
         y += Linea + 8f;
 
         // ── Datos del Cliente ─────────────────────────────────────────
-        DibujarCentrado(canvas, fuenteNormal, "Datos del Cliente", y);
-        y += Linea;
-
-        string nombre = movimiento.ClienteNombrePdf ?? "PÚBLICO EN GENERAL";
-        string telefono = movimiento.ClienteTelefonoPdf ?? movimiento.Telefono ?? string.Empty;
-        string nombreTelefono = string.IsNullOrEmpty(telefono)
-            ? $"Nombre: {nombre}"
-            : $"Nombre: {nombre}, Teléfono: {telefono}";
-        DibujarCentrado(canvas, fuenteNormal, nombreTelefono, y);
-        y += Linea;
-
-        if (!string.IsNullOrEmpty(movimiento.ClienteCorreoPdf))
+        // Tiempo Aire no captura cliente: el ticket TAE de referencia no
+        // lleva este bloque (el teléfono recargado va en la fila del producto).
+        bool esTiempoAire = movimiento.Tipo == TipoVenta.TiempoAire;
+        if (!esTiempoAire)
         {
-            DibujarCentrado(
-                canvas,
-                fuenteNormal,
-                $"Correo: {movimiento.ClienteCorreoPdf}",
-                y);
+            DibujarCentrado(canvas, fuenteNormal, "Datos del Cliente", y);
             y += Linea;
+
+            string nombre = movimiento.ClienteNombrePdf ?? "PÚBLICO EN GENERAL";
+            string telefono = movimiento.ClienteTelefonoPdf ?? movimiento.Telefono ?? string.Empty;
+            string nombreTelefono = string.IsNullOrEmpty(telefono)
+                ? $"Nombre: {nombre}"
+                : $"Nombre: {nombre}, Teléfono: {telefono}";
+            DibujarCentrado(canvas, fuenteNormal, nombreTelefono, y);
+            y += Linea;
+
+            if (!string.IsNullOrEmpty(movimiento.ClienteCorreoPdf))
+            {
+                DibujarCentrado(
+                    canvas,
+                    fuenteNormal,
+                    $"Correo: {movimiento.ClienteCorreoPdf}",
+                    y);
+                y += Linea;
+            }
         }
 
         y += 6f;
@@ -160,21 +178,30 @@ public class TicketPdfService
         }
         else
         {
-            // Tiempo Aire: Compañía | Teléfono | Precio (misma tabla)
-            DibujarTexto(canvas, fuenteNegrita, "Compañía", 34.5f, y);
-            DibujarTexto(canvas, fuenteNegrita, "Teléfono", 361.2f, y);
+            // Tiempo Aire: formato del ticket TAE de referencia
+            // (Producto | Precio): "TAE TELCEL" y debajo
+            // "COMPAÑÍA|TELÉFONO|FOLIO:referencia" (sin línea de Total aparte).
+            DibujarTexto(canvas, fuenteNegrita, "Producto", 34.5f, y);
             DibujarDerecha(canvas, fuenteNegrita, "Precio", 578.5f, y);
             y += Linea + 4f;
 
-            DibujarTexto(canvas, fuenteNormal, movimiento.Compania ?? string.Empty, 33.7f, y);
-            DibujarTexto(canvas, fuenteNormal, movimiento.Telefono ?? string.Empty, 360.4f, y);
+            string compania = movimiento.Compania ?? string.Empty;
+            DibujarTexto(canvas, fuenteNormal, $"TAE {compania}".TrimEnd(), 33.7f, y);
             DibujarDerecha(canvas, fuenteNormal, $"${movimiento.Importe:0.00}", 578.2f, y);
+            y += Linea;
+            string referencia = string.IsNullOrEmpty(movimiento.FolioTransaccion)
+                ? $"{compania}|{movimiento.Telefono}"
+                : $"{compania}|{movimiento.Telefono}|FOLIO:{movimiento.FolioTransaccion}";
+            DibujarTexto(canvas, fuenteNormal, referencia, 33.7f, y);
             y += Linea + 6f;
         }
 
         // ── Total ─────────────────────────────────────────────────────
-        DibujarDerecha(canvas, fuenteNegrita, $"${movimiento.Importe:0.00}", 578.2f, y);
-        y += Linea + 10f;
+        if (!esTiempoAire)
+        {
+            DibujarDerecha(canvas, fuenteNegrita, $"${movimiento.Importe:0.00}", 578.2f, y);
+            y += Linea + 10f;
+        }
 
         // ── Info adicional (Sorteos Tec): D4, OMITIDA ──────────────────
         // El folio de compra de Sorteos Tec NO existe ni en la BD ni en
@@ -188,10 +215,12 @@ public class TicketPdfService
         y += Linea + 4f;
 
         // ── Fecha y Hora del Movimiento ───────────────────────────────
+        string etiquetaFecha = esTiempoAire ? "Fecha y Hora de Impresión" : "Fecha y Hora del Movimiento";
+        DateTime fechaPie = esTiempoAire ? DateTime.Now : movimiento.FechaHoraMovimiento;
         DibujarCentrado(
             canvas,
             fuenteNormal,
-            $"Fecha y Hora del Movimiento: {movimiento.FechaHoraMovimiento:yyyy-MM-dd HH:mm:ss.fff}",
+            $"{etiquetaFecha}: {fechaPie:yyyy-MM-dd HH:mm:ss.fff}",
             y);
         y += Linea + 4f;
 

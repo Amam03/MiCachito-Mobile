@@ -33,12 +33,14 @@
     <Compile Include="../../Models/Common/ApiResponse.cs" Link="Models/ApiResponse.cs" />
     <Compile Include="../../Models/Responses/OperacionIdempotenteApi.cs" Link="Models/OperacionIdempotenteApi.cs" />
     <Compile Include="../../Models/Responses/MobileVentasApi.cs" Link="Models/MobileVentasApi.cs" />
+    <Compile Include="../../Models/Responses/VentasHistorialApi.cs" Link="Models/VentasHistorialApi.cs" />
+    <Compile Include="../../Models/Entities/MovimientoVenta.cs" Link="Models/MovimientoVenta.cs" />
+    <Compile Include="../../Helpers/FormatosFecha.cs" Link="Helpers/FormatosFecha.cs" />
     <!-- Ticket 8-23: tipo de deposito (servicio y modelos puros de Gestion > Depositos). -->
     <Compile Include="../../Models/Entities/TipoDepositoMobile.cs" Link="Models/TipoDepositoMobile.cs" />
     <Compile Include="../../Models/Entities/DepositoApi.cs" Link="Models/DepositoApi.cs" />
     <Compile Include="../../Models/Entities/DepositoCreadoApi.cs" Link="Models/DepositoCreadoApi.cs" />
     <Compile Include="../../Models/Entities/CuentaBancariaApi.cs" Link="Models/CuentaBancariaApi.cs" />
-    <Compile Include="../../Helpers/FormatosFecha.cs" Link="Helpers/FormatosFecha.cs" />
     <Compile Include="../../Services/DepositoService.cs" Link="Services/DepositoService.cs" />
     <Compile Include="../../Models/Entities/EstadoCuentaApi.cs" Link="Models/EstadoCuentaApi.cs" />
     <Compile Include="../../Models/Entities/EstadoCuenta.cs" Link="Models/EstadoCuenta.cs" />

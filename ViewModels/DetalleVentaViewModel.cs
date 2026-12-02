@@ -16,6 +16,7 @@ namespace MiCachito.Mobile.ViewModels;
 /// ajena: se muestra el aviso y no se navega a datos de otro billetero.
 /// </summary>
 [QueryProperty(nameof(IdQuery), "id")]
+[QueryProperty(nameof(TipoQuery), "tipo")]
 public partial class DetalleVentaViewModel : BaseViewModel
 {
     private readonly TicketsVentaService _tickets;
@@ -28,6 +29,9 @@ public partial class DetalleVentaViewModel : BaseViewModel
 
     /// <summary>Id de venta recibido por navegación Shell (string).</summary>
     public string? IdQuery { get; set; }
+
+    /// <summary>Tipo de venta recibido por navegación (Tiempo Aire usa otra tabla/ruta de detalle).</summary>
+    public string? TipoQuery { get; set; }
 
     [ObservableProperty]
     private bool cargando;
@@ -68,7 +72,8 @@ public partial class DetalleVentaViewModel : BaseViewModel
                     return;
                 }
 
-                VentaDetalleApi detalle = await _tickets.CargarDetalleAsync(id);
+                TipoVenta tipo = Enum.TryParse(TipoQuery, out TipoVenta t) ? t : TipoVenta.Lotenal;
+                VentaDetalleApi detalle = await _tickets.CargarDetalleAsync(id, tipo);
                 Movimiento = MovimientoVenta.DesdeDetalle(detalle);
             }
             catch (TaskCanceledException)

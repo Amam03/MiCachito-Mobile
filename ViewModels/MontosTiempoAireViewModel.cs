@@ -42,6 +42,10 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
     [ObservableProperty]
     private Color _textColorHeader = Colors.White;
 
+    /// <summary>Recurso del logo del operador (apariencia local por id_app).</summary>
+    [ObservableProperty]
+    private string _logoIcon = string.Empty;
+
     public MontosTiempoAireViewModel(INavigationService navigation, TiempoAireService tiempoAire)
     {
         _navigation = navigation;
@@ -85,6 +89,7 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
             _proveedor = TiempoAireData.DesdeBackend(api);
             NombreProveedor = _proveedor.DisplayText;
             ColorHeader = _proveedor.ColorTarjeta;
+            LogoIcon = _proveedor.LogoIcon;
             TextColorHeader = _proveedor.TextColor;
             Title = NombreProveedor;
 

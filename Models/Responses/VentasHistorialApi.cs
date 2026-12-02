@@ -34,7 +34,7 @@ public sealed class VentaHistorialApi
     [JsonPropertyName("folio")]
     public string Folio { get; set; } = string.Empty;
 
-    /// <summary>'lotenal' | 'sorteos_tec' ('tiempo_aire' reservado a TAECEL).</summary>
+    /// <summary>'lotenal' | 'sorteos_tec' | 'tiempo_aire' (recargas, ventas_electronicas).</summary>
     [JsonPropertyName("tipo")]
     public string Tipo { get; set; } = "lotenal";
 
@@ -61,6 +61,14 @@ public sealed class VentaHistorialApi
     /// <summary>Cliente de la venta o null (la app muestra "PÚBLICO EN GENERAL").</summary>
     [JsonPropertyName("cliente")]
     public ClienteVentaRespuestaApi? Cliente { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': compañía de la recarga ("Telcel RECARGA").</summary>
+    [JsonPropertyName("compania")]
+    public string? Compania { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': teléfono recargado.</summary>
+    [JsonPropertyName("telefono")]
+    public string? Telefono { get; set; }
 }
 
 /// <summary>Detalle completo de una venta (mockup 5.1) + partidas.</summary>
@@ -103,6 +111,22 @@ public sealed class VentaDetalleApi
     /// <summary>Partidas de la venta (ventas_detalle), en orden de captura.</summary>
     [JsonPropertyName("partidas")]
     public List<PartidaVentaApi>? Partidas { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': compañía de la recarga.</summary>
+    [JsonPropertyName("compania")]
+    public string? Compania { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': teléfono recargado.</summary>
+    [JsonPropertyName("telefono")]
+    public string? Telefono { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': monto de la recarga.</summary>
+    [JsonPropertyName("monto")]
+    public decimal? Monto { get; set; }
+
+    /// <summary>Solo 'tiempo_aire': referencia contable de la recarga (TAECEL-PRD-…).</summary>
+    [JsonPropertyName("folio_transaccion")]
+    public string? FolioTransaccion { get; set; }
 }
 
 /// <summary>Una partida de la venta (una fracción/boleto vendido).</summary>

@@ -32,6 +32,9 @@ public class ProveedorTiempoAire
             ? NombreProveedor
             : $"{NombreProveedor} {Subproducto}";
 
+    /// <summary>True si el proveedor tiene sub-producto (Recarga, Paquete, Internet…).</summary>
+    public bool TieneSubproducto => !string.IsNullOrWhiteSpace(Subproducto);
+
     /// <summary>
     /// Color de fondo de la tarjeta (color de marca del proveedor).
     /// </summary>

@@ -203,7 +203,7 @@ public partial class TicketsVentaViewModel : BaseViewModel
         try
         {
             await Shell.Current.GoToAsync(
-                $"{nameof(Views.DetalleVentaPage)}?id={movimiento.IdVenta}");
+                $"{nameof(Views.DetalleVentaPage)}?id={movimiento.IdVenta}&tipo={movimiento.Tipo}");
         }
         finally
         {

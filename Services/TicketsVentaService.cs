@@ -40,12 +40,19 @@ public class TicketsVentaService
     /// <summary>
     /// Detalle de UNA venta del billetero de la sesión (404 si es ajena).
     /// </summary>
-    /// <param name="idVenta">ventas.id_venta (clave de navegación).</param>
-    public async Task<VentaDetalleApi> CargarDetalleAsync(int idVenta, CancellationToken cancellationToken = default)
+    /// <param name="idVenta">ventas.id_venta (o ventas_electronicas.id_venta si es Tiempo Aire).</param>
+    /// <param name="tipo">Tipo de la fila: Tiempo Aire se consulta en otra tabla (otra secuencia de id).</param>
+    public async Task<VentaDetalleApi> CargarDetalleAsync(
+        int idVenta,
+        TipoVenta tipo = TipoVenta.Lotenal,
+        CancellationToken cancellationToken = default)
     {
+        string plantilla = tipo == TipoVenta.TiempoAire
+            ? ApiEndpoints.MobileVentasHistorial.DetalleElectronica
+            : ApiEndpoints.MobileVentasHistorial.Detalle;
         VentaDetalleApi? detalle = await _api
             .GetAsync<VentaDetalleApi>(
-                string.Format(System.Globalization.CultureInfo.InvariantCulture, ApiEndpoints.MobileVentasHistorial.Detalle, idVenta),
+                string.Format(System.Globalization.CultureInfo.InvariantCulture, plantilla, idVenta),
                 cancellationToken)
             .ConfigureAwait(false);
 

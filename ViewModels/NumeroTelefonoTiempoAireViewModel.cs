@@ -65,6 +65,10 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
     [ObservableProperty]
     private Color _textColorHeader = Colors.White;
 
+    /// <summary>Recurso del logo del operador (apariencia local por id_app).</summary>
+    [ObservableProperty]
+    private string _logoIcon = string.Empty;
+
     /// <summary>
     /// Monto seleccionado en la pantalla anterior.
     /// </summary>
@@ -220,6 +224,7 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
             _proveedor = TiempoAireData.DesdeBackend(api);
             NombreProveedor = _proveedor.DisplayText;
             ColorHeader = _proveedor.ColorTarjeta;
+            LogoIcon = _proveedor.LogoIcon;
             TextColorHeader = _proveedor.TextColor;
             Title = NombreProveedor;
             FinalizarCommand.NotifyCanExecuteChanged();
