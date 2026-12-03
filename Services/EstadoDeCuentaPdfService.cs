@@ -69,15 +69,21 @@ public class EstadoDeCuentaPdfService
         SKCanvas canvas, EstadoCuenta estado, float y,
         SKPaint fuenteTitulo, SKPaint fuenteNegrita, SKPaint fuenteNormal)
     {
-        // ── Logo Mi Cachito ───────────────────────────────────────────
+        // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
+        // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
+        const float AltoLogo = 38f;
         using SKBitmap? logo = CargarLogo();
+        float xNombre = 34f;
         if (logo is not null)
         {
-            float escala = 70f / logo.Height;
-            float w = logo.Width * escala;
-            canvas.DrawBitmap(logo, (Ancho - w) / 2f, y, new SKPaint { FilterQuality = SKFilterQuality.Medium });
-            y += 70f + 4f;
+            float wLogo = logo.Width * (AltoLogo / logo.Height);
+            using var pincelLogo = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true };
+            canvas.DrawBitmap(logo, SKRect.Create(34f, y, wLogo, AltoLogo), pincelLogo);
+            xNombre = 34f + wLogo + 8f;
         }
+
+        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        y += AltoLogo + 16f;
 
         // ── Título ────────────────────────────────────────────────────
         DibujarCentrado(canvas, fuenteTitulo, "Estado de Cuenta Informativo", y);

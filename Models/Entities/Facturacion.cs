@@ -52,6 +52,26 @@ public class Facturacion
         }
     }
 
+    /// <summary>
+    /// Comisión de UNA categoría para el PDF: el porcentaje que entrega el backend por registro (sale de la configuración de
+    /// Contabilidad CEDIS o de los importes guardados del movimiento; nunca fijo). Un solo valor → «12%»; si los registros de la
+    /// categoría tienen porcentajes distintos → «según producto»; sin registros con venta → vacío.
+    /// </summary>
+    public string ComisionDeCategoria(string categoria)
+    {
+        List<decimal> pcts = Registros
+            .Where(r => r.Categoria == categoria && r.Venta != 0 && r.ComisionPct.HasValue)
+            .Select(r => r.ComisionPct!.Value)
+            .Distinct()
+            .ToList();
+        return pcts.Count switch
+        {
+            0 => string.Empty,
+            1 => $"{pcts[0]:0.##}%",
+            _ => "según producto",
+        };
+    }
+
     /// <summary>Total facturado del periodo (columna Venta).</summary>
     public decimal TotalFacturado => Registros.Sum(r => r.Venta);
 

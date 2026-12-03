@@ -80,15 +80,21 @@ public class FacturacionPdfService
 
         float y = 20f;
 
-        // ── Logo Mi Cachito ───────────────────────────────────────────
+        // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
+        // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
+        const float AltoLogo = 38f;
         using SKBitmap? logo = CargarLogo();
+        float xNombre = 34f;
         if (logo is not null)
         {
-            float escala = 70f / logo.Height;
-            float w = logo.Width * escala;
-            canvas.DrawBitmap(logo, (Ancho - w) / 2f, y, new SKPaint { FilterQuality = SKFilterQuality.Medium });
-            y += 70f + 4f;
+            float wLogo = logo.Width * (AltoLogo / logo.Height);
+            using var pincelLogo = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true };
+            canvas.DrawBitmap(logo, SKRect.Create(34f, y, wLogo, AltoLogo), pincelLogo);
+            xNombre = 34f + wLogo + 8f;
         }
+
+        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        y += AltoLogo + 16f;
 
         // ── Título + subtítulo con el periodo real ────────────────────
         DibujarCentrado(canvas, fuenteTitulo, "Reporte de Facturación", y);
@@ -110,7 +116,7 @@ public class FacturacionPdfService
             // Alto estimado de la sección completa: barra + encabezado +
             // filas + subtotal — si no cabe, página nueva ANTES de empezar.
             int filas = reporte.Registros.Count(r => r.Categoria == categoria.Nombre);
-            float altoSeccion = 16f + 6f + 16f + 6f + (filas * Linea) + 6f + 16f + 12f;
+            float altoSeccion = 16f + 6f + 16f + SeparacionEncabezadoFilas + (filas * Linea) + 6f + 16f + 12f;
             if (y + altoSeccion > Alto - 140f)
             {
                 NuevaPagina(documento, ref canvas, ref y);
@@ -120,6 +126,13 @@ public class FacturacionPdfService
             using var barraCategoria = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
             canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barraCategoria);
             DibujarTexto(canvas, fuenteBlancaNegrita, categoria.Nombre, 40f, y + 11.5f);
+            // Comisión de la categoría: la que entrega el backend (configuración de Contabilidad CEDIS o importes guardados).
+            string comisionCategoria = reporte.ComisionDeCategoria(categoria.Nombre);
+            if (comisionCategoria.Length > 0)
+            {
+                DibujarDerecha(canvas, fuenteBlancaNegrita, $"Comisión: {comisionCategoria}", Ancho - 40f, y + 11.5f);
+            }
+
             y += 16f + 6f;
 
             // Encabezado + filas (página nueva por fila si la categoría es larga)
@@ -184,12 +197,13 @@ public class FacturacionPdfService
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barra);
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), borde);
 
-        // Columnas: Fecha | Sorteo | Entrega | Devolución | Venta | Ganancia
-        float[] xs = { 36f, 140f, 240f, 330f, 430f, Ancho - 36f };
+        // Columnas: Fecha | Sorteo (izquierda) y Entrega | Devolución | Venta | Ganancia (alineadas a la DERECHA en xs[2..5]).
+        // La etiqueta del sorteo ahora lleva nombre y dotación («GORDITO NAVIDEÑO 225»): se le da más ancho y se recorta si no cabe.
+        float[] xs = { 36f, 100f, 322f, 410f, 498f, Ancho - 36f };
         string[] titulos = { "Fecha", "Sorteo", "Entrega", "Devolución", "Venta", "Ganancia" };
         for (int i = 0; i < titulos.Length; i++)
         {
-            if (i == titulos.Length - 1)
+            if (i >= 2)
             {
                 DibujarDerecha(canvas, fuenteBlancaNegrita, titulos[i], xs[i], y + 11.5f);
             }
@@ -199,7 +213,8 @@ public class FacturacionPdfService
             }
         }
 
-        y += 16f + 6f;
+        // La primera fila debe quedar DEBAJO de la barra del encabezado (la línea base necesita ~13 pt para no montarse en ella).
+        y += 16f + SeparacionEncabezadoFilas;
 
         foreach (RegistroFacturacion r in reporte.Registros.Where(r => r.Categoria == categoria))
         {
@@ -208,15 +223,34 @@ public class FacturacionPdfService
                 NuevaPagina(documento, ref canvas, ref y);
             }
             DibujarTexto(canvas, fuenteNormal, r.Fecha.ToString("dd-MM-yyyy", CultureInfo.CurrentCulture), xs[0], y);
-            DibujarTexto(canvas, fuenteNormal, r.Sorteo, xs[1], y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Entrega), xs[2] + 55f, y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Devolucion), xs[3] + 55f, y);
-            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Venta), xs[4] + 45f, y);
+            DibujarTexto(canvas, fuenteNormal, Recortar(fuenteNormal, r.Sorteo, xs[2] - xs[1] - 66f), xs[1], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Entrega), xs[2], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Devolucion), xs[3], y);
+            DibujarDerecha(canvas, fuenteNormal, Moneda(r.Venta), xs[4], y);
             DibujarDerecha(canvas, fuenteNormal, Moneda(r.Ganancia), xs[5], y);
             y += Linea;
         }
 
         return y;
+    }
+
+    /// <summary>Espacio entre la barra del encabezado de columnas y la primera fila (puntos).</summary>
+    private const float SeparacionEncabezadoFilas = 14f;
+
+    /// <summary>Recorta el texto con «…» para que no invada la columna siguiente.</summary>
+    private static string Recortar(SKPaint fuente, string texto, float anchoMax)
+    {
+        if (fuente.MeasureText(texto) <= anchoMax)
+        {
+            return texto;
+        }
+
+        while (texto.Length > 1 && fuente.MeasureText(texto + "…") > anchoMax)
+        {
+            texto = texto[..^1];
+        }
+
+        return texto.TrimEnd() + "…";
     }
 
     /// <summary>

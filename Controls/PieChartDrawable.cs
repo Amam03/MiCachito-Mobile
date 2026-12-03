@@ -38,6 +38,14 @@ public class PieChartDrawable : IDrawable
         float cy = dirtyRect.Center.Y;
         float radio = tamano / 2f - 6f;
 
+        // Sin rebanadas positivas (p. ej. periodo neto ≤ 0): círculo neutro. La leyenda y los importes siguen con valores reales.
+        if (!Segmentos.Any(s => s.Porcentaje > 0))
+        {
+            canvas.FillColor = Color.FromArgb("#E0E0E0");
+            canvas.FillCircle(cx, cy, radio);
+            return;
+        }
+
         float inicio = -90f; // arranca arriba (12 h), como la referencia
         foreach ((string nombre, string colorHex, double porcentaje) in Segmentos)
         {

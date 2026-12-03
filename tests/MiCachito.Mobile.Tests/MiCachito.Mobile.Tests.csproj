@@ -45,6 +45,9 @@
     <Compile Include="../../Models/Entities/EstadoCuentaApi.cs" Link="Models/EstadoCuentaApi.cs" />
     <Compile Include="../../Models/Entities/EstadoCuenta.cs" Link="Models/EstadoCuenta.cs" />
     <Compile Include="../../Services/EstadoCuentaService.cs" Link="Services/EstadoCuentaService.cs" />
+    <Compile Include="../../Models/Entities/FacturacionApi.cs" Link="Models/FacturacionApi.cs" />
+    <Compile Include="../../Helpers/ColoresCategoria.cs" Link="Helpers/ColoresCategoria.cs" />
+    <Compile Include="../../Services/FacturacionService.cs" Link="Services/FacturacionService.cs" />
     <!-- E6.9: Tiempo Aire contra el backend (TAECEL): servicio, estados y modelos puros (sin MAUI). -->
     <Compile Include="../../Services/TiempoAireService.cs" Link="Services/TiempoAireService.cs" />
     <Compile Include="../../Services/TiempoAireTelefono.cs" Link="Services/TiempoAireTelefono.cs" />

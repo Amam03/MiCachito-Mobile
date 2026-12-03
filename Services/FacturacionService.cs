@@ -21,19 +21,6 @@ public class FacturacionService
 {
     private const string Ruta = "api/mobile/reportes/facturacion";
 
-    /// <summary>
-    /// Colores de presentación por categoría (mockup 9.3 — estilo, no
-    /// dato). Las categorías fuera del mockup usan el gris de fallback
-    /// preexistente; no se inventan colores nuevos.
-    /// </summary>
-    private static readonly Dictionary<string, string> Colores = new()
-    {
-        ["Mayor"] = "#FFB600",
-        ["Superior"] = "#4D9D2E",
-        ["Zodiaco"] = "#ED40A9",
-        ["Especial"] = "#0278D7",
-    };
-
     private readonly IApiClient _api;
 
     public FacturacionService(IApiClient api)
@@ -88,20 +75,29 @@ public class FacturacionService
             });
         }
 
-        // Pie/leyenda: agrupación por CATEGORÍA (producto); monto = Venta.
-        decimal total = reporte.TotalFacturado;
-        foreach (IGrouping<string, RegistroFacturacion> grupo in reporte.Registros.GroupBy(r => r.Categoria))
+        // Pie/leyenda: agrupación por CATEGORÍA (producto); monto = Venta (valor REAL, tal como lo entrega el backend).
+        // La gráfica es solo una representación visual: sus porcentajes se calculan sobre las categorías con monto POSITIVO y una
+        // categoría con monto ≤ 0 queda en 0 % de la rebanada, pero su leyenda e importe siguen mostrando el valor real. Nunca se
+        // envía un valor negativo al componente de pastel ni se altera ningún importe.
+        List<IGrouping<string, RegistroFacturacion>> grupos = reporte.Registros.GroupBy(r => r.Categoria).ToList();
+        Dictionary<string, string> colores = ColoresCategoria.Asignar(grupos.Select(g => g.Key));
+        decimal baseGrafica = grupos.Sum(g => Math.Max(0m, g.Sum(r => r.Venta)));
+        foreach (IGrouping<string, RegistroFacturacion> grupo in grupos)
         {
             decimal monto = grupo.Sum(r => r.Venta);
             reporte.Categorias.Add(new CategoriaFacturacion
             {
                 Nombre = grupo.Key,
-                ColorHex = Colores.TryGetValue(grupo.Key, out string? color) ? color : "#9E9E9E",
+                ColorHex = colores[grupo.Key],
                 Monto = monto,
-                Porcentaje = total > 0 ? (double)(monto / total) * 100.0 : 0,
+                Porcentaje = PorcentajeDeGrafica(monto, baseGrafica),
             });
         }
 
         return reporte;
     }
+
+    /// <summary>Porcentaje de la rebanada (0–100): solo montos positivos sobre la suma de los positivos; nunca negativo.</summary>
+    public static double PorcentajeDeGrafica(decimal monto, decimal baseGrafica) =>
+        monto > 0m && baseGrafica > 0m ? (double)(monto / baseGrafica) * 100.0 : 0.0;
 }
