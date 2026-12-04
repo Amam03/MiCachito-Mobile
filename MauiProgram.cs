@@ -26,10 +26,13 @@ namespace MiCachito.Mobile
 
             builder.Services.AddHttpClient<IApiClient, ApiClient>((services, client) =>
             {
-                client.BaseAddress = new Uri(AppSettings.BaseUrl);
+                // Dirección marcador: ServidorActualHandler la sustituye en cada petición por
+                // AppSettings.BaseUrl (configurable desde el Login sin recompilar ni reiniciar).
+                client.BaseAddress = ServidorActualHandler.BaseMarcador;
                 client.Timeout = TimeSpan.FromSeconds(AppSettings.TimeoutSeconds);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(Constants.JsonContentType));
-            });
+            })
+            .AddHttpMessageHandler(() => new ServidorActualHandler(() => AppSettings.BaseUrl));
 
             builder.Services.AddTransient<IAuthService, AuthService>();
             builder.Services.AddTransient<IExpendiosService, ExpendiosService>();

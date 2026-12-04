@@ -10,9 +10,9 @@
         RowDefinitions="*, Auto"
         RowSpacing="0">
 
-        <!-- Contenido principal del login -->
+        <!-- Contenido principal del login (con scroll: el panel de Servidor + teclado cabe en pantallas chicas) -->
+        <ScrollView Grid.Row="0">
         <VerticalStackLayout
-            Grid.Row="0"
             Padding="30,60,30,0"
             Spacing="0"
             HorizontalOptions="Center"
@@ -21,7 +21,12 @@
             <!-- Logo: billete de lotería -->
             <Image
                 Source="logo_micachito.svg"
-                Style="{StaticResource LoginLogo}" />
+                Style="{StaticResource LoginLogo}">
+                <!-- Gesto discreto: 7 toques seguidos habilitan el panel Servidor (ver DesbloqueoPorToques) -->
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToqueLogoCommand}" />
+                </Image.GestureRecognizers>
+            </Image>
 
             <!-- Nombre de la app -->
             <Label
@@ -80,7 +85,63 @@
                 Style="{StaticResource LoginMensaje}"
                 Margin="0,16,0,0" />
 
+            <!-- Servidor: dirección de la API configurable sin recompilar (demos / instalaciones locales) -->
+            <Label
+                Text="{Binding ServidorActual, StringFormat='Servidor: {0}  ⚙'}"
+                IsVisible="{Binding ServidorHabilitado}"
+                FontSize="11"
+                TextColor="{StaticResource McGrayText}"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Margin="0,24,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AlternarServidorCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <VerticalStackLayout
+                IsVisible="{Binding MostrarServidor}"
+                Spacing="8"
+                Margin="0,8,0,24">
+
+                <Entry
+                    Placeholder="http://127.0.0.1:8080/micachito-api/web/"
+                    Text="{Binding DireccionServidor}"
+                    Keyboard="Url"
+                    Style="{StaticResource LoginEntry}" />
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                    <Button
+                        Grid.Column="0"
+                        Text="Probar"
+                        FontSize="12"
+                        Padding="4"
+                        Command="{Binding ProbarServidorCommand}" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Guardar"
+                        FontSize="12"
+                        Padding="4"
+                        Command="{Binding GuardarServidorCommand}" />
+                    <Button
+                        Grid.Column="2"
+                        Text="Restablecer"
+                        FontSize="12"
+                        Padding="4"
+                        BackgroundColor="{StaticResource McGrayText}"
+                        Command="{Binding RestablecerServidorCommand}" />
+                </Grid>
+
+                <Label
+                    Text="{Binding ServidorMensaje}"
+                    FontSize="12"
+                    TextColor="{StaticResource McTextDark}"
+                    HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
+        </ScrollView>
 
         <!-- Indicador de actividad (IsBusy) -->
         <ActivityIndicator

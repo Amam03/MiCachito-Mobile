@@ -52,6 +52,12 @@
     <Compile Include="../../Services/TiempoAireService.cs" Link="Services/TiempoAireService.cs" />
     <Compile Include="../../Services/TiempoAireTelefono.cs" Link="Services/TiempoAireTelefono.cs" />
     <Compile Include="../../Models/Responses/TiempoAireApi.cs" Link="Models/TiempoAireApi.cs" />
+    <!-- Direccion del servidor configurable desde la app (logica pura): validacion, handler y prueba de conexion. -->
+    <Compile Include="../../Helpers/ServidorUrl.cs" Link="Helpers/ServidorUrl.cs" />
+    <Compile Include="../../Api/ServidorActualHandler.cs" Link="Api/ServidorActualHandler.cs" />
+    <Compile Include="../../Services/ServidorConexionProbe.cs" Link="Services/ServidorConexionProbe.cs" />
+    <Compile Include="../../Helpers/DesbloqueoPorToques.cs" Link="Helpers/DesbloqueoPorToques.cs" />
+    <Compile Include="../../Services/CambioServidor.cs" Link="Services/CambioServidor.cs" />
     <Compile Include="**/*.cs" Exclude="obj/**/*.cs;bin/**/*.cs" />
   </ItemGroup>
 

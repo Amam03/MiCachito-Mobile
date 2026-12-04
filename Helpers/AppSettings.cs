@@ -28,8 +28,36 @@ public static class AppSettings
     ///   - Windows/macOS (debug local) ................ http://localhost:8080/
     ///   - Backend remoto (QA/Producción) .............. http://servidor:8080/
     /// </summary>
-    public static readonly string BaseUrl =
+    public static readonly string UrlPredeterminada =
         Environment.GetEnvironmentVariable("API_BASE_URL") ?? "http://10.0.2.2:8080/";
+
+    private const string ClaveUrlServidor = "servidor_url_api";
+
+    /// <summary>
+    /// Dirección que el usuario guardó desde la pantalla de Login (Preferences), ya normalizada.
+    /// Null si no hay ninguna o si el valor guardado dejó de ser válido.
+    /// </summary>
+    public static string? UrlGuardada
+    {
+        get
+        {
+            var guardada = Preferences.Default.Get(ClaveUrlServidor, string.Empty);
+            return ServidorUrl.TryNormalizar(guardada, out var url, out _) ? url : null;
+        }
+    }
+
+    /// <summary>
+    /// URL vigente: la guardada desde la app, o la predeterminada de compilación si no hay.
+    /// Se evalúa en cada petición (ver ServidorActualHandler), así un cambio aplica sin reiniciar.
+    /// </summary>
+    public static string BaseUrl => UrlGuardada ?? UrlPredeterminada;
+
+    /// <summary>Guarda una dirección ya normalizada con <see cref="ServidorUrl.TryNormalizar"/>.</summary>
+    public static void GuardarUrl(string urlNormalizada) =>
+        Preferences.Default.Set(ClaveUrlServidor, urlNormalizada);
+
+    /// <summary>Vuelve a la dirección predeterminada de compilación.</summary>
+    public static void RestablecerUrl() => Preferences.Default.Remove(ClaveUrlServidor);
 
     /// <summary>
     /// Timeout por defecto de las peticiones HTTP.
