@@ -58,6 +58,9 @@ public partial class EscanearBoletosViewModel : BaseViewModel
     /// <summary>Detalle del boleto en espera de ACEPTAR (null = sin dialogo).</summary>
     private BoletoCapturado? _boletoPendiente;
 
+    /// <summary>Segundo renglón cuando el cachito tiene premio Y reintegro (se registran por separado).</summary>
+    private BoletoCapturado? _reintegroPendiente;
+
     /// <summary>True si el boleto pendiente es registrable (GANADOR o REINTEGRO). D1: NO TIENE PREMIO no se acumula.</summary>
     private bool _boletoPendienteRegistrable;
 
@@ -167,8 +170,26 @@ public partial class EscanearBoletosViewModel : BaseViewModel
 
         _boletoPendienteRegistrable = r.Resultado == "GANADOR" || r.Resultado == "REINTEGRO";
 
+        // Premio + reintegro del mismo cachito: dos renglones (premio y reintegro por separado).
+        _reintegroPendiente = null;
+        bool premioYReintegro = r.Resultado == "GANADOR" && r.Reintegro > 0m;
+        if (premioYReintegro)
+        {
+            _reintegroPendiente = new BoletoCapturado
+            {
+                Tipo = TipoCapturaBoleto.Reintegro,
+                CodigoCompleto = _boletoPendiente.CodigoCompleto,
+                NombreSorteo = _boletoPendiente.NombreSorteo,
+                NumeroBillete = _boletoPendiente.NumeroBillete,
+                SignoOSerie = _boletoPendiente.SignoOSerie,
+                Vig = _boletoPendiente.Vig,
+                Valor = r.Reintegro,
+            };
+        }
+
         (MensajeDialogo, ColorAceptar) = r.Resultado switch
         {
+            "GANADOR" when premioYReintegro => ("EL CACHITO TIENE PREMIO Y REINTEGRO", "#4CB050"),
             "GANADOR" => ("EL CACHITO TIENE PREMIO", "#4CB050"),
             "REINTEGRO" => ("EL CACHITO TIENE REINTEGRO", "#FEC400"),
             _ => ("EL CACHITO NO TIENE PREMIO", "#FF5353"),
@@ -224,9 +245,14 @@ public partial class EscanearBoletosViewModel : BaseViewModel
         if (_boletoPendiente is not null && _boletoPendienteRegistrable)
         {
             _premiosService.AgregarBoleto(_boletoPendiente);
+            if (_reintegroPendiente is not null)
+            {
+                _premiosService.AgregarBoleto(_reintegroPendiente);
+            }
         }
 
         _boletoPendiente = null;
+        _reintegroPendiente = null;
         _boletoPendienteRegistrable = false;
         DialogoVisible = false;
         OnPropertyChanged(nameof(AcumuladoText));
@@ -243,6 +269,7 @@ public partial class EscanearBoletosViewModel : BaseViewModel
         }
 
         _boletoPendiente = null;
+        _reintegroPendiente = null;
         DialogoVisible = false;
     }
 

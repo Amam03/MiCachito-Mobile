@@ -99,5 +99,11 @@ public static class ApiEndpoints
 
         /// <summary>GET: detalle agrupado por sorteo. {0} = id_movimiento.</summary>
         public const string Detalle = "api/mobile/premios-reintegros/{0}";
+
+        /// <summary>POST: latido de la captura en curso (Caja la ve en amarillo «Captura»).</summary>
+        public const string EnCaptura = "api/mobile/premios-reintegros/en-captura";
+
+        /// <summary>POST: la captura en curso se descartó (quita el aviso de Caja).</summary>
+        public const string EnCapturaCancelar = "api/mobile/premios-reintegros/en-captura/cancelar";
     }
 }

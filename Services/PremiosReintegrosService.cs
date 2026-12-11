@@ -30,9 +30,65 @@ public sealed class PremiosReintegrosService
 {
     private readonly IApiClient _api;
 
+    /// <summary>Cada cuánto se avisa a Caja que la captura sigue abierta (el backend la da por caducada tras ~90 s).</summary>
+    private static readonly TimeSpan IntervaloLatido = TimeSpan.FromSeconds(25);
+
+    private Timer? _latidoTimer;
+
     public PremiosReintegrosService(IApiClient api)
     {
         _api = api;
+        CapturaActual.CollectionChanged += (_, _) => AlCambiarCaptura();
+    }
+
+    /// <summary>Con boletos en la captura: latido inmediato y periódico; al vaciarse (guardar/cancelar) se detiene.</summary>
+    private void AlCambiarCaptura()
+    {
+        if (CapturaActual.Count > 0)
+        {
+            _ = EnviarLatidoAsync();
+            _latidoTimer ??= new Timer(_ => _ = EnviarLatidoAsync(), null, IntervaloLatido, IntervaloLatido);
+        }
+        else
+        {
+            _latidoTimer?.Dispose();
+            _latidoTimer = null;
+        }
+    }
+
+    /// <summary>Informativo: un fallo de red nunca interrumpe la captura del billetero.</summary>
+    private async Task EnviarLatidoAsync()
+    {
+        try
+        {
+            if (CapturaActual.Count == 0)
+            {
+                return;
+            }
+
+            await _api.PostAsync<object>(ApiEndpoints.MobilePremiosReintegros.EnCaptura, new
+            {
+                premios = ContadorPremios,
+                reintegros = ContadorReintegros,
+                monto = MontoPremios + MontoReintegros,
+            }).ConfigureAwait(false);
+        }
+        catch (Exception)
+        {
+            // best effort
+        }
+    }
+
+    private async Task EnviarCancelacionAsync()
+    {
+        try
+        {
+            await _api.PostAsync<object>(ApiEndpoints.MobilePremiosReintegros.EnCapturaCancelar).ConfigureAwait(false);
+        }
+        catch (Exception)
+        {
+            // best effort
+        }
     }
 
     /// <summary>Movimientos del histórico (se recargan del backend).</summary>
@@ -154,7 +210,12 @@ public sealed class PremiosReintegrosService
     /// <summary>Cancelar (mantener presionado): descarta la captura en curso.</summary>
     public void CancelarCaptura()
     {
+        bool habia = CapturaActual.Count > 0;
         CapturaActual.Clear();
+        if (habia)
+        {
+            _ = EnviarCancelacionAsync();
+        }
     }
 
     // ================= Mapeos =================
