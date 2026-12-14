@@ -44,7 +44,7 @@ public partial class CapturaPremiosReintegrosViewModel : BaseViewModel
     /// folio PYR-YYYYMMDD-NNNN lo asigna el BACKEND al Guardar (D3), así
     /// que la captura muestra la cantidad de boletos pendientes de guardar.
     /// </summary>
-    public string FolioText => $"Boletos: {_servicio.CapturaActual.Count:00}";
+    public string FolioText => $"Boletos: {_servicio.CapturaActual.Select(b => b.CodigoCompleto).Distinct().Count():00}";   // premio y reintegro del mismo cachito son un solo boleto
 
     public string MontoPremiosText => $"${_servicio.MontoPremios:0.00}";
 
