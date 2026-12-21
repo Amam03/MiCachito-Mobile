@@ -62,7 +62,7 @@
                 <!-- Nota: la identidad del expendio la administra Desktop
                      (cont-cedis/clientes); en Mobile es SOLO LECTURA. -->
                 <Label
-                    Text="La identidad del expendio se administra desde la oficina (CEDIS)."
+                    Text="La identidad del expendio se administra desde la oficina (Almacén)."
                     FontSize="12"
                     TextColor="{StaticResource McGrayText}"
                     Padding="0,10,0,2" />
@@ -234,7 +234,7 @@
                             Margin="0,0,10,0" />
                         <Label
                             Grid.Column="1"
-                            Text="Lotenal"
+                            Text="LN"
                             FontSize="15"
                             TextColor="{StaticResource McTextDark}"
                             VerticalOptions="Center" />

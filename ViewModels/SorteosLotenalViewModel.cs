@@ -16,7 +16,7 @@ public partial class SorteosLotenalViewModel : BaseViewModel
     public SorteosLotenalViewModel(INavigationService navigation)
     {
         _navigation = navigation;
-        Title = "LOTENAL";
+        Title = "LN";
         foreach (var sorteo in SorteosLotenalData.Sorteos)
         {
             Sorteos.Add(sorteo);

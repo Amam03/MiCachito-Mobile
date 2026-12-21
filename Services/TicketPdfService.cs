@@ -90,7 +90,7 @@ public class TicketPdfService
 
         // ── CEDIS (D1: sin Plaza — no existe ciudad del CEDIS en la BD y no
         // se inventa; el comprobante lleva el CEDIS emisor real) ────────
-        DibujarCentrado(canvas, fuenteNormal, movimiento.Cedis, y);
+        DibujarCentrado(canvas, fuenteNormal, MiCachito.Mobile.Helpers.Nomenclatura.Presentar(movimiento.Cedis), y);
         y += Linea;
 
         // ── Vendedor ──────────────────────────────────────────────────

@@ -101,7 +101,7 @@ public class ReciboPagoPdfService
         DibujarCentrado(
             canvas,
             fuenteNegrita,
-            $"RECIBO DE CAJA FECHA {recibo.FechaPdf} FOLIO {recibo.Folio} ({recibo.Cedis})",
+            $"RECIBO DE CAJA FECHA {recibo.FechaPdf} FOLIO {recibo.Folio} ({MiCachito.Mobile.Helpers.Nomenclatura.Presentar(recibo.Cedis)})",
             y);
         y += Linea + 2f;
 

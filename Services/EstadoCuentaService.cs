@@ -44,7 +44,7 @@ public class EstadoCuentaService
         var estado = new EstadoCuenta
         {
             Vendedor = api.Billetero?.Nombre ?? string.Empty,
-            Plaza = api.Billetero?.Cedis ?? string.Empty,
+            Plaza = MiCachito.Mobile.Helpers.Nomenclatura.Presentar(api.Billetero?.Cedis),
             AlCorriente = api.AlCorriente,
             FondoDeAhorro = api.Conceptos?.FondoDeAhorro ?? 0m,
             Fideicomiso = api.Conceptos?.Fideicomiso ?? 0m,

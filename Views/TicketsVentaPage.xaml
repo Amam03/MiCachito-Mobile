@@ -264,7 +264,7 @@
                     <!-- LOTENAL -->
                     <Grid Padding="18,12" ColumnDefinitions="*,Auto">
                         <Label
-                            Text="LOTENAL"
+                            Text="LN"
                             TextColor="{StaticResource McTextDark}"
                             FontSize="14"
                             VerticalOptions="Center" />

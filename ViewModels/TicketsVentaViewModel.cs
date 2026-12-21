@@ -63,10 +63,10 @@ public partial class TicketsVentaViewModel : BaseViewModel
     /// <summary>Ms que se ignora el toque del scrim tras abrir.</summary>
     private const int MsIgnorarCierreTrasAbrir = 600;
 
-    /// <summary>Texto del botón filtro: "Todos", "LOTENAL", etc.</summary>
+    /// <summary>Texto del botón filtro: "Todos", "LN", etc.</summary>
     public string FiltroText => FiltroTipo switch
     {
-        TipoVenta.Lotenal => "LOTENAL",
+        TipoVenta.Lotenal => "LN",
         TipoVenta.SorteosTec => "Sorteos Tec",
         TipoVenta.TiempoAire => "Tiempo Aire",
         _ => "Todos",

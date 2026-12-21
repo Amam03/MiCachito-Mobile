@@ -295,7 +295,7 @@ public class DevolucionService
 
         if (!p.EsLoteriaNacional)
         {
-            return (false, "La devolución LOTENAL solo acepta boletos de Lotería Nacional.");
+            return (false, "La devolución LN solo acepta boletos de Lotería Nacional.");
         }
 
         if (_enCurso.Any(f => f.CodigoCompleto == p.CodigoCompleto))

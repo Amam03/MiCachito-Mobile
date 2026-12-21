@@ -57,7 +57,7 @@
                         Command="{Binding LotenalCommand}" />
                 </Border.GestureRecognizers>
                 <Label
-                    Text="LOTENAL"
+                    Text="LN"
                     FontSize="20"
                     FontAttributes="Bold"
                     FontFamily="OpenSansSemibold"
