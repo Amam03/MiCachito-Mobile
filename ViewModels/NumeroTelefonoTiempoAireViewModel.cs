@@ -42,8 +42,11 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
     private RecargaApi? _operacion;
     private Modo _modo = Modo.Ninguno;
 
-    public NumeroTelefonoTiempoAireViewModel(TiempoAireService tiempoAire)
+    private readonly CreditoTaeService? _credito;
+
+    public NumeroTelefonoTiempoAireViewModel(TiempoAireService tiempoAire, CreditoTaeService? credito = null)
     {
+        _credito = credito;
         _tiempoAire = tiempoAire;
     }
 
@@ -333,6 +336,7 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
         }
         catch (ApiException ex)
         {
+            RefrescarCredito(); // p. ej. sin_pagare / credito_agotado / credito_insuficiente: el backend decide, la app solo muestra su mensaje
             Mostrar(Modo.Rechazada, "No se pudo solicitar la recarga",
                 string.IsNullOrWhiteSpace(ex.ServerMessage) ? "El servidor rechazó la solicitud." : ex.ServerMessage!);
         }
@@ -477,8 +481,27 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
         }
     }
 
+    /// <summary>Ticket 1-26: tras una recarga (o su rechazo por crédito) se vuelve a leer el crédito del backend.</summary>
+    private async void RefrescarCredito()
+    {
+        if (_credito is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _credito.ActualizarAsync().ConfigureAwait(true);
+        }
+        catch (Exception)
+        {
+            // Sin conexión: se conserva la última lectura; la pantalla de Tiempo Aire la refresca al aparecer.
+        }
+    }
+
     private void Aplicar(ResultadoRecargaApp r)
     {
+        RefrescarCredito();
         _operacion = r.Recarga;
         string detalle = DetalleDe(r.Recarga);
         string anterior = r.EraOperacionAnterior

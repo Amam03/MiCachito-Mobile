@@ -12,6 +12,40 @@
             Padding="20,16,20,24"
             Spacing="12">
 
+            <!-- Ticket 1-26: crédito de Tiempo Aire (cifras del backend) -->
+            <Border BackgroundColor="White" Padding="14" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Crédito de Tiempo Aire" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="2">
+                        <Label Grid.Row="0" Text="Disponible" FontAttributes="Bold" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding CreditoDisponible}" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Text="Autorizado" FontSize="12" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreditoAutorizado}" FontSize="12" />
+                        <Label Grid.Row="2" Text="Consumido" FontSize="12" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CreditoConsumido}" FontSize="12" />
+                        <Label Grid.Row="3" Text="Reservado" FontSize="12" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding CreditoReservado}" FontSize="12" />
+                        <Label Grid.Row="4" Text="Adeudo TAE" FontSize="12" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding CreditoAdeudo}" FontSize="12" />
+                    </Grid>
+                    <Label
+                        Text="{Binding AvisoCredito}"
+                        IsVisible="{Binding TieneAvisoCredito}"
+                        FontSize="13"
+                        TextColor="{StaticResource McError}" />
+                    <Button
+                        Text="Actualizar crédito"
+                        Command="{Binding ActualizarCreditoManualCommand}"
+                        BackgroundColor="{StaticResource McTextDark}"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="40" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Encabezado de seccion -->
             <Label
                 Text="Selecciona un proveedor"

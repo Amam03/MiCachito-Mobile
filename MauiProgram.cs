@@ -51,6 +51,9 @@ namespace MiCachito.Mobile
                 sp.GetRequiredService<IApiClient>(),
                 () => sp.GetRequiredService<ISessionService>().CurrentSession?.Billetero?.IdBilletero.ToString()));
 
+            // Ticket 1-26: crédito de Tiempo Aire (cifras del backend; la app no calcula crédito).
+            builder.Services.AddSingleton<Services.CreditoTaeService>();
+
             builder.Services.AddSingleton<SessionService>();
 
     // Carrito TEC: Singleton como SessionService, porque las pantallas 12,
