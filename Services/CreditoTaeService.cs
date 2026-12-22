@@ -42,6 +42,22 @@ public sealed class CreditoTaeService
         Cambio?.Invoke(null);
     }
 
+    /// <summary>Texto del encabezado «Saldo» de las pestañas: el disponible de Tiempo Aire que informa el backend ($0.00 si aún no hay lectura).</summary>
+    public static string SaldoTexto(CreditoTaeApi? c) => Moneda(c?.Disponible ?? 0m);
+
+    /// <summary>Refresca el saldo sin molestar al usuario: un fallo de red conserva la última lectura (nunca inventa cifras).</summary>
+    public async Task RefrescarSilenciosoAsync()
+    {
+        try
+        {
+            await ActualizarAsync().ConfigureAwait(false);
+        }
+        catch (Exception)
+        {
+            // Sin conexión o rechazo: se mantiene lo último que informó el backend.
+        }
+    }
+
     /// <summary>Importe con formato de moneda es-MX.</summary>
     public static string Moneda(decimal valor) => valor.ToString("C2", new CultureInfo("es-MX"));
 

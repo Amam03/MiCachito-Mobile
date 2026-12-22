@@ -77,8 +77,12 @@ public partial class ExpendiosViewModel : BaseViewModel
     public ExpendiosViewModel(
         IExpendiosService expendiosService,
         ISessionService sessionService,
-        INavigationService navigationService)
+        INavigationService navigationService,
+        CreditoTaeService creditoTae)
     {
+        _creditoTae = creditoTae;
+        Saldo = CreditoTaeService.SaldoTexto(creditoTae.Ultimo);
+        creditoTae.Cambio += c => Saldo = CreditoTaeService.SaldoTexto(c);
         _expendiosService = expendiosService;
         _sessionService = sessionService;
         _navigationService = navigationService;
@@ -93,8 +97,11 @@ public partial class ExpendiosViewModel : BaseViewModel
     /// trae un billetero distinto al de sesión, refresca la sesión (así la
     /// pestaña Vender y el form siempre ven el estado más reciente).
     /// </summary>
+    private readonly CreditoTaeService _creditoTae;
+
     public async Task AlAparecerAsync()
     {
+        _ = _creditoTae.RefrescarSilenciosoAsync();   // saldo real del encabezado (Ticket 1-26)
         OnPropertyChanged(nameof(PuedeConsultar));
         OnPropertyChanged(nameof(OpacidadConsultar));
         await CargarExpendiosAsync();

@@ -79,6 +79,27 @@ public partial class ExpendioFormViewModel : BaseViewModel
     private bool _lotenal;
 
     /// <summary>Negaciones (checkboxes vacíos, sin converters).</summary>
+    // Autorización de Contabilidad CEDIS: si es false, el interruptor se bloquea (la APP no puede habilitarlo).
+    [ObservableProperty]
+    private bool _autorizaSorteosTec = true;
+
+    [ObservableProperty]
+    private bool _autorizaTiempoAire = true;
+
+    [ObservableProperty]
+    private bool _autorizaLotenal = true;
+
+    public bool NoAutorizaSorteosTec => !AutorizaSorteosTec;
+    public bool NoAutorizaTiempoAire => !AutorizaTiempoAire;
+    public bool NoAutorizaLotenal => !AutorizaLotenal;
+
+    partial void OnAutorizaSorteosTecChanged(bool value) => OnPropertyChanged(nameof(NoAutorizaSorteosTec));
+    partial void OnAutorizaTiempoAireChanged(bool value) => OnPropertyChanged(nameof(NoAutorizaTiempoAire));
+    partial void OnAutorizaLotenalChanged(bool value) => OnPropertyChanged(nameof(NoAutorizaLotenal));
+
+    private const string MensajeNoAutorizado =
+        "Este producto no está autorizado por Almacén. Solicite su habilitación en Almacén.";
+
     public bool NoSorteosTec => !SorteosTec;
     public bool NoTiempoAire => !TiempoAire;
     public bool NoLotenal => !Lotenal;
@@ -143,6 +164,9 @@ public partial class ExpendioFormViewModel : BaseViewModel
         SorteosTec = billetero?.TieneProdDigitales == 1;
         TiempoAire = billetero?.TieneTiempoAire == 1;
         Lotenal = billetero?.TieneLotenal == 1;
+        AutorizaSorteosTec = billetero?.AutorizaProdDigitales != 0;
+        AutorizaTiempoAire = billetero?.AutorizaTiempoAire != 0;
+        AutorizaLotenal = billetero?.AutorizaLotenal != 0;
 
         // Snapshot para el compare-and-swap (valores leídos del servidor).
         _origSorteosTec = SorteosTec ? 1 : 0;
@@ -167,15 +191,27 @@ public partial class ExpendioFormViewModel : BaseViewModel
 
     /// <summary>Alterna el permiso Sorteos Tec (checkbox).</summary>
     [RelayCommand]
-    private void AlternarSorteosTec() => SorteosTec = !SorteosTec;
+    private async Task AlternarSorteosTec()
+    {
+        if (!AutorizaSorteosTec) { await AlertarAsync(MensajeNoAutorizado); return; }
+        SorteosTec = !SorteosTec;
+    }
 
     /// <summary>Alterna el permiso Tiempo Aire (checkbox).</summary>
     [RelayCommand]
-    private void AlternarTiempoAire() => TiempoAire = !TiempoAire;
+    private async Task AlternarTiempoAire()
+    {
+        if (!AutorizaTiempoAire) { await AlertarAsync(MensajeNoAutorizado); return; }
+        TiempoAire = !TiempoAire;
+    }
 
     /// <summary>Alterna el permiso Lotenal (checkbox).</summary>
     [RelayCommand]
-    private void AlternarLotenal() => Lotenal = !Lotenal;
+    private async Task AlternarLotenal()
+    {
+        if (!AutorizaLotenal) { await AlertarAsync(MensajeNoAutorizado); return; }
+        Lotenal = !Lotenal;
+    }
 
     /// <summary>
     /// Guardar: PUT api/mobile/expendios/{id}/permisos con los flags del
@@ -229,6 +265,18 @@ public partial class ExpendioFormViewModel : BaseViewModel
                 // reintentar, sin perder lo que el usuario pueda re-aplicar.
                 await RefrescarEstadoDesdeServidorAsync();
                 await AlertarAsync(ex.ServerMessage ?? "Los permisos fueron actualizados por otro usuario. Se recargó el estado actual.");
+                return;
+            }
+            if (ex.StatusCode == System.Net.HttpStatusCode.UnprocessableEntity)
+            {
+                // Almacén no autoriza el producto: se recarga el estado para reflejar el bloqueo.
+                await RefrescarEstadoDesdeServidorAsync();
+                await AlertarAsync(ex.ServerMessage ?? MensajeNoAutorizado);
+                return;
+            }
+            if (ex.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable)
+            {
+                await AlertarAsync(ex.ServerMessage ?? "La función de permisos de la APP aún no está disponible en el servidor.");
                 return;
             }
             await AlertarAsync(ex.ServerMessage ?? "No fue posible actualizar los permisos.");

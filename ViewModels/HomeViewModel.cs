@@ -56,8 +56,12 @@ public partial class HomeViewModel : BaseViewModel
         ISessionService sessionService,
         IAuthService authService,
         INavigationService navigationService,
-        CarritoTecService carritoTecService)
+        CarritoTecService carritoTecService,
+        CreditoTaeService creditoTae)
     {
+        _creditoTae = creditoTae;
+        Saldo = CreditoTaeService.SaldoTexto(creditoTae.Ultimo);
+        creditoTae.Cambio += c => Saldo = CreditoTaeService.SaldoTexto(c);
         _sessionService = sessionService;
         _authService = authService;
         _navigationService = navigationService;
@@ -65,8 +69,11 @@ public partial class HomeViewModel : BaseViewModel
         Title = "Vender";
     }
 
+    private readonly CreditoTaeService _creditoTae;
+
     public async Task LoadAsync()
     {
+        _ = _creditoTae.RefrescarSilenciosoAsync();   // saldo real del encabezado (Ticket 1-26)
         // Refrescar la sesión contra el backend en cada visita a Vender para
         // que los cambios de Permisos de Venta hechos desde Escritorio se
         // reflejen SIN cerrar sesión (GET api/mobile/auth/verify ya trae el

@@ -44,6 +44,9 @@ public partial class TiempoAireViewModel : BaseViewModel
     private string _creditoConsumido = "—";
 
     [ObservableProperty]
+    private string _creditoAbonado = "—";
+
+    [ObservableProperty]
     private string _creditoReservado = "—";
 
     [ObservableProperty]
@@ -70,7 +73,7 @@ public partial class TiempoAireViewModel : BaseViewModel
     {
         if (c is null)
         {
-            CreditoDisponible = CreditoAutorizado = CreditoConsumido = CreditoReservado = CreditoAdeudo = "—";
+            CreditoDisponible = CreditoAutorizado = CreditoConsumido = CreditoAbonado = CreditoReservado = CreditoAdeudo = "—";
             AvisoCredito = string.Empty;
             return;
         }
@@ -78,9 +81,11 @@ public partial class TiempoAireViewModel : BaseViewModel
         CreditoDisponible = CreditoTaeService.Moneda(c.Disponible);
         CreditoAutorizado = CreditoTaeService.Moneda(c.Autorizado);
         CreditoConsumido = CreditoTaeService.Moneda(c.Consumido);
+        CreditoAbonado = CreditoTaeService.Moneda(c.Abonado);
         CreditoReservado = CreditoTaeService.Moneda(c.Reservado);
         CreditoAdeudo = CreditoTaeService.Moneda(c.Adeudo);
-        AvisoCredito = c.Estado == "disponible" ? string.Empty : CreditoTaeService.MensajeDe(c);
+        // Disponible con pagaré por vencer: la app avisa (no bloquea). Sin disponible: el mensaje del backend.
+        AvisoCredito = c.Estado == "disponible" ? (c.AvisoVencimiento ?? string.Empty) : CreditoTaeService.MensajeDe(c);
     }
 
     /// <summary>Lee el crédito del backend. Un fallo de red no borra la última lectura ni inventa cifras.</summary>

@@ -7,7 +7,38 @@
     Title="Tiempo Aire"
     BackgroundColor="{StaticResource McFieldBg}">
 
-    <ScrollView>
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Ticket 1-26: saldo de Tiempo Aire = importe del pagaré; baja con cada recarga y sube con cada abono (cifra del backend) -->
+        <Border
+            Grid.Row="0"
+            StrokeThickness="0"
+            BackgroundColor="{StaticResource McLotenalHeader}"
+            HeightRequest="64"
+            Padding="20,0">
+            <StackLayout
+                Orientation="Horizontal"
+                Spacing="6"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <Label
+                    Text="Saldo:"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    FontFamily="OpenSansSemibold"
+                    TextColor="{StaticResource White}"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="{Binding CreditoDisponible}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    FontFamily="OpenSansSemibold"
+                    TextColor="{StaticResource McGesSaldoVerde}"
+                    VerticalOptions="Center" />
+            </StackLayout>
+        </Border>
+
+    <ScrollView Grid.Row="1">
         <VerticalStackLayout
             Padding="20,16,20,24"
             Spacing="12">
@@ -19,17 +50,19 @@
                 </Border.StrokeShape>
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Crédito de Tiempo Aire" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource McTextDark}" />
-                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="2">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="2">
                         <Label Grid.Row="0" Text="Disponible" FontAttributes="Bold" />
                         <Label Grid.Row="0" Grid.Column="1" Text="{Binding CreditoDisponible}" FontAttributes="Bold" />
                         <Label Grid.Row="1" Text="Autorizado" FontSize="12" />
                         <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreditoAutorizado}" FontSize="12" />
                         <Label Grid.Row="2" Text="Consumido" FontSize="12" />
                         <Label Grid.Row="2" Grid.Column="1" Text="{Binding CreditoConsumido}" FontSize="12" />
-                        <Label Grid.Row="3" Text="Reservado" FontSize="12" />
-                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding CreditoReservado}" FontSize="12" />
-                        <Label Grid.Row="4" Text="Adeudo TAE" FontSize="12" />
-                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding CreditoAdeudo}" FontSize="12" />
+                        <Label Grid.Row="3" Text="Abonado" FontSize="12" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding CreditoAbonado}" FontSize="12" />
+                        <Label Grid.Row="4" Text="Reservado" FontSize="12" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding CreditoReservado}" FontSize="12" />
+                        <Label Grid.Row="5" Text="Adeudo TAE" FontSize="12" />
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding CreditoAdeudo}" FontSize="12" />
                     </Grid>
                     <Label
                         Text="{Binding AvisoCredito}"
@@ -155,5 +188,6 @@
 
         </VerticalStackLayout>
     </ScrollView>
+    </Grid>
 
 </ContentPage>

@@ -156,12 +156,11 @@
                             WidthRequest="22" HeightRequest="22"
                             VerticalOptions="Center"
                             Margin="0,0,10,0" />
-                        <Label
-                            Grid.Column="1"
-                            Text="Sorteos Tec"
-                            FontSize="15"
-                            TextColor="{StaticResource McTextDark}"
-                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Opacity="1">
+                            <Label Text="Sorteos Tec" FontSize="15" TextColor="{StaticResource McTextDark}" />
+                            <Label Text="No autorizado por Almacén" FontSize="11" TextColor="{StaticResource McGrayText}"
+                                   IsVisible="{Binding NoAutorizaSorteosTec}" />
+                        </VerticalStackLayout>
                         <Image
                             Grid.Column="2"
                             IsVisible="{Binding SorteosTec}"
@@ -194,12 +193,11 @@
                             WidthRequest="22" HeightRequest="22"
                             VerticalOptions="Center"
                             Margin="0,0,10,0" />
-                        <Label
-                            Grid.Column="1"
-                            Text="Tiempo Aire"
-                            FontSize="15"
-                            TextColor="{StaticResource McTextDark}"
-                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Opacity="1">
+                            <Label Text="Tiempo Aire" FontSize="15" TextColor="{StaticResource McTextDark}" />
+                            <Label Text="No autorizado por Almacén" FontSize="11" TextColor="{StaticResource McGrayText}"
+                                   IsVisible="{Binding NoAutorizaTiempoAire}" />
+                        </VerticalStackLayout>
                         <Image
                             Grid.Column="2"
                             IsVisible="{Binding TiempoAire}"
@@ -232,12 +230,11 @@
                             WidthRequest="22" HeightRequest="22"
                             VerticalOptions="Center"
                             Margin="0,0,10,0" />
-                        <Label
-                            Grid.Column="1"
-                            Text="LN"
-                            FontSize="15"
-                            TextColor="{StaticResource McTextDark}"
-                            VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="LN" FontSize="15" TextColor="{StaticResource McTextDark}" />
+                            <Label Text="No autorizado por Almacén" FontSize="11" TextColor="{StaticResource McGrayText}"
+                                   IsVisible="{Binding NoAutorizaLotenal}" />
+                        </VerticalStackLayout>
                         <Image
                             Grid.Column="2"
                             IsVisible="{Binding Lotenal}"

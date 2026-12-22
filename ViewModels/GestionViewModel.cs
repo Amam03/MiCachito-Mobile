@@ -22,10 +22,18 @@ public partial class GestionViewModel : BaseViewModel
         set => SetProperty(ref _saldo, value);
     }
 
-    public GestionViewModel()
+    private readonly Services.CreditoTaeService _creditoTae;
+
+    public GestionViewModel(Services.CreditoTaeService creditoTae)
     {
+        _creditoTae = creditoTae;
+        Saldo = Services.CreditoTaeService.SaldoTexto(creditoTae.Ultimo);
+        creditoTae.Cambio += c => Saldo = Services.CreditoTaeService.SaldoTexto(c);
         Title = "Gestion";
     }
+
+    /// <summary>Refresca el saldo real del encabezado al mostrar la pestaña.</summary>
+    public Task ActualizarSaldoAsync() => _creditoTae.RefrescarSilenciosoAsync();
 
     /// <summary>
     /// Abre un modulo del menu. Los modulos con pantalla implementada navegan

@@ -27,6 +27,14 @@ public class BilleteroMobile
     /// <summary>Permiso de venta Lotería Nacional (Permisos de Venta).</summary>
     public int TieneLotenal { get; set; }
 
+    // Autorización de Contabilidad CEDIS (Ticket 1-26). null = el backend no la informa (versión anterior): se asume
+    // autorizado. 0 = Contabilidad lo deshabilitó: la APP no puede activarlo (el backend también lo rechaza con 422).
+    public int? AutorizaTiempoAire { get; set; }
+
+    public int? AutorizaProdDigitales { get; set; }
+
+    public int? AutorizaLotenal { get; set; }
+
     public string? ComisionTiempoAire { get; set; }
 
     public string? LimiteVentaDiario { get; set; }

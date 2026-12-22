@@ -69,8 +69,12 @@ public partial class CuentaViewModel : BaseViewModel
         ISessionService sessionService,
         IAuthService authService,
         INavigationService navigationService,
-        IImpresoraService impresoraService)
+        IImpresoraService impresoraService,
+        CreditoTaeService creditoTae)
     {
+        _creditoTae = creditoTae;
+        Saldo = CreditoTaeService.SaldoTexto(creditoTae.Ultimo);
+        creditoTae.Cambio += c => Saldo = CreditoTaeService.SaldoTexto(c);
         _sessionService = sessionService;
         _authService = authService;
         _navigationService = navigationService;
@@ -81,8 +85,11 @@ public partial class CuentaViewModel : BaseViewModel
     /// Carga identidad al aparecer (patrón AlAparecer del proyecto).
     /// La versión sale de AppInfo (real, no hardcodeada).
     /// </summary>
+    private readonly CreditoTaeService _creditoTae;
+
     public async Task AlAparecerAsync()
     {
+        _ = _creditoTae.RefrescarSilenciosoAsync();   // saldo real del encabezado (Ticket 1-26)
         // Versión instalada (fuente real del SO)
         VersionApp = $"v{VersionTracking.CurrentVersion}";
 

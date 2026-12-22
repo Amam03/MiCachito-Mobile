@@ -13,4 +13,10 @@ public partial class GestionPage : ContentPage
         _viewModel = viewModel;
         BindingContext = viewModel;
     }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.ActualizarSaldoAsync();
+    }
 }
