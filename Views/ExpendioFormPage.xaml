@@ -5,7 +5,7 @@
     xmlns:vm="clr-namespace:MiCachito.Mobile.ViewModels"
     x:Class="MiCachito.Mobile.Views.ExpendioFormPage"
     x:DataType="vm:ExpendioFormViewModel"
-    BackgroundColor="{StaticResource McPageBg}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -16,7 +16,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">

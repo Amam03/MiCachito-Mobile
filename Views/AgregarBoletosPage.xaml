@@ -5,7 +5,7 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.AgregarBoletosPage"
     Title="Agregar Boletos"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -18,7 +18,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <!-- Con el overlay 10.x abierto el header se oscurece
@@ -95,7 +95,7 @@
                         IsVisible="{Binding MostrarBadgeCarrito}"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 6"
-                        BackgroundColor="{StaticResource McLotenalHeader}"
+                        Background="{StaticResource McPurpleBrush}"
                         Padding="6,1"
                         HorizontalOptions="End"
                         VerticalOptions="Start"
@@ -126,7 +126,7 @@
                     StrokeThickness="1"
                     Stroke="{StaticResource McDivider}"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     HeightRequest="46"
                     Margin="20,16,20,0"
                     Padding="16,0">
@@ -161,7 +161,7 @@
                 <CollectionView
                     ItemsSource="{Binding Tiendas}"
                     SelectionMode="None"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Margin="20,16,20,0">
 
                     <CollectionView.ItemTemplate>
@@ -171,7 +171,7 @@
                                 StrokeThickness="1"
                                 Stroke="{StaticResource McDivider}"
                                 StrokeShape="RoundRectangle 12"
-                                BackgroundColor="{StaticResource White}"
+                                BackgroundColor="{StaticResource McSurface}"
                                 Margin="0,0,0,10"
                                 Padding="16,10,10,10">
 
@@ -239,7 +239,7 @@
                                                 CommandParameter="{Binding .}" />
                                         </Border.GestureRecognizers>
                                         <Image
-                                            Source="icon_carrito_oscuro.svg"
+                                            Source="icon_carrito_blanco.svg"
                                             WidthRequest="24"
                                             HeightRequest="24"
                                             HorizontalOptions="Center"
@@ -263,7 +263,7 @@
                  (mismo estilo que la pantalla 8). -->
             <Grid
                 IsVisible="{Binding SelectorSignoVisible}"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 Padding="0,12,0,0">
 
                 <!-- Tocar fuera de las opciones cierra el selector sin
@@ -276,7 +276,7 @@
                 <CollectionView
                     ItemsSource="{Binding Signos}"
                     SelectionMode="None"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Margin="20,0,20,0">
 
                     <CollectionView.ItemTemplate>
@@ -286,7 +286,7 @@
                                 StrokeThickness="1"
                                 Stroke="{StaticResource McDivider}"
                                 StrokeShape="RoundRectangle 12"
-                                BackgroundColor="{StaticResource White}"
+                                BackgroundColor="{StaticResource McSurface}"
                                 HeightRequest="52"
                                 Margin="0,0,0,10">
                                 <Border.GestureRecognizers>
@@ -338,7 +338,7 @@
                     <Border
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 10"
-                        BackgroundColor="{StaticResource White}"
+                        BackgroundColor="{StaticResource McSurface}"
                         Padding="0,20,0,16"
                         HorizontalOptions="Fill">
                         <VerticalStackLayout Spacing="0">
@@ -426,7 +426,7 @@
                                     StrokeThickness="1"
                                     Stroke="{StaticResource McRedCancel}"
                                     StrokeShape="RoundRectangle 8"
-                                    BackgroundColor="{StaticResource White}"
+                                    BackgroundColor="{StaticResource McSurface}"
                                     HeightRequest="40"
                                     HorizontalOptions="Fill">
                                     <Border.GestureRecognizers>
@@ -446,7 +446,7 @@
                                     Grid.Column="1"
                                     StrokeThickness="0"
                                     StrokeShape="RoundRectangle 10"
-                                    BackgroundColor="{StaticResource McGreenAccept}"
+                                    Background="{StaticResource McOrangeBrush}"
                                     HeightRequest="40"
                                     HorizontalOptions="Fill">
                                     <Border.GestureRecognizers>
@@ -703,7 +703,7 @@
                 IsVisible="{Binding ToastCantidadVisible}"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 0"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 VerticalOptions="End"
                 HorizontalOptions="Fill"
                 Padding="16,10,16,10"
@@ -758,7 +758,7 @@
                 <Button
                     Text="Reintentar"
                     Command="{Binding ReintentarCommand}"
-                    BackgroundColor="{StaticResource McPrimaryMorado}"
+                    Background="{StaticResource McPurpleBrush}"
                     TextColor="White"
                     FontSize="14"
                     CornerRadius="8"

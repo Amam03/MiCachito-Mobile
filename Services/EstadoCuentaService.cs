@@ -100,6 +100,33 @@ public class EstadoCuentaService
             });
         }
 
+        if (api.TiempoAire is { Configurado: true } ta)
+        {
+            var tiempoAire = new TiempoAireEstadoCuenta
+            {
+                Autorizado = ta.Autorizado,
+                Consumido = ta.Consumido,
+                Reservado = ta.Reservado,
+                Disponible = ta.Disponible,
+                Abonado = ta.Abonado,
+                Adeudo = ta.Adeudo,
+            };
+            foreach (PagareTaeEstadoCuentaApi p in (ta.Pagares ?? new List<PagareTaeEstadoCuentaApi>())
+                         .Where(p => string.Equals(p.Estatus, "vigente", StringComparison.OrdinalIgnoreCase)))
+            {
+                tiempoAire.Pagares.Add(new PagareTaeEstadoCuenta
+                {
+                    Folio = p.Folio,
+                    Importe = p.Importe,
+                    Vencimiento = FormatosFecha.TryParseFechaBackend(p.FechaVencimiento, out DateOnly venc)
+                        ? venc.ToString("dd-MM-yyyy", System.Globalization.CultureInfo.CurrentCulture)
+                        : "—",
+                });
+            }
+
+            estado.TiempoAire = tiempoAire.DebeMostrarse ? tiempoAire : null;
+        }
+
         return estado;
     }
 

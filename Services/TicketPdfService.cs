@@ -79,10 +79,17 @@ public class TicketPdfService
             y += 96f + 8f;
         }
 
-        // ── Encabezado "Mi Cachito" (debajo del logo, sin encimarse) ──
-        y += 18f;
-        DibujarCentrado(canvas, fuenteMarca, "Mi Cachito", y);
-        y += 26f;
+        // ── Encabezado "Mi Cachito" (solo si no hay logo: el logo nuevo ya incluye el nombre) ──
+        if (logo is null)
+        {
+            y += 18f;
+            DibujarCentrado(canvas, fuenteMarca, "Mi Cachito", y);
+            y += 26f;
+        }
+        else
+        {
+            y += 14f;
+        }
 
         // ── Título "Ticket de Venta" ──────────────────────────────────
         DibujarCentrado(canvas, fuenteTitulo, "Ticket de Venta", y);

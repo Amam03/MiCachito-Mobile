@@ -230,9 +230,9 @@ public partial class ReportesViewModel : BaseViewModel
     public string IconoPestana2 => Pestana2Activa ? "icon_recibo_azul.svg" : "icon_recibo_gris.svg";
 
     /// <summary>Color del label de cada pestaña (azul la activa, gris las demás).</summary>
-    public string ColorPestana0 => Pestana0Activa ? "#4125F4" : "#9E9E9E";
-    public string ColorPestana1 => Pestana1Activa ? "#4125F4" : "#9E9E9E";
-    public string ColorPestana2 => Pestana2Activa ? "#4125F4" : "#9E9E9E";
+    public string ColorPestana0 => Pestana0Activa ? "#FF8A1F" : "#9EA1E6";
+    public string ColorPestana1 => Pestana1Activa ? "#FF8A1F" : "#9EA1E6";
+    public string ColorPestana2 => Pestana2Activa ? "#FF8A1F" : "#9EA1E6";
 
     /// <summary>True si el listado de sorteos está vacío (sin consignaciones vivas).</summary>
     public bool SinSorteos => EstadoCuenta?.Sorteos.Count == 0;
@@ -261,6 +261,12 @@ public partial class ReportesViewModel : BaseViewModel
     public IReadOnlyList<NotaCreditoEstadoCuenta> NotasEc =>
         (IReadOnlyList<NotaCreditoEstadoCuenta>?)EstadoCuenta?.Notas ?? new List<NotaCreditoEstadoCuenta>();
     public bool HayNotasEc => EstadoCuenta?.Notas.Count > 0;
+
+    /// <summary>Tiempo Aire (crédito TAE), sección independiente como en Escritorio.</summary>
+    public TiempoAireEstadoCuenta? TiempoAireEc => EstadoCuenta?.TiempoAire;
+    public bool HayTiempoAireEc => EstadoCuenta?.TiempoAire is not null;
+    public IReadOnlyList<PagareTaeEstadoCuenta> PagaresTaeEc =>
+        (IReadOnlyList<PagareTaeEstadoCuenta>?)EstadoCuenta?.TiempoAire?.Pagares ?? new List<PagareTaeEstadoCuenta>();
 
     // ── Fondo de Ahorro: derivadas ──
 
@@ -426,7 +432,7 @@ public partial class ReportesViewModel : BaseViewModel
             nameof(FondoDeAhorro), nameof(Fideicomiso), nameof(Pagares),
             nameof(BolsaElectronica), nameof(GarantiaTotal), nameof(CapacidadDeCredito),
             nameof(VencidoTotal), nameof(ConsignaTotal), nameof(PagosTotal), nameof(TotalFinal),
-            nameof(SinClasificarTotal), nameof(TieneSinClasificarTotal), nameof(NotasEc), nameof(HayNotasEc),
+            nameof(SinClasificarTotal), nameof(TieneSinClasificarTotal), nameof(NotasEc), nameof(HayNotasEc), nameof(TiempoAireEc), nameof(HayTiempoAireEc), nameof(PagaresTaeEc),
         })
         {
             OnPropertyChanged(n);
@@ -502,6 +508,9 @@ public partial class ReportesViewModel : BaseViewModel
             OnPropertyChanged(nameof(SorteosEc));
             OnPropertyChanged(nameof(NotasEc));
             OnPropertyChanged(nameof(HayNotasEc));
+            OnPropertyChanged(nameof(TiempoAireEc));
+            OnPropertyChanged(nameof(HayTiempoAireEc));
+            OnPropertyChanged(nameof(PagaresTaeEc));
             OnPropertyChanged(nameof(SinClasificarTotal));
             OnPropertyChanged(nameof(TieneSinClasificarTotal));
         }

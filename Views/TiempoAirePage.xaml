@@ -13,7 +13,7 @@
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             HeightRequest="64"
             Padding="20,0">
             <StackLayout
@@ -44,7 +44,7 @@
             Spacing="12">
 
             <!-- Ticket 1-26: crédito de Tiempo Aire (cifras del backend) -->
-            <Border BackgroundColor="White" Padding="14" StrokeThickness="0">
+            <Border BackgroundColor="{StaticResource McSurface}" Padding="14" StrokeThickness="0">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="12" />
                 </Border.StrokeShape>
@@ -72,7 +72,7 @@
                     <Button
                         Text="Actualizar crédito"
                         Command="{Binding ActualizarCreditoManualCommand}"
-                        BackgroundColor="{StaticResource McTextDark}"
+                        Background="{StaticResource McPurpleBrush}"
                         TextColor="White"
                         CornerRadius="10"
                         HeightRequest="40" />
@@ -103,7 +103,7 @@
                 <Button
                     Text="Reintentar"
                     Command="{Binding ReintentarCommand}"
-                    BackgroundColor="{StaticResource McTextDark}"
+                    Background="{StaticResource McPurpleBrush}"
                     TextColor="White"
                     CornerRadius="12"
                     HeightRequest="48" />
@@ -131,7 +131,7 @@
                             Stroke="{StaticResource McDivider}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
-                            BackgroundColor="White"
+                            BackgroundColor="{StaticResource McSurface}"
                             Padding="0"
                             SemanticProperties.Description="{Binding DisplayText}">
 

@@ -5,7 +5,7 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.SorteosTecPage"
     Title="Seleccionar Sorteo"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -17,7 +17,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -68,7 +68,7 @@
             Grid.Row="1"
             ItemsSource="{Binding Sorteos}"
             SelectionMode="None"
-            BackgroundColor="{StaticResource White}"
+            BackgroundColor="{StaticResource McSurface}"
             Margin="20,16,20,16">
 
             <CollectionView.ItemTemplate>
@@ -77,7 +77,7 @@
                     <Border
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 12"
-                        BackgroundColor="{Binding ColorHex}"
+                        Background="{Binding ColorHex, Converter={StaticResource HexGradiente}}"
                         HeightRequest="80"
                         Padding="20,0"
                         Margin="0,0,0,10">
@@ -144,7 +144,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 14"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     WidthRequest="56"
                     HeightRequest="56">
                     <Border.GestureRecognizers>
@@ -163,7 +163,7 @@
                     IsVisible="{Binding HayEnCarrito}"
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 6"
-                    BackgroundColor="{StaticResource McGreenAccept}"
+                    Background="{StaticResource McOrangeBrush}"
                     Padding="6,1"
                     HorizontalOptions="End"
                     VerticalOptions="Start"

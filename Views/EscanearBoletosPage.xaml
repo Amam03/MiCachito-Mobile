@@ -126,7 +126,7 @@
                     <Label
                         Text="O captura el codigo a mano:"
                         FontSize="13"
-                        TextColor="#D6D6D6" />
+                        TextColor="{StaticResource McMuted}" />
                     <Entry
                         x:Name="CampoManual"
                         Text="{Binding CodigoManual}"
@@ -140,7 +140,7 @@
                     <Label
                         Text="Boletos acumulados en el movimiento:"
                         FontSize="13"
-                        TextColor="#D6D6D6"
+                        TextColor="{StaticResource McMuted}"
                         Margin="0,6,0,0" />
                     <Label
                         Text="{Binding AcumuladoText}"
@@ -163,7 +163,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 14"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     WidthRequest="260"
                     HeightRequest="150"
                     HorizontalOptions="Center"

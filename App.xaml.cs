@@ -11,6 +11,10 @@ public partial class App : Application
     {
         InitializeComponent();
 
+        // Rediseño Ticket 7-17: la interfaz es oscura (azul noche) en todos los dispositivos;
+        // evita que el modo oscuro/claro del teléfono cambie los controles nativos.
+        UserAppTheme = AppTheme.Dark;
+
         _services = services;
     }
 

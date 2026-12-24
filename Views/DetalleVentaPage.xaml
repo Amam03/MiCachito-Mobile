@@ -13,7 +13,7 @@
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="12,16"
             StrokeShape="RoundRectangle 0,0,12,12">
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
@@ -71,7 +71,7 @@
                 <!-- Tarjeta cliente + importe (mockup 5.1) -->
                 <Border
                     StrokeThickness="0"
-                    BackgroundColor="White"
+                    BackgroundColor="{StaticResource McSurface}"
                     StrokeShape="RoundRectangle 12"
                     Padding="16,14">
                     <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
@@ -85,7 +85,7 @@
                         <Label
                             Grid.Row="1"
                             Text="{Binding ImporteText}"
-                            TextColor="{StaticResource McLotenalHeader}"
+                            TextColor="{StaticResource McAccentText}"
                             FontSize="26"
                             FontAttributes="Bold"
                             HorizontalOptions="Center" />
@@ -102,7 +102,7 @@
                 <!-- Campos comunes + por tipo -->
                 <Border
                     StrokeThickness="0"
-                    BackgroundColor="White"
+                    BackgroundColor="{StaticResource McSurface}"
                     StrokeShape="RoundRectangle 12"
                     Padding="16,4">
                     <VerticalStackLayout>
@@ -210,7 +210,7 @@
             <VerticalStackLayout Spacing="4">
                 <Border
                     StrokeThickness="0"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     StrokeShape="RoundRectangle 28"
                     WidthRequest="56" HeightRequest="56"
                     HorizontalOptions="Center">
@@ -237,7 +237,7 @@
             <VerticalStackLayout Grid.Column="1" Spacing="4">
                 <Border
                     StrokeThickness="0"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     StrokeShape="RoundRectangle 28"
                     WidthRequest="56" HeightRequest="56"
                     HorizontalOptions="Center">

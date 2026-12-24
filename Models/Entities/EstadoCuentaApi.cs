@@ -39,6 +39,30 @@ public sealed class EstadoCuentaApi
     /// <summary>Notas de crédito del billetero (importe total y disponible), como en el Estado de Cuenta de Escritorio.</summary>
     [JsonPropertyName("notas_credito")]
     public List<NotaCreditoEstadoCuentaApi>? NotasCredito { get; set; }
+
+    /// <summary>Sección independiente de Tiempo Aire (crédito TAE): pagarés, consumo y abonos. No suma a los totales de Lotería.</summary>
+    [JsonPropertyName("tiempo_aire")]
+    public TiempoAireEstadoCuentaApi? TiempoAire { get; set; }
+}
+
+public sealed class TiempoAireEstadoCuentaApi
+{
+    [JsonPropertyName("configurado")] public bool Configurado { get; set; }
+    [JsonPropertyName("autorizado")] public decimal Autorizado { get; set; }
+    [JsonPropertyName("consumido")] public decimal Consumido { get; set; }
+    [JsonPropertyName("reservado")] public decimal Reservado { get; set; }
+    [JsonPropertyName("disponible")] public decimal Disponible { get; set; }
+    [JsonPropertyName("abonado")] public decimal Abonado { get; set; }
+    [JsonPropertyName("adeudo")] public decimal Adeudo { get; set; }
+    [JsonPropertyName("pagares")] public List<PagareTaeEstadoCuentaApi>? Pagares { get; set; }
+}
+
+public sealed class PagareTaeEstadoCuentaApi
+{
+    [JsonPropertyName("folio")] public string Folio { get; set; } = string.Empty;
+    [JsonPropertyName("importe")] public decimal Importe { get; set; }
+    [JsonPropertyName("estatus")] public string Estatus { get; set; } = string.Empty;
+    [JsonPropertyName("fecha_vencimiento")] public string? FechaVencimiento { get; set; }
 }
 
 /// <summary>Nota de crédito del Estado de Cuenta: importe TOTAL original (no baja con el uso) y lo que aún tiene disponible.</summary>

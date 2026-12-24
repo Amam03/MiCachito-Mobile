@@ -5,7 +5,7 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.SeleccionarBilletePage"
     Title="Seleccionar Billete"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -18,7 +18,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -84,7 +84,7 @@
                         IsVisible="{Binding HayEnCarrito}"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 6"
-                        BackgroundColor="{StaticResource McLotenalHeader}"
+                        Background="{StaticResource McPurpleBrush}"
                         Padding="6,1"
                         HorizontalOptions="End"
                         VerticalOptions="Start"
@@ -113,7 +113,7 @@
             <CollectionView
                 ItemsSource="{Binding Billetes}"
                 SelectionMode="None"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 Margin="20,8,20,0">
 
                 <CollectionView.ItemTemplate>
@@ -165,7 +165,7 @@
                                             CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
                                     <Image
-                                        Source="icon_carrito_oscuro.svg"
+                                        Source="icon_carrito_blanco.svg"
                                         WidthRequest="22"
                                         HeightRequest="22"
                                         HorizontalOptions="Center"

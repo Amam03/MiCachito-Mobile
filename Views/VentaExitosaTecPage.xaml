@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MiCachito.Mobile.Views.VentaExitosaTecPage"
     Title="Venta Exitosa"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -21,7 +21,7 @@
         <Border
             StrokeThickness="0"
             StrokeShape="RoundRectangle 48"
-            BackgroundColor="{StaticResource McGreenAccept}"
+            Background="{StaticResource McOrangeBrush}"
             WidthRequest="96"
             HeightRequest="96"
             HorizontalOptions="Center">
@@ -50,7 +50,7 @@
                 Text="{Binding Folio}"
                 FontSize="16"
                 FontAttributes="Bold"
-                TextColor="{StaticResource McPrimaryMorado}"
+                TextColor="{StaticResource McAccentText}"
                 HorizontalOptions="Center" />
             <Label
                 Text="{Binding TotalTexto}"
@@ -65,7 +65,7 @@
         <Border
             StrokeThickness="0"
             StrokeShape="RoundRectangle 10"
-            BackgroundColor="{StaticResource McGreen}"
+            Background="{StaticResource McOrangeBrush}"
             HeightRequest="50"
             WidthRequest="200"
             HorizontalOptions="Center">

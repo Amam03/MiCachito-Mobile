@@ -9,8 +9,8 @@ namespace MiCachito.Mobile.Services;
 /// (612×792 pt), logo Mi Cachito, leyendas LOTERÍA NACIONAL para la
 /// Asistencia Pública, Agencia Expendedora, RECIBO DE CAJA con
 /// FECHA/FOLIO/(CEDIS), Cliente, tabla Documentos Pagados con encabezado
-/// rojo, Total Documentos, tabla Formas de Pago con encabezado rojo,
-/// Total, y pie con fondo rojo (razón social, dirección y teléfono).
+/// azul, Total Documentos, tabla Formas de Pago con encabezado azul,
+/// Total, y pie con fondo azul (razón social, dirección y teléfono).
 /// Fase SOLO INTERFAZ: datos del recibo en memoria.
 /// </summary>
 public class ReciboPagoPdfService
@@ -21,11 +21,11 @@ public class ReciboPagoPdfService
     /// <summary>Ancho carta en puntos.</summary>
     private const float Ancho = 612f;
 
-    /// <summary>Rojo de los encabezados de tabla (#F44336, medido en el PDF ref).</summary>
-    private static readonly SKColor RojoTabla = new(0xF4, 0x43, 0x36);
+    /// <summary>Azul de los encabezados de tabla (#3A21DC, medido en el PDF ref).</summary>
+    private static readonly SKColor AzulTabla = new(0x3A, 0x21, 0xDC);
 
-    /// <summary>Rojo del pie de página (#E53935, medido en el PDF ref).</summary>
-    private static readonly SKColor RojoPie = new(0xE5, 0x39, 0x35);
+    /// <summary>Azul del pie de página (#060651, medido en el PDF ref).</summary>
+    private static readonly SKColor AzulPie = new(0x06, 0x06, 0x51);
 
     /// <summary>Genera el PDF del recibo y devuelve su ruta absoluta.</summary>
     public Task<string> GenerarAsync(ReciboPago recibo)
@@ -75,7 +75,7 @@ public class ReciboPagoPdfService
 
         // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
         // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
-        const float AltoLogo = 38f;
+        const float AltoLogo = 54f;
         using SKBitmap? logo = CargarLogo();
         float xNombre = 34f;
         if (logo is not null)
@@ -86,7 +86,11 @@ public class ReciboPagoPdfService
             xNombre = 34f + wLogo + 8f;
         }
 
-        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        // El logo nuevo ya incluye el nombre: el texto solo se usa si el logo no está disponible.
+        if (logo is null)
+        {
+            DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        }
         y += AltoLogo + 16f;
 
         // ── Leyendas institucionales ──────────────────────────────────
@@ -110,7 +114,7 @@ public class ReciboPagoPdfService
         y += Linea + 14f;
 
         // ── Tabla 1: Documentos Pagados ───────────────────────────────
-        y = TablaConEncabezadoRojo(
+        y = TablaConEncabezadoAzul(
             canvas,
             titulo: "Documentos Pagados",
             filas: recibo.DocumentosPagadosEfectivos.Select(d => (d.Referencia, d.MontoAbsTexto)).ToList(),
@@ -125,7 +129,7 @@ public class ReciboPagoPdfService
         y += 14f;
 
         // ── Tabla 2: Formas de Pago ───────────────────────────────────
-        y = TablaConEncabezadoRojo(
+        y = TablaConEncabezadoAzul(
             canvas,
             titulo: "Formas de Pago",
             filas: recibo.FormasPagoEfectivas.Select(f => (f.Forma, f.Monto.FormatoMoneda())).ToList(),
@@ -137,9 +141,9 @@ public class ReciboPagoPdfService
             fuenteBlanca,
             fuenteBlancaNegrita);
 
-        // ── Pie con fondo rojo (3 líneas, ancho completo) ─────────────
+        // ── Pie con fondo azul (3 líneas, ancho completo) ─────────────
         // El PDF de referencia coloca el pie pegado al borde inferior.
-        using var fondoPie = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        using var fondoPie = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(0f, 792f - 74f, Ancho, 74f), fondoPie);
 
         float yPie = 792f - 48f;
@@ -160,7 +164,7 @@ public class ReciboPagoPdfService
     /// blanco (encabezado), filas etiqueta/valor y total en negrita.
     /// Devuelve la y final.
     /// </summary>
-    private static float TablaConEncabezadoRojo(
+    private static float TablaConEncabezadoAzul(
         SKCanvas canvas,
         string titulo,
         IReadOnlyList<(string Etiqueta, string Valor)> filas,
@@ -173,7 +177,7 @@ public class ReciboPagoPdfService
         SKPaint fuenteBlancaNegrita)
     {
         // Barra de título roja (borde 1pt negro como el ref, texto blanco)
-        using var barra = new SKPaint { Color = RojoTabla, Style = SKPaintStyle.Fill };
+        using var barra = new SKPaint { Color = AzulTabla, Style = SKPaintStyle.Fill };
         using var borde = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 1f };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 17f), barra);
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 17f), borde);

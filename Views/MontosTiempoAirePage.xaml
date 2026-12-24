@@ -15,7 +15,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{Binding ColorHeader}"
+            Background="{Binding BrushHeader}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -94,7 +94,7 @@
             <Button
                 Text="Reintentar"
                 Command="{Binding ReintentarCommand}"
-                BackgroundColor="{StaticResource McTextDark}"
+                Background="{StaticResource McPurpleBrush}"
                 TextColor="White"
                 CornerRadius="12"
                 HeightRequest="48" />
@@ -121,7 +121,7 @@
                     <Border
                         StrokeThickness="2"
                         StrokeShape="RoundRectangle 12"
-                        BackgroundColor="{StaticResource White}"
+                        BackgroundColor="{StaticResource McSurface}"
                         Stroke="{StaticResource McTaButtonBorder}"
                         HeightRequest="56"
                         HorizontalOptions="Fill"

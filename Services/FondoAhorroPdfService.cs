@@ -9,9 +9,9 @@ namespace MiCachito.Mobile.Services;
 /// pdf) con SkiaSharp, siguiendo el patrón de EstadoDeCuentaPdfService:
 /// página carta 612×792, logo, título + subtítulo con el periodo real,
 /// titular real (desde la Fase 2, del backend), tabla de movimientos
-/// con encabezado rojo #F44336 (Fecha | Folio | Origen | Descripción |
+/// con encabezado azul #3A21DC (Fecha | Folio | Origen | Descripción |
 /// Monto) con las filas del periodo, barra roja de Total y pie
-/// institucional #E53935.
+/// institucional #060651.
 /// </summary>
 public class FondoAhorroPdfService
 {
@@ -24,11 +24,11 @@ public class FondoAhorroPdfService
     /// <summary>Alto de línea de texto normal (pt).</summary>
     private const float Linea = 13.5f;
 
-    /// <summary>Rojo de los encabezados de tabla (#F44336, como Estado de Cuenta).</summary>
-    private static readonly SKColor RojoTabla = new(0xF4, 0x43, 0x36);
+    /// <summary>Azul de los encabezados de tabla (#3A21DC, como Estado de Cuenta).</summary>
+    private static readonly SKColor AzulTabla = new(0x3A, 0x21, 0xDC);
 
-    /// <summary>Rojo del pie de página y de la barra de Total (#E53935).</summary>
-    private static readonly SKColor RojoPie = new(0xE5, 0x39, 0x35);
+    /// <summary>Azul del pie de página y de la barra de Total (#060651).</summary>
+    private static readonly SKColor AzulPie = new(0x06, 0x06, 0x51);
 
     /// <summary>Genera el PDF del Fondo de Ahorro y devuelve su ruta absoluta.</summary>
     public Task<string> GenerarAsync(FondoAhorro fondo)
@@ -79,7 +79,7 @@ public class FondoAhorroPdfService
 
         // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
         // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
-        const float AltoLogo = 38f;
+        const float AltoLogo = 54f;
         using SKBitmap? logo = CargarLogo();
         float xNombre = 34f;
         if (logo is not null)
@@ -90,7 +90,11 @@ public class FondoAhorroPdfService
             xNombre = 34f + wLogo + 8f;
         }
 
-        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        // El logo nuevo ya incluye el nombre: el texto solo se usa si el logo no está disponible.
+        if (logo is null)
+        {
+            DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        }
         y += AltoLogo + 16f;
 
         // ── Título + subtítulo con el periodo real ────────────────────
@@ -105,18 +109,18 @@ public class FondoAhorroPdfService
         DibujarTexto(canvas, fuenteNegrita, $"Titular: {Vacio(fondo.Titular)}", 34f, y);
         y += Linea + 12f;
 
-        // ── Tabla de movimientos (encabezado rojo, 4 columnas) ───────
+        // ── Tabla de movimientos (encabezado azul, 4 columnas) ───────
         y = TablaMovimientos(canvas, fondo, y, fuenteNormal, fuenteBlancaNegrita);
 
         // ── Barra roja de Total ───────────────────────────────────────
         y += 14f;
-        using var barraTotal = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        using var barraTotal = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 20f), barraTotal);
         DibujarTexto(canvas, fuenteBlancaNegrita, "Total:", 40f, y + 14f);
         DibujarDerecha(canvas, fuenteBlancaNegrita, Moneda(fondo.Total), Ancho - 40f, y + 14f);
 
-        // ── Pie con fondo rojo (mismo institucional) ──────────────────
-        using var fondoPie = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        // ── Pie con fondo azul (mismo institucional) ──────────────────
+        using var fondoPie = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(0f, Alto - 74f, Ancho, 74f), fondoPie);
 
         float yPie = Alto - 48f;
@@ -144,7 +148,7 @@ public class FondoAhorroPdfService
         SKPaint fuenteNormal,
         SKPaint fuenteBlancaNegrita)
     {
-        using var barra = new SKPaint { Color = RojoTabla, Style = SKPaintStyle.Fill };
+        using var barra = new SKPaint { Color = AzulTabla, Style = SKPaintStyle.Fill };
         using var borde = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 1f };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barra);
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), borde);

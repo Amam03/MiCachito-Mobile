@@ -6,7 +6,7 @@
     x:Class="MiCachito.Mobile.Views.CuentaPage"
     x:DataType="vm:CuentaViewModel"
     Title="Cuenta"
-    BackgroundColor="{StaticResource McPageBg}">
+    BackgroundColor="{StaticResource McNavy}">
 
     <Grid RowDefinitions="Auto,*" RowSpacing="0">
 
@@ -14,9 +14,17 @@
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
-            HeightRequest="64"
+            StrokeShape="Rectangle"
+            Background="{StaticResource McHeaderBrush}"
+            HeightRequest="74"
             Padding="20,0">
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24"
+                Background="{StaticResource McPurpleBrush}"
+                Padding="22,9"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
             <StackLayout
                 Orientation="Horizontal"
                 Spacing="6"
@@ -24,19 +32,18 @@
                 VerticalOptions="Center">
                 <Label
                     Text="Saldo:"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
+                    FontSize="17"
+                    FontFamily="MontserratBold"
                     TextColor="{StaticResource White}"
                     VerticalOptions="Center" />
                 <Label
                     Text="{Binding Saldo}"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
+                    FontSize="17"
+                    FontFamily="MontserratBold"
                     TextColor="{StaticResource McGesSaldoVerde}"
                     VerticalOptions="Center" />
             </StackLayout>
+            </Border>
         </Border>
 
         <!-- ============ Cuerpo (mockup 1: logo + identidad + usuario + opciones) ============ -->
@@ -49,15 +56,10 @@
                     HorizontalOptions="Center"
                     Margin="0,24,0,0">
                     <Image
-                        Source="logo_micachito.svg"
-                        WidthRequest="64"
-                        HeightRequest="64" />
-                    <Label
-                        Text="Mi Cachito"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        TextColor="{StaticResource McTextDark}"
-                        HorizontalOptions="Center" />
+                        Source="micachito_app_logo.png"
+                        WidthRequest="190"
+                        HeightRequest="104"
+                        Aspect="AspectFit" />
                     <Label
                         Text="{Binding VersionApp}"
                         FontSize="12"
@@ -78,7 +80,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="White"
+                    BackgroundColor="{StaticResource McSurface}"
                     Margin="16,16,16,0"
                     Padding="16,4">
 
@@ -251,7 +253,7 @@
             </Border.GestureRecognizers>
             <Border
                 StrokeShape="RoundRectangle 12"
-                BackgroundColor="White"
+                BackgroundColor="{StaticResource McSurface}"
                 StrokeThickness="0"
                 WidthRequest="300"
                 VerticalOptions="Center"
@@ -321,7 +323,7 @@
             </Border.GestureRecognizers>
             <Border
                 StrokeShape="RoundRectangle 12"
-                BackgroundColor="White"
+                BackgroundColor="{StaticResource McSurface}"
                 StrokeThickness="0"
                 WidthRequest="280"
                 VerticalOptions="Center"

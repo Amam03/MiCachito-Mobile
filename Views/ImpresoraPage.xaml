@@ -8,7 +8,7 @@
     x:DataType="vm:ImpresoraViewModel"
     Title="Impresora"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="{StaticResource McPageBg}">
+    BackgroundColor="{StaticResource McNavy}">
 
     <Grid RowDefinitions="Auto,*" RowSpacing="0">
 
@@ -16,7 +16,7 @@
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="12,16"
             StrokeShape="RoundRectangle 0,0,12,12">
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
@@ -61,7 +61,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Padding="16,14">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                         <Label
@@ -74,7 +74,7 @@
                             Text="Probar"
                             FontSize="13"
                             FontAttributes="Bold"
-                            BackgroundColor="{StaticResource McLotenalHeader}"
+                            Background="{StaticResource McPurpleBrush}"
                             TextColor="{StaticResource White}"
                             CornerRadius="8"
                             HeightRequest="36"
@@ -110,7 +110,7 @@
                             <Grid
                                 ColumnDefinitions="*,Auto"
                                 Padding="16,14"
-                                BackgroundColor="{StaticResource White}">
+                                BackgroundColor="{StaticResource McSurface}">
                                 <Label
                                     Grid.Column="0"
                                     Text="{Binding DisplayName}"

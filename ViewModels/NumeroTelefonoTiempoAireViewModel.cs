@@ -68,6 +68,10 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
     [ObservableProperty]
     private Color _textColorHeader = Colors.White;
 
+    /// <summary>Degradado del encabezado (rediseño visual): tono del proveedor, de claro a oscuro.</summary>
+    [ObservableProperty]
+    private Brush _brushHeader = MiCachito.Mobile.Helpers.GradienteHelper.Crear(Color.FromArgb("#3A21DC"));
+
     /// <summary>Recurso del logo del operador (apariencia local por id_app).</summary>
     [ObservableProperty]
     private string _logoIcon = string.Empty;
@@ -156,7 +160,7 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
     private bool _puedeAceptar;
 
     [ObservableProperty]
-    private Color _colorTituloPanel = Colors.Black;
+    private Color _colorTituloPanel = Colors.White;
 
     /// <summary>true mientras hay una solicitud o un seguimiento en curso (bloquea doble toque y regreso).</summary>
     [ObservableProperty]
@@ -227,8 +231,9 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
             _proveedor = TiempoAireData.DesdeBackend(api);
             NombreProveedor = _proveedor.DisplayText;
             ColorHeader = _proveedor.ColorTarjeta;
+            BrushHeader = MiCachito.Mobile.Helpers.GradienteHelper.Crear(_proveedor.ColorTarjeta);
             LogoIcon = _proveedor.LogoIcon;
-            TextColorHeader = _proveedor.TextColor;
+            TextColorHeader = Colors.White; // sobre el degradado oscuro siempre texto blanco
             Title = NombreProveedor;
             FinalizarCommand.NotifyCanExecuteChanged();
         }
@@ -588,6 +593,6 @@ public partial class NumeroTelefonoTiempoAireViewModel : BaseViewModel
             return color;
         }
 
-        return Colors.Black;
+        return Colors.White;
     }
 }

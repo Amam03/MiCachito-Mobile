@@ -70,6 +70,33 @@ public class EstadoCuenta
 
     /// <summary>Notas de crédito: importe total original y saldo disponible (sección independiente, como en Escritorio).</summary>
     public ObservableCollection<NotaCreditoEstadoCuenta> Notas { get; } = new();
+
+    /// <summary>Tiempo Aire (crédito TAE): sección independiente; null si el backend no la envía o no aplica.</summary>
+    public TiempoAireEstadoCuenta? TiempoAire { get; set; }
+}
+
+/// <summary>Resumen del crédito de Tiempo Aire del Estado de Cuenta (mismas cifras que Escritorio).</summary>
+public class TiempoAireEstadoCuenta
+{
+    public decimal Autorizado { get; set; }
+    public decimal Consumido { get; set; }
+    public decimal Reservado { get; set; }
+    public decimal Disponible { get; set; }
+    public decimal Abonado { get; set; }
+    public decimal Adeudo { get; set; }
+
+    /// <summary>Pagarés TAE vigentes (los cancelados/liquidados no suman al autorizado).</summary>
+    public List<PagareTaeEstadoCuenta> Pagares { get; } = new();
+
+    /// <summary>Misma regla que Escritorio: se muestra solo si hay crédito autorizado, adeudo o pagarés vigentes.</summary>
+    public bool DebeMostrarse => Autorizado != 0m || Adeudo != 0m || Pagares.Count > 0;
+}
+
+public class PagareTaeEstadoCuenta
+{
+    public string Folio { get; set; } = string.Empty;
+    public decimal Importe { get; set; }
+    public string Vencimiento { get; set; } = "—";
 }
 
 /// <summary>Nota de crédito del Estado de Cuenta (importe TOTAL original y disponible).</summary>

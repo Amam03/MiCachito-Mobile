@@ -12,7 +12,7 @@
 
         <ActivityIndicator
             IsRunning="True"
-            Color="{StaticResource Primary}"/>
+            Color="{StaticResource McOrange1}"/>
 
         <Label
             Text="Cargando..."

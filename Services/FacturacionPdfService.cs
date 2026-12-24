@@ -9,7 +9,7 @@ namespace MiCachito.Mobile.Services;
 /// con SkiaSharp, patrón de FondoAhorroPdfService: página carta
 /// 612×792, logo, título + subtítulo con el periodo real, Vendedor,
 /// una sección por categoría (barra roja con el nombre + encabezado
-/// rojo Fecha|Sorteo|Entrega|Devolución|Venta|Ganancia + filas +
+/// azul Fecha|Sorteo|Entrega|Devolución|Venta|Ganancia + filas +
 /// subtotal dinámico), barra roja de Total general y pie institucional
 /// con Fecha de Impresión (momento real de la generación).
 /// </summary>
@@ -24,11 +24,11 @@ public class FacturacionPdfService
     /// <summary>Alto de línea de texto normal (pt).</summary>
     private const float Linea = 13.5f;
 
-    /// <summary>Rojo de las barras de encabezado (#F44336, como los demás PDF).</summary>
-    private static readonly SKColor RojoTabla = new(0xF4, 0x43, 0x36);
+    /// <summary>Azul de las barras de encabezado (#3A21DC, como los demás PDF).</summary>
+    private static readonly SKColor AzulTabla = new(0x3A, 0x21, 0xDC);
 
-    /// <summary>Rojo del pie y de las barras de subtotal/total (#E53935).</summary>
-    private static readonly SKColor RojoPie = new(0xE5, 0x39, 0x35);
+    /// <summary>Azul del pie y de las barras de subtotal/total (#060651).</summary>
+    private static readonly SKColor AzulPie = new(0x06, 0x06, 0x51);
 
     /// <summary>Genera el PDF de Facturación y devuelve su ruta absoluta.</summary>
     public Task<string> GenerarAsync(Facturacion reporte)
@@ -82,7 +82,7 @@ public class FacturacionPdfService
 
         // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
         // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
-        const float AltoLogo = 38f;
+        const float AltoLogo = 54f;
         using SKBitmap? logo = CargarLogo();
         float xNombre = 34f;
         if (logo is not null)
@@ -93,7 +93,11 @@ public class FacturacionPdfService
             xNombre = 34f + wLogo + 8f;
         }
 
-        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        // El logo nuevo ya incluye el nombre: el texto solo se usa si el logo no está disponible.
+        if (logo is null)
+        {
+            DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        }
         y += AltoLogo + 16f;
 
         // ── Título + subtítulo con el periodo real ────────────────────
@@ -123,7 +127,7 @@ public class FacturacionPdfService
             }
 
             // Barra de título de la categoría
-            using var barraCategoria = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+            using var barraCategoria = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
             canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barraCategoria);
             DibujarTexto(canvas, fuenteBlancaNegrita, categoria.Nombre, 40f, y + 11.5f);
             // Comisión de la categoría: la que entrega el backend (configuración de Contabilidad CEDIS o importes guardados).
@@ -144,7 +148,7 @@ public class FacturacionPdfService
             {
                 NuevaPagina(documento, ref canvas, ref y);
             }
-            using var barraSubtotal = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+            using var barraSubtotal = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
             canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barraSubtotal);
             DibujarDerecha(canvas, fuenteBlancaNegrita, $"Subtotal {categoria.Nombre}: {Moneda(categoria.Monto)}", Ancho - 40f, y + 11.5f);
             y += 16f + 12f;
@@ -155,13 +159,13 @@ public class FacturacionPdfService
         {
             NuevaPagina(documento, ref canvas, ref y);
         }
-        using var barraTotal = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        using var barraTotal = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 20f), barraTotal);
         DibujarTexto(canvas, fuenteBlancaNegrita, "Total:", 40f, y + 14f);
         DibujarDerecha(canvas, fuenteBlancaNegrita, Moneda(reporte.TotalFacturado), Ancho - 40f, y + 14f);
 
-        // ── Pie con fondo rojo + Fecha de Impresión (página final) ────
-        using var fondoPie = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        // ── Pie con fondo azul + Fecha de Impresión (página final) ────
+        using var fondoPie = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(0f, Alto - 74f, Ancho, 74f), fondoPie);
 
         float yPie = Alto - 48f;
@@ -180,7 +184,7 @@ public class FacturacionPdfService
     }
 
     /// <summary>
-    /// Dibuja el encabezado rojo de columnas y las filas de la categoría
+    /// Dibuja el encabezado azul de columnas y las filas de la categoría
     /// (FASE 3: paginación por fila con los datos reales).
     /// </summary>
     private static float TablaCategoria(
@@ -192,7 +196,7 @@ public class FacturacionPdfService
         SKPaint fuenteNormal,
         SKPaint fuenteBlancaNegrita)
     {
-        using var barra = new SKPaint { Color = RojoTabla, Style = SKPaintStyle.Fill };
+        using var barra = new SKPaint { Color = AzulTabla, Style = SKPaintStyle.Fill };
         using var borde = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 1f };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barra);
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), borde);

@@ -5,7 +5,7 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.SorteosActivosPage"
     Title="Numero de Sorteo"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -16,7 +16,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -63,7 +63,7 @@
             Grid.Row="1"
             ItemsSource="{Binding SorteosActivos}"
             SelectionMode="None"
-            BackgroundColor="{StaticResource White}"
+            BackgroundColor="{StaticResource McSurface}"
             Margin="20,16,20,0">
 
             <CollectionView.ItemTemplate>
@@ -72,7 +72,7 @@
                     <Border
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 12"
-                        BackgroundColor="{Binding ColorHex}"
+                        Background="{Binding ColorHex, Converter={StaticResource HexGradiente}}"
                         HeightRequest="80"
                         Padding="20,0"
                         Margin="0,0,0,10">
@@ -179,7 +179,7 @@
             <Button
                 Text="Reintentar"
                 Command="{Binding ReintentarCommand}"
-                BackgroundColor="{StaticResource McPrimaryMorado}"
+                Background="{StaticResource McPurpleBrush}"
                 TextColor="White"
                 FontSize="14"
                 CornerRadius="8"

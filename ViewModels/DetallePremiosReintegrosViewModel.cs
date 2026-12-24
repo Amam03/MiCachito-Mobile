@@ -90,13 +90,13 @@ public partial class DetallePremiosReintegrosViewModel : BaseViewModel
     public bool PestanaReintegrosVisible => !PestanaPremios;
 
     // Colores de pestanas (patron ColorHex del proyecto: hex CON #)
-    public string ColorFondoPestanaPremios => PestanaPremios ? "#4125F4" : "#E8E8F5";
+    public string ColorFondoPestanaPremios => PestanaPremios ? "#4125F4" : "#17178F";
 
-    public string ColorTextoPestanaPremios => PestanaPremios ? "#FFFFFF" : "#4125F4";
+    public string ColorTextoPestanaPremios => PestanaPremios ? "#FFFFFF" : "#B49BFF";
 
-    public string ColorFondoPestanaReintegros => PestanaPremios ? "#E8E8F5" : "#4125F4";
+    public string ColorFondoPestanaReintegros => PestanaPremios ? "#17178F" : "#4125F4";
 
-    public string ColorTextoPestanaReintegros => PestanaPremios ? "#4125F4" : "#FFFFFF";
+    public string ColorTextoPestanaReintegros => PestanaPremios ? "#B49BFF" : "#FFFFFF";
 
     /// <summary>Carga el detalle real (D2) al aparecer la página.</summary>
     public async Task AlAparecerAsync()

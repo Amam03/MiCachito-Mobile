@@ -31,7 +31,7 @@ public class MovimientoPago
     /// <summary>Color del monto (mockup 8.1): rojo para documentos (negativos), oscuro para formas de pago.</summary>
     public Microsoft.Maui.Graphics.Color MontoColor => Monto < 0
         ? new Microsoft.Maui.Graphics.Color(0xC6, 0x28, 0x28)
-        : new Microsoft.Maui.Graphics.Color(0x21, 0x21, 0x21);
+        : Microsoft.Maui.Graphics.Colors.White;
 
     /// <summary>Monto formateado con 2 decimales: "$ 1,420.00" / "$ -3,656.50".</summary>
     public string MontoTexto => $"$ {Monto.ToString("#,##0.00", CultureInfo.CurrentCulture)}";

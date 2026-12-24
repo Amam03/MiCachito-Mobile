@@ -4,53 +4,59 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MiCachito.Mobile.Views.HomePage"
     Title="Vender"
-    BackgroundColor="{StaticResource White}">
+    BackgroundColor="{StaticResource McNavy}">
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- ============ Encabezado: Saldo (patron Gestion, mockup 2) ============ -->
+        <!-- ============ Encabezado: Saldo (rediseño Mega Lana) ============ -->
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
-            HeightRequest="64"
+            StrokeShape="Rectangle"
+            Background="{StaticResource McHeaderBrush}"
+            HeightRequest="74"
             Padding="20,0">
-            <StackLayout
-                Orientation="Horizontal"
-                Spacing="6"
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24"
+                Background="{StaticResource McPurpleBrush}"
+                Padding="22,9"
                 HorizontalOptions="Center"
                 VerticalOptions="Center">
-                <Label
-                    Text="Saldo:"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
-                    TextColor="{StaticResource White}"
-                    VerticalOptions="Center" />
-                <Label
-                    Text="{Binding Saldo}"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
-                    TextColor="{StaticResource McGesSaldoVerde}"
-                    VerticalOptions="Center" />
-            </StackLayout>
+                <StackLayout
+                    Orientation="Horizontal"
+                    Spacing="6">
+                    <Label
+                        Text="Saldo:"
+                        FontSize="17"
+                        FontFamily="MontserratBold"
+                        TextColor="{StaticResource White}"
+                        VerticalOptions="Center" />
+                    <Label
+                        Text="{Binding Saldo}"
+                        FontSize="17"
+                        FontFamily="MontserratBold"
+                        TextColor="{StaticResource McGesSaldoVerde}"
+                        VerticalOptions="Center" />
+                </StackLayout>
+            </Border>
         </Border>
 
         <!-- === Botones Vender === -->
         <VerticalStackLayout
             Grid.Row="1"
-            Spacing="14"
+            Spacing="16"
             VerticalOptions="Start"
-            Padding="20,14,20,0">
+            Padding="20,22,20,0">
 
             <!-- LOTENAL (visible según Permisos de Venta del expendio) -->
             <Border
                 IsVisible="{Binding MuestraLotenal}"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 12"
-                BackgroundColor="{StaticResource McLotenal}"
-                HeightRequest="64"
+                StrokeShape="RoundRectangle 22"
+                Stroke="#2EFFFFFF"
+                StrokeThickness="1"
+                Background="{StaticResource McLnBrush}"
+                HeightRequest="124"
                 Padding="20,0">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer
@@ -58,9 +64,8 @@
                 </Border.GestureRecognizers>
                 <Label
                     Text="LN"
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
+                    FontSize="28"
+                    FontFamily="MontserratExtraBold"
                     TextColor="{StaticResource White}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center" />
@@ -69,27 +74,27 @@
             <!-- Sorteos Tec (visible según Permisos de Venta del expendio) -->
             <Border
                 IsVisible="{Binding MuestraSorteosTec}"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 12"
-                BackgroundColor="{StaticResource McSorteosTec}"
-                HeightRequest="64"
+                StrokeShape="RoundRectangle 22"
+                Stroke="#2EFFFFFF"
+                StrokeThickness="1"
+                Background="{StaticResource McTecBrush}"
+                HeightRequest="124"
                 Padding="20,0">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer
                         Command="{Binding SorteosTecCommand}" />
                 </Border.GestureRecognizers>
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="0">
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="0" VerticalOptions="Center">
                     <Label Grid.Row="0"
                            Text="Sorteos"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           FontFamily="OpenSansSemibold"
+                           FontSize="28"
+                           FontFamily="MontserratExtraBold"
                            TextColor="{StaticResource White}"
                            HorizontalOptions="Center" />
                     <Label Grid.Row="1"
                            Text="Tec"
-                           FontSize="13"
-                           FontAttributes="Bold"
+                           FontSize="15"
+                           FontFamily="OpenSansSemibold"
                            TextColor="{StaticResource White}"
                            HorizontalOptions="Center" />
                 </Grid>
@@ -98,10 +103,11 @@
             <!-- Tiempo Aire (visible según Permisos de Venta del expendio) -->
             <Border
                 IsVisible="{Binding MuestraTiempoAire}"
-                StrokeThickness="0"
-                StrokeShape="RoundRectangle 12"
-                BackgroundColor="{StaticResource McTiempoAire}"
-                HeightRequest="64"
+                StrokeShape="RoundRectangle 22"
+                Stroke="#2EFFFFFF"
+                StrokeThickness="1"
+                Background="{StaticResource McTaBrush}"
+                HeightRequest="124"
                 Padding="20,0">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer
@@ -109,9 +115,8 @@
                 </Border.GestureRecognizers>
                 <Label
                     Text="Tiempo Aire"
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    FontFamily="OpenSansSemibold"
+                    FontSize="28"
+                    FontFamily="MontserratExtraBold"
                     TextColor="{StaticResource White}"
                     HorizontalOptions="Center"
                     VerticalOptions="Center" />
@@ -125,7 +130,7 @@
             Text="Cerrar sesion"
             Command="{Binding CerrarSesionCommand}"
             BackgroundColor="Transparent"
-            TextColor="{StaticResource McPlaceholder}"
+            TextColor="{StaticResource White}"
             FontSize="14"
             BorderWidth="0"
             HorizontalOptions="Center"

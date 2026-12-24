@@ -16,7 +16,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -61,7 +61,7 @@
             Grid.Row="1"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,0,16,14">
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
 
@@ -117,7 +117,7 @@
             Grid.Row="2"
             IsVisible="{Binding EstaVacio}"
             StrokeThickness="0"
-            BackgroundColor="White"
+            BackgroundColor="{StaticResource McSurface}"
             StrokeShape="RoundRectangle 10"
             Padding="12,16"
             Margin="16,14,16,0"
@@ -142,7 +142,7 @@
                     <Border
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 12"
-                        BackgroundColor="{StaticResource White}"
+                        BackgroundColor="{StaticResource McSurface}"
                         Padding="16,14,16,14"
                         Margin="0,0,0,10">
                         <Border.GestureRecognizers>
@@ -170,7 +170,7 @@
                                 <Label Text="{Binding Total, StringFormat='${0:0.00}'}"
                                        FontSize="15" FontAttributes="Bold"
                                        FontFamily="OpenSansSemibold"
-                                       TextColor="{StaticResource McLotenalHeader}"
+                                       TextColor="{StaticResource McAccentText}"
                                        HorizontalTextAlignment="End" />
                             </StackLayout>
 
@@ -186,13 +186,13 @@
         <Border
             Grid.Row="2"
             StrokeThickness="0"
-            StrokeShape="RoundRectangle 28"
-            BackgroundColor="#304FFF"
-            WidthRequest="56"
-            HeightRequest="56"
+            StrokeShape="RoundRectangle 32"
+            Background="{StaticResource McPurpleBrush}"
+            WidthRequest="64"
+            HeightRequest="64"
             HorizontalOptions="End"
             VerticalOptions="End"
-            Margin="0,0,20,24">
+            Margin="0,0,24,24">
             <Border.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding AgregarCommand}" />
             </Border.GestureRecognizers>

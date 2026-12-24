@@ -41,7 +41,7 @@ public class PieChartDrawable : IDrawable
         // Sin rebanadas positivas (p. ej. periodo neto ≤ 0): círculo neutro. La leyenda y los importes siguen con valores reales.
         if (!Segmentos.Any(s => s.Porcentaje > 0))
         {
-            canvas.FillColor = Color.FromArgb("#E0E0E0");
+            canvas.FillColor = Color.FromArgb("#3333AA");
             canvas.FillCircle(cx, cy, radio);
             return;
         }
@@ -56,10 +56,20 @@ public class PieChartDrawable : IDrawable
             }
 
             PathF rebanada = ConstruirRebanada(cx, cy, radio, inicio, inicio + barrido);
-            canvas.FillColor = Color.FromArgb(colorHex);
+            // Rediseño: mismo color de la categoría, con degradado radial (más oscuro al centro, color pleno al borde).
+            Color baseColor = Color.FromArgb(colorHex);
+            baseColor.ToHsl(out float h, out float sat, out float lum);
+            Color centro = Color.FromHsla(h, sat, Math.Max(0.12f, Math.Min(lum, 0.55f) * 0.72f), 1f);
+            Color borde = Color.FromHsla(h, sat, Math.Min(lum, 0.58f), 1f);
+            var degradado = new RadialGradientPaint(new[] { new PaintGradientStop(0f, centro), new PaintGradientStop(1f, borde) })
+            {
+                Center = new Point(0.5, 0.5),
+                Radius = 0.5,
+            };
+            canvas.SetFillPaint(degradado, new RectF(cx - radio, cy - radio, radio * 2f, radio * 2f));
             canvas.FillPath(rebanada);
-            // Borde blanco entre rebanadas (separador del mockup).
-            canvas.StrokeColor = Colors.White;
+            // Separador entre rebanadas: azul noche del tema (antes blanco).
+            canvas.StrokeColor = Color.FromArgb("#060651");
             canvas.StrokeSize = 2f;
             canvas.DrawPath(rebanada);
             inicio += barrido;

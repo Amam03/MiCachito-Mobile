@@ -55,7 +55,7 @@
 
 	<ItemGroup>
 	<!-- App Icon -->
-	<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#00C851" />
+	<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.png" Color="#000037" />
 
 	      <!-- FIX build (preexistente, hallado en M-06 2026-10-21): el commit 778cae7
 	           (M-07) agregó tests/MiCachito.Mobile.Tests/ al repo y el csproj de la
@@ -66,11 +66,12 @@
 	      <Compile Remove="tests\**\*.cs" />
 
 	      <!-- Splash Screen -->
-        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#00C851" BaseSize="128,128" />
+        <MauiSplashScreen Include="Resources\Splash\splash_micachito.png" Color="#060651" BaseSize="300,165" />
 
         <!-- Images -->
         <MauiImage Include="Resources\Images\*" />
         <MauiImage Update="Resources\Images\logo_micachito.svg" BaseSize="120,120" />
+        <MauiImage Update="Resources\Images\micachito_app_logo.png" Resize="True" BaseSize="360,198" />
 
         <!-- Tab icons -->
         <MauiImage Update="Resources\Images\tab_vender.svg" BaseSize="24,24" />
@@ -257,6 +258,18 @@
 			<AndroidEnvironment Include="$(IntermediateOutputPath)api_base_url.env" />
 		</ItemGroup>
 		<Message Importance="high" Text="MiCachito: API_BASE_URL=$(ApiBaseUrl) (definida por la propiedad ApiBaseUrl)" />
+	</Target>
+
+	<!-- Ticket 7-17: el ícono conserva sus colores aunque el teléfono tenga "iconos temáticos" (paleta del sistema).
+	     MAUI agrega una capa <monochrome> al ícono adaptable; sin ella Android no lo repinta. -->
+	<Target Name="McQuitarIconoMonocromo" AfterTargets="ResizetizeImages" Condition="'$(TargetFramework)' == 'net10.0-android'">
+		<ItemGroup>
+			<_McIconXml Include="$(IntermediateOutputPath)resizetizer\r\mipmap-anydpi-v26\appicon*.xml" />
+		</ItemGroup>
+		<WriteLinesToFile
+			File="%(_McIconXml.FullPath)"
+			Lines="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;&lt;background android:drawable=&quot;@mipmap/appicon_background&quot; /&gt;&lt;foreground android:drawable=&quot;@mipmap/appicon_foreground&quot; /&gt;&lt;/adaptive-icon&gt;"
+			Overwrite="true" />
 	</Target>
 
 </Project>

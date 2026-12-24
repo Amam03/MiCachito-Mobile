@@ -42,6 +42,10 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
     [ObservableProperty]
     private Color _textColorHeader = Colors.White;
 
+    /// <summary>Degradado del encabezado (rediseño visual): tono del proveedor, de claro a oscuro.</summary>
+    [ObservableProperty]
+    private Brush _brushHeader = MiCachito.Mobile.Helpers.GradienteHelper.Crear(Color.FromArgb("#3A21DC"));
+
     /// <summary>Recurso del logo del operador (apariencia local por id_app).</summary>
     [ObservableProperty]
     private string _logoIcon = string.Empty;
@@ -89,8 +93,9 @@ public partial class MontosTiempoAireViewModel : BaseViewModel
             _proveedor = TiempoAireData.DesdeBackend(api);
             NombreProveedor = _proveedor.DisplayText;
             ColorHeader = _proveedor.ColorTarjeta;
+            BrushHeader = MiCachito.Mobile.Helpers.GradienteHelper.Crear(_proveedor.ColorTarjeta);
             LogoIcon = _proveedor.LogoIcon;
-            TextColorHeader = _proveedor.TextColor;
+            TextColorHeader = Colors.White; // sobre el degradado oscuro siempre texto blanco
             Title = NombreProveedor;
 
             Montos = new ObservableCollection<MontoTiempoAire>(

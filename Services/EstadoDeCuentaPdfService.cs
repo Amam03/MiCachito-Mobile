@@ -9,9 +9,9 @@ namespace MiCachito.Mobile.Services;
 /// pdf) con SkiaSharp 1.57, reutilizando estructura/helpers de
 /// ReciboPagoPdfService: página carta 612×792, logo Mi Cachito, título,
 /// datos del vendedor a la izquierda y tabla resumen a la derecha,
-/// tabla principal de sorteos con encabezado rojo #F44336 (7 columnas)
+/// tabla principal de sorteos con encabezado azul #3A21DC (7 columnas)
 /// y PAGINACIÓN real (los sorteos que no caben pasan a página nueva),
-/// totales y pie con fondo rojo #E53935 institucional.
+/// totales y pie con fondo azul #060651 institucional.
 /// FASE 4 (2026-09-22): datos REALES del endpoint (Vendedor/Plaza del
 /// billetero de la sesión, conceptos y filas solo-consignación).
 /// </summary>
@@ -26,11 +26,11 @@ public class EstadoDeCuentaPdfService
     /// <summary>Alto de línea de texto normal (pt).</summary>
     private const float Linea = 13.5f;
 
-    /// <summary>Rojo de los encabezados de tabla (#F44336, medido en el PDF ref).</summary>
-    private static readonly SKColor RojoTabla = new(0xF4, 0x43, 0x36);
+    /// <summary>Azul de los encabezados de tabla (#3A21DC, medido en el PDF ref).</summary>
+    private static readonly SKColor AzulTabla = new(0x3A, 0x21, 0xDC);
 
-    /// <summary>Rojo del pie de página (#E53935).</summary>
-    private static readonly SKColor RojoPie = new(0xE5, 0x39, 0x35);
+    /// <summary>Azul del pie de página (#060651).</summary>
+    private static readonly SKColor AzulPie = new(0x06, 0x06, 0x51);
 
     /// <summary>Genera el PDF del Estado de Cuenta y devuelve su ruta absoluta.</summary>
     public Task<string> GenerarAsync(EstadoCuenta estado)
@@ -56,6 +56,7 @@ public class EstadoDeCuentaPdfService
         y = DibujarEncabezado(canvas, estado, y, fuenteTitulo, fuenteNegrita, fuenteNormal);
         y = TablaSorteos(documento, ref canvas, estado, y, fuenteNormal, fuenteNegrita, fuenteBlancaNegrita);
         y = DibujarTotales(documento, ref canvas, estado, y, fuenteNegrita);
+        y = DibujarTiempoAire(documento, ref canvas, estado, y, fuenteNormal, fuenteNegrita, fuenteBlancaNegrita);
         DibujarPie(canvas, fuenteBlancaNegrita, fuenteBlanca);
 
         documento.EndPage();
@@ -71,7 +72,7 @@ public class EstadoDeCuentaPdfService
     {
         // ── Encabezado: logo Mi Cachito (pequeño, a la izquierda) + nombre ─────────
         // El logo se dibuja ESCALADO a su rectángulo destino (antes se pintaba a tamaño real, 378×309 pt, y tapaba la página).
-        const float AltoLogo = 38f;
+        const float AltoLogo = 54f;
         using SKBitmap? logo = CargarLogo();
         float xNombre = 34f;
         if (logo is not null)
@@ -82,7 +83,11 @@ public class EstadoDeCuentaPdfService
             xNombre = 34f + wLogo + 8f;
         }
 
-        DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        // El logo nuevo ya incluye el nombre: el texto solo se usa si el logo no está disponible.
+        if (logo is null)
+        {
+            DibujarTexto(canvas, fuenteTitulo, "Mi Cachito", xNombre, y + AltoLogo / 2f + 5f);
+        }
         y += AltoLogo + 16f;
 
         // ── Título ────────────────────────────────────────────────────
@@ -207,7 +212,7 @@ public class EstadoDeCuentaPdfService
     /// <summary>Barra de encabezado roja con los 7 títulos (repetida por página).</summary>
     private static void DibujarEncabezadoTabla(SKCanvas canvas, float[] xs, float y, SKPaint fuenteBlancaNegrita)
     {
-        using var barra = new SKPaint { Color = RojoTabla, Style = SKPaintStyle.Fill };
+        using var barra = new SKPaint { Color = AzulTabla, Style = SKPaintStyle.Fill };
         using var borde = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 1f };
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barra);
         canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), borde);
@@ -246,10 +251,61 @@ public class EstadoDeCuentaPdfService
         return y + Linea;
     }
 
-    /// <summary>Pie con fondo rojo institucional (solo en la página final).</summary>
+    /// <summary>Sección independiente de Tiempo Aire (crédito TAE); no forma parte del Total anterior.</summary>
+    private static float DibujarTiempoAire(
+        SKDocument documento, ref SKCanvas canvas, EstadoCuenta estado, float y, SKPaint fuenteNormal, SKPaint fuenteNegrita, SKPaint fuenteBlancaNegrita)
+    {
+        TiempoAireEstadoCuenta? t = estado.TiempoAire;
+        if (t is null)
+        {
+            return y;
+        }
+
+        y += Linea;
+        if (y + Linea * (9f + t.Pagares.Count) > Alto - 74f)
+        {
+            NuevaPagina(documento, ref canvas, ref y);
+        }
+
+        // Tabla TAE: barra azul "Tiempo Aire (TAE) | Monto" + filas con separador.
+        using (var barra = new SKPaint { Color = AzulTabla, Style = SKPaintStyle.Fill })
+        using (var borde = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 1f })
+        {
+            canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), barra);
+            canvas.DrawRect(SKRect.Create(34f, y, Ancho - 68f, 16f), borde);
+        }
+        DibujarTexto(canvas, fuenteBlancaNegrita, "Tiempo Aire (TAE)", 36f, y + 11.5f);
+        DibujarDerecha(canvas, fuenteBlancaNegrita, "Monto", Ancho - 36f, y + 11.5f);
+        y += 16f + 8f;
+
+        var filas = new List<(string Titulo, decimal Valor, bool Negrita)>();
+        foreach (PagareTaeEstadoCuenta p in t.Pagares)
+        {
+            filas.Add(($"Pagaré {p.Folio} (vence {p.Vencimiento})", p.Importe, false));
+        }
+        filas.Add(("Autorizado", t.Autorizado, false));
+        filas.Add(("Consumo", t.Consumido, false));
+        filas.Add(("Abonos", t.Abonado, false));
+        filas.Add(("Reservado", t.Reservado, false));
+        filas.Add(("Disponible", t.Disponible, false));
+        filas.Add(("Adeudo TAE", t.Adeudo, true));
+
+        using var separador = new SKPaint { Color = new SKColor(0xDD, 0xDD, 0xDD), Style = SKPaintStyle.Stroke, StrokeWidth = 0.5f };
+        foreach ((string titulo, decimal valor, bool negrita) in filas)
+        {
+            SKPaint fuente = negrita ? fuenteNegrita : fuenteNormal;
+            DibujarTexto(canvas, fuente, titulo, 36f, y);
+            DibujarDerecha(canvas, fuente, Moneda(valor), Ancho - 36f, y);
+            canvas.DrawLine(34f, y + 5.5f, Ancho - 34f, y + 5.5f, separador);
+            y += Linea + 5f;
+        }
+        return y;
+    }
+
+    /// <summary>Pie con fondo azul institucional (solo en la página final).</summary>
     private static void DibujarPie(SKCanvas canvas, SKPaint fuenteBlancaNegrita, SKPaint fuenteBlanca)
     {
-        using var fondoPie = new SKPaint { Color = RojoPie, Style = SKPaintStyle.Fill };
+        using var fondoPie = new SKPaint { Color = AzulPie, Style = SKPaintStyle.Fill };
         canvas.DrawRect(SKRect.Create(0f, Alto - 74f, Ancho, 74f), fondoPie);
 
         float yPie = Alto - 48f;

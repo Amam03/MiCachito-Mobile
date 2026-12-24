@@ -23,7 +23,7 @@
         <Border
             Grid.Row="0"
             StrokeThickness="0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,16,12,16"
             StrokeShape="RoundRectangle 0,0,12,12">
             <Grid ColumnDefinitions="44,*,Auto">
@@ -104,7 +104,7 @@
                 <Border
                     IsVisible="{Binding EstaVacio}"
                     StrokeThickness="0"
-                    BackgroundColor="White"
+                    BackgroundColor="{StaticResource McSurface}"
                     StrokeShape="RoundRectangle 10"
                     Padding="12,16">
                     <Label
@@ -118,12 +118,12 @@
                 <Border
                     IsVisible="{Binding FiltroActivo}"
                     StrokeThickness="0"
-                    BackgroundColor="#EDEAFF"
+                    BackgroundColor="{StaticResource McSurface}"
                     StrokeShape="RoundRectangle 8"
                     Padding="12,8">
                     <Label
                         Text="{Binding FiltroText}"
-                        TextColor="{StaticResource McLotenalHeader}"
+                        TextColor="{StaticResource McAccentText}"
                         FontSize="13"
                         FontAttributes="Bold"
                         HorizontalOptions="Center" />
@@ -137,7 +137,7 @@
                         <DataTemplate x:DataType="entities:MovimientoVenta">
                             <Border
                                 StrokeThickness="0"
-                                BackgroundColor="White"
+                                BackgroundColor="{StaticResource McSurface}"
                                 StrokeShape="RoundRectangle 10"
                                 Padding="12,10">
                                 <Border.GestureRecognizers>
@@ -227,7 +227,7 @@
             <Border
                 Grid.Row="1"
                 StrokeThickness="0"
-                BackgroundColor="White"
+                BackgroundColor="{StaticResource McSurface}"
                 StrokeShape="RoundRectangle 14"
                 WidthRequest="300"
                 VerticalOptions="Center">

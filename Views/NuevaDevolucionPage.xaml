@@ -17,7 +17,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,12,16,14">
 
             <Grid RowDefinitions="Auto,Auto" RowSpacing="2">
@@ -109,7 +109,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 10"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     HeightRequest="48"
                     Padding="0">
                     <Border.GestureRecognizers>
@@ -129,7 +129,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Padding="16,4">
 
                     <VerticalStackLayout Spacing="0">
@@ -155,7 +155,7 @@
                                 Text="&#x2192;"
                                 FontSize="18"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource McLotenalHeader}"
+                                TextColor="{StaticResource McAccentText}"
                                 VerticalOptions="Center" />
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding AbrirDesgloseCommand}" CommandParameter="Cachitos" />
@@ -185,7 +185,7 @@
                                 Text="&#x2192;"
                                 FontSize="18"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource McLotenalHeader}"
+                                TextColor="{StaticResource McAccentText}"
                                 VerticalOptions="Center" />
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding AbrirDesgloseCommand}" CommandParameter="Tiras" />
@@ -215,7 +215,7 @@
                                 Text="&#x2192;"
                                 FontSize="18"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource McLotenalHeader}"
+                                TextColor="{StaticResource McAccentText}"
                                 VerticalOptions="Center" />
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding AbrirDesgloseCommand}" CommandParameter="Series" />
@@ -251,7 +251,7 @@
                 FontSize="16"
                 FontAttributes="Bold"
                 FontFamily="OpenSansSemibold"
-                BackgroundColor="{StaticResource McLotenalHeader}"
+                Background="{StaticResource McPurpleBrush}"
                 TextColor="{StaticResource White}"
                 CornerRadius="10"
                 HeightRequest="48"
@@ -268,7 +268,7 @@
             <Border
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 14"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 WidthRequest="300"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
@@ -290,7 +290,7 @@
                         Text="ACEPTAR"
                         FontSize="14"
                         FontAttributes="Bold"
-                        BackgroundColor="{StaticResource McLotenalHeader}"
+                        Background="{StaticResource McPurpleBrush}"
                         TextColor="{StaticResource White}"
                         CornerRadius="8"
                         HeightRequest="40"
@@ -341,7 +341,7 @@
             <Border
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 14"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 WidthRequest="300"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
@@ -369,7 +369,7 @@
                         Text="Imprimir comprobante"
                         FontSize="14"
                         FontAttributes="Bold"
-                        BackgroundColor="{StaticResource McLotenalHeader}"
+                        Background="{StaticResource McPurpleBrush}"
                         TextColor="{StaticResource White}"
                         CornerRadius="8"
                         HeightRequest="40"

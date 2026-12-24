@@ -18,7 +18,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid RowDefinitions="Auto,Auto" RowSpacing="2">
@@ -82,7 +82,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 8"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     Padding="14,10">
                     <Grid ColumnDefinitions="*,90,80,60">
                         <Label Grid.Column="0" Text="Billete" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource White}" />
@@ -101,7 +101,7 @@
                             <Border
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 8"
-                                BackgroundColor="{StaticResource White}"
+                                BackgroundColor="{StaticResource McSurface}"
                                 Padding="14,10">
                                 <Grid ColumnDefinitions="*,90,80,60">
                                     <Label Grid.Column="0" Text="{Binding Billete}" FontSize="14" TextColor="{StaticResource McTextDark}" />

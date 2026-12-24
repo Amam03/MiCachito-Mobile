@@ -5,7 +5,7 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.CarritoTecPage"
     Title="Carrito de Compras"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -16,7 +16,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -77,7 +77,7 @@
                         IsVisible="{Binding HayRegistros}"
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 6"
-                        BackgroundColor="{StaticResource McLotenalHeader}"
+                        Background="{StaticResource McPurpleBrush}"
                         Padding="6,1"
                         HorizontalOptions="End"
                         VerticalOptions="Start"
@@ -102,7 +102,7 @@
             <CollectionView
                 ItemsSource="{Binding Registros}"
                 SelectionMode="None"
-                BackgroundColor="{StaticResource White}"
+                BackgroundColor="{StaticResource McSurface}"
                 Margin="20,16,20,0">
 
                 <CollectionView.ItemTemplate>
@@ -112,7 +112,7 @@
                             StrokeThickness="1"
                             Stroke="{StaticResource McDivider}"
                             StrokeShape="RoundRectangle 12"
-                            BackgroundColor="{StaticResource White}"
+                            BackgroundColor="{StaticResource McSurface}"
                             Margin="0,0,0,10"
                             Padding="16,12,16,12">
 
@@ -169,7 +169,7 @@
                                     StrokeThickness="1"
                                     Stroke="{StaticResource McRedCancel}"
                                     StrokeShape="RoundRectangle 8"
-                                    BackgroundColor="{StaticResource White}"
+                                    BackgroundColor="{StaticResource McSurface}"
                                     HeightRequest="38"
                                     Margin="0,4,0,0"
                                     HorizontalOptions="Fill">
@@ -211,7 +211,7 @@
         <!-- ==================== BARRA INFERIOR (estilo pulido 11) ==================== -->
         <Grid
             Grid.Row="2"
-            BackgroundColor="{StaticResource White}"
+            BackgroundColor="{StaticResource McSurface}"
             Padding="16,12,16,12"
             ColumnDefinitions="*,Auto"
             ColumnSpacing="16">
@@ -235,7 +235,7 @@
                 Grid.Column="1"
                 StrokeThickness="0"
                 StrokeShape="RoundRectangle 10"
-                BackgroundColor="{StaticResource McGreenAccept}"
+                Background="{StaticResource McOrangeBrush}"
                 HeightRequest="46"
                 WidthRequest="120"
                 VerticalOptions="Center"

@@ -9,19 +9,19 @@
     <Color x:Key="McGreen">#00C851</Color>
     <Color x:Key="McGreenDark">#00A040</Color>
     <Color x:Key="McGreenLight">#5DE089</Color>
-    <Color x:Key="McFieldBg">#FAFAFA</Color>
-    <Color x:Key="McDivider">#E4E4E4</Color>
-    <Color x:Key="McGrayHint">#9E9E9E</Color>
+    <Color x:Key="McFieldBg">#0E0E73</Color>
+    <Color x:Key="McDivider">#3333AA</Color>
+    <Color x:Key="McGrayHint">#8F92DE</Color>
     <Color x:Key="McFabShadow">#80707070</Color>
-    <Color x:Key="McPlaceholder">#818181</Color>
-    <Color x:Key="McTextDark">#1A1A1A</Color>
+    <Color x:Key="McPlaceholder">#8F92DE</Color>
+    <Color x:Key="McTextDark">#FFFFFF</Color>
 
     <!-- Botones Vender (mockup 2_Home_PestanaVender) -->
-    <Color x:Key="McLotenal">#FF0080</Color>
-    <Color x:Key="McSorteosTec">#1A3688</Color>
-    <Color x:Key="McTiempoAire">#2879FE</Color>
-    <Color x:Key="McHeaderBg">#00A040</Color>
-    <Color x:Key="McTabUnselected">#999999</Color>
+    <Color x:Key="McLotenal">#D3189A</Color>
+    <Color x:Key="McSorteosTec">#2F55E8</Color>
+    <Color x:Key="McTiempoAire">#0E8FE8</Color>
+    <Color x:Key="McHeaderBg">#04043A</Color>
+    <Color x:Key="McTabUnselected">#9EA1E6</Color>
 
     <!-- Pantalla Montos Tiempo Aire (imágenes 4.1-4.10) -->
     <Color x:Key="McTaHeaderBg">#3A21DC</Color>
@@ -30,20 +30,20 @@
     <Color x:Key="McLotenalHeader">#4125F4</Color>
 
     <!-- Pantalla 10.x: Cantidad de Cachitos (teclado numérico) -->
-    <Color x:Key="McKeyboardBg">#E3E3D9</Color>
-    <Color x:Key="McKeypadKey">#FCFCFA</Color>
-    <Color x:Key="McKeypadBeige">#C8C7B3</Color>
-    <Color x:Key="McStripBg">#EFF0EA</Color>
-    <Color x:Key="McStripDot">#E4E4DC</Color>
-    <Color x:Key="McDialogFieldLine">#EBE8F7</Color>
-    <Color x:Key="McDialogHint">#BFC5DF</Color>
+    <Color x:Key="McKeyboardBg">#0A0A66</Color>
+    <Color x:Key="McKeypadKey">#17178F</Color>
+    <Color x:Key="McKeypadBeige">#2A2AA6</Color>
+    <Color x:Key="McStripBg">#0E0E73</Color>
+    <Color x:Key="McStripDot">#3333AA</Color>
+    <Color x:Key="McDialogFieldLine">#3333AA</Color>
+    <Color x:Key="McDialogHint">#8F92DE</Color>
     <Color x:Key="McGreenAccept">#4CB050</Color>
     <Color x:Key="McRedCancel">#D9534F</Color>
-    <Color x:Key="McGrayText">#757575</Color>
+    <Color x:Key="McGrayText">#B9BBF0</Color>
     <Color x:Key="McScrimBlack55">#8C000000</Color>
-    <Color x:Key="McHeaderDimmed">#1C116F</Color>
-    <Color x:Key="McTaButtonBorder">#CFD2E4</Color>
-    <Color x:Key="McTaButtonText">#2348F1</Color>
+    <Color x:Key="McHeaderDimmed">#04043A</Color>
+    <Color x:Key="McTaButtonBorder">#3333AA</Color>
+    <Color x:Key="McTaButtonText">#C9BBFF</Color>
     <Color x:Key="McTaButtonSelectedBg">#3A21DC</Color>
     <Color x:Key="McTaButtonSelectedText">#FFFFFF</Color>
 
@@ -64,19 +64,92 @@
 
     <!-- Consulta de Premios (mockups 2 / 2.1, medidos con PIL) -->
     <Color x:Key="McPremioRojo">#EE534F</Color>
-    <Color x:Key="McPremioPanelOscuro">#343432</Color>
-    <Color x:Key="McPremioFondoOscuro">#2B2B29</Color>
+    <Color x:Key="McPremioPanelOscuro">#14148A</Color>
+    <Color x:Key="McPremioFondoOscuro">#0A0A66</Color>
 
     <!-- Colores base (valores existentes en pantallas, centralizados) -->
     <Color x:Key="McPrimaryMorado">#4125F4</Color>
-    <Color x:Key="McPageBg">#FAFAFA</Color>
+    <Color x:Key="McPageBg">#060651</Color>
     <Color x:Key="McSuccess">#01C852</Color>
-    <Color x:Key="McTextBody">#333333</Color>
-    <Color x:Key="McBorder">#DCDCDC</Color>
-    <Color x:Key="McPlaceholderGris">#AAAAAA</Color>
+    <Color x:Key="McTextBody">#DCDDF8</Color>
+    <Color x:Key="McBorder">#3333AA</Color>
+    <Color x:Key="McPlaceholderGris">#8F92DE</Color>
     <Color x:Key="McError">#E53935</Color>
     <Color x:Key="McHeaderSubtitle">#CCFFFFFF</Color>
     <Color x:Key="McShadow">#40000000</Color>
+
+    <!-- Rediseño Ticket 7-17 (referencia Mega Lana): paleta azul noche -->
+    <Color x:Key="McNavy">#060651</Color>
+    <Color x:Key="McNavyDeep">#04043A</Color>
+    <Color x:Key="McSurface">#0E0E73</Color>
+    <Color x:Key="McLine">#3333AA</Color>
+    <Color x:Key="McMuted">#B9BBF0</Color>
+    <Color x:Key="McAccentText">#B49BFF</Color>
+    <Color x:Key="McOrange1">#FF8A1F</Color>
+    <Color x:Key="McOrange2">#E8500C</Color>
+    <Color x:Key="McPurple1">#8A5BFF</Color>
+    <Color x:Key="McPurple2">#5A2FD8</Color>
+    <LinearGradientBrush x:Key="McOrangeBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF8A1F" Offset="0.0" />
+        <GradientStop Color="#E8500C" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McPurpleBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#8A5BFF" Offset="0.0" />
+        <GradientStop Color="#5A2FD8" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McHeaderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0A0A6B" Offset="0.0" />
+        <GradientStop Color="#060651" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McLnBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E0149A" Offset="0.0" />
+        <GradientStop Color="#6E0A5C" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McTecBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3B63FF" Offset="0.0" />
+        <GradientStop Color="#12307F" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McTaBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0E96EA" Offset="0.0" />
+        <GradientStop Color="#1B3BB0" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="McGesAmarilloBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FEC400" Offset="0.0" />
+        <GradientStop Color="#8B6B00" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesVerdeBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#38C13D" Offset="0.0" />
+        <GradientStop Color="#1E6A21" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesMoradoBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#6200E9" Offset="0.0" />
+        <GradientStop Color="#350080" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesNaranjaBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF6D00" Offset="0.0" />
+        <GradientStop Color="#8C3B00" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesVioletaBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#AA00FF" Offset="0.0" />
+        <GradientStop Color="#5D008C" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesRojoBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF5353" Offset="0.0" />
+        <GradientStop Color="#8C2D2D" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesCianBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#02C8E2" Offset="0.0" />
+        <GradientStop Color="#016E7C" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesAzulReyBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2A62FF" Offset="0.0" />
+        <GradientStop Color="#17358C" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="McGesAzulMedioBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#039BE6" Offset="0.0" />
+        <GradientStop Color="#01557E" Offset="1.0" />
+    </LinearGradientBrush>
 
     <Color x:Key="Primary">#00C851</Color>
     <Color x:Key="PrimaryDark">#00A040</Color>

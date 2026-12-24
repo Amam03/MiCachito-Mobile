@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MiCachito.Mobile.Views.LoginPage"
     Title="Mi Cachito"
-    BackgroundColor="White">
+    BackgroundColor="{StaticResource McNavy}">
 
     <Grid
         RowDefinitions="*, Auto"
@@ -13,14 +13,14 @@
         <!-- Contenido principal del login (con scroll: el panel de Servidor + teclado cabe en pantallas chicas) -->
         <ScrollView Grid.Row="0">
         <VerticalStackLayout
-            Padding="30,60,30,0"
+            Padding="30,40,30,0"
             Spacing="0"
             HorizontalOptions="Center"
             VerticalOptions="Start">
 
             <!-- Logo: billete de lotería -->
             <Image
-                Source="logo_micachito.svg"
+                Source="micachito_app_logo.png"
                 Style="{StaticResource LoginLogo}">
                 <!-- Gesto discreto: 7 toques seguidos habilitan el panel Servidor (ver DesbloqueoPorToques) -->
                 <Image.GestureRecognizers>
@@ -28,11 +28,7 @@
                 </Image.GestureRecognizers>
             </Image>
 
-            <!-- Nombre de la app -->
-            <Label
-                Text="Mi Cachito"
-                Style="{StaticResource LoginTitle}"
-                Margin="0,18,0,0" />
+            <!-- El logo nuevo ya incluye el nombre de la app (Ticket 7-17) -->
 
             <!-- Campos de formulario -->
             <VerticalStackLayout
@@ -128,7 +124,7 @@
                         Text="Restablecer"
                         FontSize="12"
                         Padding="4"
-                        BackgroundColor="{StaticResource McGrayText}"
+                        BackgroundColor="{StaticResource McLine}"
                         Command="{Binding RestablecerServidorCommand}" />
                 </Grid>
 

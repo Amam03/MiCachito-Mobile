@@ -24,6 +24,7 @@ public static class ColoresCategoria
         ["Prorrápidos de 50"] = "#7E57C2",
         ["Magno"] = "#8D6E63",
         ["Tradicional"] = "#5C6BC0",
+        ["Tiempo Aire"] = "#0E8FE8",
         ["N/A"] = Gris,
     };
 

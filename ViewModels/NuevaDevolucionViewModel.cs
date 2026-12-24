@@ -134,14 +134,14 @@ public partial class NuevaDevolucionViewModel : BaseViewModel
     public bool EsCachitos => ModoActivo == ModoCapturaDevolucion.Cachitos;
 
     /// <summary>Fondo del botón de modo (activo morado / inactivo gris claro), patrón ColorHex.</summary>
-    public string BgSeries => EsSeries ? "#4125F4" : "#E8E8F5";
-    public string BgTiras => EsTiras ? "#4125F4" : "#E8E8F5";
-    public string BgCachitos => EsCachitos ? "#4125F4" : "#E8E8F5";
+    public string BgSeries => EsSeries ? "#4125F4" : "#17178F";
+    public string BgTiras => EsTiras ? "#4125F4" : "#17178F";
+    public string BgCachitos => EsCachitos ? "#4125F4" : "#17178F";
 
     /// <summary>Texto del botón de modo (activo blanco / inactivo oscuro).</summary>
-    public string TextoSeries => EsSeries ? "#FFFFFF" : "#1A1A1A";
-    public string TextoTiras => EsTiras ? "#FFFFFF" : "#1A1A1A";
-    public string TextoCachitos => EsCachitos ? "#FFFFFF" : "#1A1A1A";
+    public string TextoSeries => EsSeries ? "#FFFFFF" : "#FFFFFF";
+    public string TextoTiras => EsTiras ? "#FFFFFF" : "#FFFFFF";
+    public string TextoCachitos => EsCachitos ? "#FFFFFF" : "#FFFFFF";
 
     /// <summary>Selecciona un modo de captura.</summary>
     [RelayCommand]

@@ -15,7 +15,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -90,7 +90,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Padding="14,12,14,12">
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
 
@@ -128,7 +128,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 12"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Padding="14,12,14,12">
                     <VerticalStackLayout Spacing="10">
 
@@ -137,7 +137,7 @@
                                    TextColor="{StaticResource McTextDark}" VerticalOptions="Center" />
                             <Label Grid.Column="1" Text="{Binding ContadorPremiosText}" FontSize="20"
                                    FontAttributes="Bold" FontFamily="OpenSansSemibold"
-                                   TextColor="{StaticResource McLotenalHeader}"
+                                   TextColor="{StaticResource McAccentText}"
                                    VerticalOptions="Center" />
                         </Grid>
 
@@ -148,7 +148,7 @@
                                    TextColor="{StaticResource McTextDark}" VerticalOptions="Center" />
                             <Label Grid.Column="1" Text="{Binding ContadorReintegrosText}" FontSize="20"
                                    FontAttributes="Bold" FontFamily="OpenSansSemibold"
-                                   TextColor="{StaticResource McLotenalHeader}"
+                                   TextColor="{StaticResource McAccentText}"
                                    VerticalOptions="Center" />
                         </Grid>
 

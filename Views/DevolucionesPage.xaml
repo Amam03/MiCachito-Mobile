@@ -18,7 +18,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -67,7 +67,7 @@
                 <!-- Error de carga (sin conexión / HTTP); no borra lo ya cargado -->
                 <Border
                     StrokeShape="RoundRectangle 10"
-                    BackgroundColor="White"
+                    BackgroundColor="{StaticResource McSurface}"
                     StrokeThickness="0"
                     Padding="14,12"
                     IsVisible="{Binding HayError}">
@@ -97,7 +97,7 @@
                             <Border
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 12"
-                                BackgroundColor="{StaticResource White}"
+                                BackgroundColor="{StaticResource McSurface}"
                                 Padding="16,12">
                                 <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
                                     <Grid Row="0" ColumnDefinitions="Auto,*">
@@ -139,7 +139,7 @@
             Grid.Row="2"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 32"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             WidthRequest="64"
             HeightRequest="64"
             HorizontalOptions="End"

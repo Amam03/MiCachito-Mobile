@@ -16,7 +16,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -122,7 +122,7 @@
                 <Button
                     Text="Capturar QR"
                     Command="{Binding CapturarQrCommand}"
-                    BackgroundColor="{StaticResource McLotenalHeader}"
+                    Background="{StaticResource McPurpleBrush}"
                     TextColor="{StaticResource White}"
                     FontAttributes="Bold"
                     FontFamily="OpenSansSemibold"
@@ -153,7 +153,7 @@
                 <Button
                     Text="Consultar"
                     Command="{Binding ConsultarManualCommand}"
-                    BackgroundColor="{StaticResource McGreenAccept}"
+                    Background="{StaticResource McOrangeBrush}"
                     TextColor="{StaticResource White}"
                     FontAttributes="Bold"
                     FontFamily="OpenSansSemibold"

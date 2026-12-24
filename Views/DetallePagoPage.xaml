@@ -6,14 +6,14 @@
     xmlns:entities="clr-namespace:MiCachito.Mobile.Models.Entities"
     x:Class="MiCachito.Mobile.Views.DetallePagoPage"
     x:DataType="vm:DetallePagoViewModel"
-    BackgroundColor="{StaticResource McPageBg}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*" Padding="0">
 
         <!-- ============ Header azul con Folio/Fecha/Total (mockup 8.1) ============ -->
-        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource McPrimaryMorado}" Padding="14,12" Spacing="6">
+        <VerticalStackLayout Grid.Row="0" Background="{StaticResource McPurpleBrush}" Padding="14,12" Spacing="6">
             <Grid ColumnDefinitions="Auto,*,Auto">
                 <Label
                     Grid.Column="0"
@@ -72,7 +72,7 @@
                             <DataTemplate x:DataType="entities:MovimientoPago">
                                 <Border
                                     StrokeShape="RoundRectangle 10"
-                                    BackgroundColor="White"
+                                    BackgroundColor="{StaticResource McSurface}"
                                     StrokeThickness="0"
                                     Padding="14,12">
                                     <Border.Shadow>
@@ -83,11 +83,11 @@
                                     <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
                                         <Label Grid.Row="0" Grid.Column="0"
                                                Text="{Binding DescripcionConLabel}"
-                                               FontSize="14" FontAttributes="Bold" TextColor="#1A1A1A"
+                                               FontSize="14" FontAttributes="Bold" TextColor="{StaticResource White}"
                                                LineBreakMode="WordWrap" />
                                         <Label Grid.Row="1" Grid.Column="0"
                                                Text="{Binding ReferenciaConLabel}"
-                                               FontSize="12" TextColor="#666666"
+                                               FontSize="12" TextColor="{StaticResource McMuted}"
                                                LineBreakMode="WordWrap" />
                                         <Label Grid.Row="2" Grid.Column="1"
                                                Text="{Binding MontoConLabel}"
@@ -140,7 +140,7 @@
             <Border
                 Grid.Row="0"
                 StrokeShape="RoundRectangle 30"
-                BackgroundColor="{StaticResource McPrimaryMorado}"
+                Background="{StaticResource McPurpleBrush}"
                 StrokeThickness="0"
                 WidthRequest="56" HeightRequest="56"
                 HorizontalOptions="End"

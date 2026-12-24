@@ -133,7 +133,7 @@
                 <Label
                     Text="O captura el codigo a mano:"
                     FontSize="13"
-                    TextColor="#D6D6D6" />
+                    TextColor="{StaticResource McMuted}" />
                 <Entry
                     x:Name="CampoManual"
                     Text="{Binding CodigoManual}"
@@ -147,7 +147,7 @@
                 <Label
                     Text="Capturas de la devolución en curso:"
                     FontSize="13"
-                    TextColor="#D6D6D6"
+                    TextColor="{StaticResource McMuted}"
                     Margin="0,6,0,0" />
                 <Label
                     Text="{Binding AcumuladoText}"

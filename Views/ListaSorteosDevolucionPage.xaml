@@ -18,7 +18,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -95,7 +95,7 @@
                             <Border
                                 StrokeThickness="0"
                                 StrokeShape="RoundRectangle 12"
-                                BackgroundColor="{Binding ColorHex}"
+                                Background="{Binding ColorHex, Converter={StaticResource HexGradiente}}"
                                 HeightRequest="72"
                                 Padding="16,0">
                                 <Border.GestureRecognizers>

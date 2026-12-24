@@ -5,7 +5,7 @@
     xmlns:local="clr-namespace:MiCachito.Mobile.Helpers"
     x:Class="MiCachito.Mobile.Views.DatosClienteTecPage"
     Title="Datos del Cliente"
-    BackgroundColor="{StaticResource White}"
+    BackgroundColor="{StaticResource McNavy}"
     NavigationPage.HasNavigationBar="False"
     Shell.NavBarIsVisible="False">
 
@@ -27,7 +27,7 @@
             Grid.Row="0"
             StrokeThickness="0"
             StrokeShape="RoundRectangle 0"
-            BackgroundColor="{StaticResource McLotenalHeader}"
+            Background="{StaticResource McPurpleBrush}"
             Padding="16,14,16,14">
 
             <Grid ColumnDefinitions="44,*,44" VerticalOptions="Center">
@@ -215,7 +215,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 10"
-                    BackgroundColor="{StaticResource McGreen}"
+                    Background="{StaticResource McOrangeBrush}"
                     HeightRequest="50"
                     Margin="0,8,0,0"
                     HorizontalOptions="Fill">

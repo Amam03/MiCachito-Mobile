@@ -68,14 +68,14 @@
                     <VerticalStackLayout Spacing="6">
                         <Label
                             Text="BOLETO ESCANEADO"
-                            TextColor="#9E9E9E"
+                            TextColor="{StaticResource McMuted}"
                             FontSize="11"
                             FontAttributes="Bold" />
                         <Label Text="{Binding NombreSorteo}" TextColor="{StaticResource White}" FontSize="17" FontAttributes="Bold" />
-                        <Label Text="{Binding NumeroBillete}" TextColor="#D6D6D6" FontSize="14" />
-                        <Label Text="{Binding SerieOsigno}" TextColor="#D6D6D6" FontSize="14" />
-                        <Label Text="{Binding Fraccion}" TextColor="#D6D6D6" FontSize="14" />
-                        <Label Text="{Binding Fecha}" TextColor="#D6D6D6" FontSize="14" />
+                        <Label Text="{Binding NumeroBillete}" TextColor="{StaticResource McMuted}" FontSize="14" />
+                        <Label Text="{Binding SerieOsigno}" TextColor="{StaticResource McMuted}" FontSize="14" />
+                        <Label Text="{Binding Fraccion}" TextColor="{StaticResource McMuted}" FontSize="14" />
+                        <Label Text="{Binding Fecha}" TextColor="{StaticResource McMuted}" FontSize="14" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -83,7 +83,7 @@
                 <Border
                     StrokeThickness="0"
                     StrokeShape="RoundRectangle 14"
-                    BackgroundColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource McSurface}"
                     Padding="16,16,16,4">
                     <VerticalStackLayout Spacing="12">
                         <Label
@@ -95,14 +95,14 @@
                             HorizontalTextAlignment="Center" />
                         <Label
                             Text="{Binding SubtituloResultado}"
-                            TextColor="#757575"
+                            TextColor="{StaticResource McMuted}"
                             FontSize="13"
                             HorizontalTextAlignment="Center"
                             IsVisible="{Binding HaySubtitulo}"
                             Margin="0,-6,0,0" />
                         <Label
                             Text="{Binding DetalleMontos}"
-                            TextColor="#424242"
+                            TextColor="{StaticResource McMuted}"
                             FontSize="15"
                             FontAttributes="Bold"
                             HorizontalTextAlignment="Center"
